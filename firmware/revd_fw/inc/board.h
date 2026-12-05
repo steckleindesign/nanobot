@@ -11,6 +11,7 @@ void     usb_stop(void);
 uint32_t usb_tx_free(void);                      /* bytes that usb_write() will take right now without waiting */
 void     thermal_cmd(const char *arg);           /* ~t...: MLX90640 thermal camera on the Qwiic socket (thermal.c) */
 void     thermal_poll(void);
+void     dxl_cmd(const char *arg);               /* ~x...: Dynamixel bus servos on the serial header J8 (dxl.c) */
 void     board_enter_bootloader(void);           /* reset into the USB DFU bootloader */
 void     board_servo_write(uint8_t n, uint32_t us);   /* output n = 0..15 (header n + 1); us 500-2500, 0 = no pulses */
 /* walking code (app.c) */

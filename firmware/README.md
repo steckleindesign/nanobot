@@ -2,7 +2,7 @@
 
 ## `revd_fw/`: rev D main board (STM32G474QBT6)
 
-One board, two robots. The board layer (`src/main.c`, `src/usb.c`, `src/thermal.c`) is shared; the walking code
+One board, two robots. The board layer (`src/main.c`, `src/usb.c`, `src/thermal.c`, `src/dxl.c`) is shared; the walking code
 is one file per robot:
 
 | Build | Walking code | Robot |
@@ -40,6 +40,7 @@ everything else to the walking code.
 | `~v` | Input voltage and current |
 | `~p<n> <us>` | Raw pulse on header n; bypasses the walking code's joint limits |
 | `~t<hz>` / `~t0` | Stream an MLX90640 thermal camera on the Qwiic socket / stop |
+| `~x ...` | Dynamixel bus servos (Protocol 2.0) on the 4-pin serial header; `~x` alone lists the commands. Not yet tested against a servo. |
 | `~dfu` | Reboot into the USB bootloader |
 
 Servo headers on both robots: back-left 1-2-3, front-left 4-5-6, back-right 7-8-9, front-right 10-11-12

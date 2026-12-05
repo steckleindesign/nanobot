@@ -202,12 +202,14 @@ static void cmd_board(const char *line)          /* line without the leading ~ *
     con_printf("board commands:  ~on  servos on, one at a time   ~off  servos limp   ~v  input volts/amps (peak, average)\r\n"
                "  ~s  raw output list   ~p<n> <us>  raw pulse on header n (1-16), bypasses the walking code's limits\r\n"
                "  ~t<hz>  stream the thermal camera on the Qwiic socket (use tools/thermal/thermal_stream.py on the laptop), ~t0 stop, ~t status\r\n"
+               "  ~x  Dynamixel bus servos on the 4-pin serial header (~x alone for its help; untested)\r\n"
                "  ~dfu  reboot to the USB bootloader   ~id  which robot this firmware is for.   Everything without ~ goes to the walking code (? for its help)\r\n");
   else if (!strcmp(line, "on"))   app_servos_on();
   else if (!strcmp(line, "off"))  { app_servos_off(); for (uint8_t i = 12; i < SERVO_COUNT; i++) board_servo_write(i, 0); }
   else if (!strcmp(line, "v"))    cmd_power();
   else if (!strcmp(line, "s"))    cmd_servos();
   else if (line[0] == 't')       thermal_cmd(line + 1);
+  else if (line[0] == 'x' && (line[1] == '\0' || line[1] == ' '))  dxl_cmd(line + 1);
   else if (line[0] == 'p' && line[1] >= '0' && line[1] <= '9')
   {
     char *end; unsigned long n = strtoul(line + 1, &end, 10); unsigned long us = strtoul(end, NULL, 10);
