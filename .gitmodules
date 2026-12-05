@@ -1,0 +1,9 @@
+[submodule "firmware/revd_fw/vendor/cmsis_device_g4"]
+	path = firmware/revd_fw/vendor/cmsis_device_g4
+	url = https://github.com/STMicroelectronics/cmsis_device_g4.git
+[submodule "firmware/revd_fw/vendor/stm32g4xx_hal_driver"]
+	path = firmware/revd_fw/vendor/stm32g4xx_hal_driver
+	url = https://github.com/STMicroelectronics/stm32g4xx_hal_driver.git
+[submodule "firmware/revd_fw/vendor/stm32_mw_usb_device"]
+	path = firmware/revd_fw/vendor/stm32_mw_usb_device
+	url = https://github.com/STMicroelectronics/stm32_mw_usb_device.git

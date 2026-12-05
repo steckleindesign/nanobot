@@ -1,0 +1,21 @@
+{
+  "version": 4,
+  "configurations": [
+    {
+      "name": "rev D (STM32G474)",
+      "compilerPath": "/opt/st/stm32cubeide_2.2.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.linux64_1.0.100.202602081740/tools/bin/arm-none-eabi-gcc",
+      "compilerArgs": ["-mcpu=cortex-m4", "-mthumb", "-mfpu=fpv4-sp-d16", "-mfloat-abi=hard"],
+      "intelliSenseMode": "gcc-arm",
+      "cStandard": "gnu11",
+      "defines": ["STM32G474xx", "USE_HAL_DRIVER"],
+      "includePath": [
+        "${workspaceFolder}/inc",
+        "${workspaceFolder}/vendor/stm32g4xx_hal_driver/Inc",
+        "${workspaceFolder}/vendor/cmsis_device_g4/Include",
+        "${workspaceFolder}/../nbfirmware/Drivers/CMSIS/Include",
+        "${workspaceFolder}/vendor/stm32_mw_usb_device/Core/Inc",
+        "${workspaceFolder}/vendor/stm32_mw_usb_device/Class/CDC/Inc"
+      ]
+    }
+  ]
+}

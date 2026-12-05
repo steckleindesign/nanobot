@@ -1,0 +1,29 @@
+# build outputs
+firmware/revd_fw/build/
+firmware/revd_fw/sim/sim
+firmware/revd_fw/sim/sim_mg90s
+firmware/nbfirmware/Debug/
+firmware/revd_bringup/**/*.elf
+firmware/revd_bringup/**/*.bin
+__pycache__/
+*.pyc
+
+# local backups made before there was version control
+*.bak
+*.bak-*
+*.revd-bak
+*.before-*
+
+# IDE files with machine-specific paths
+*.launch
+.settings/
+.claude/
+
+# KiCad working files
+*-backups/
+*.lck
+~*
+fp-info-cache
+*.kicad_prl
+_autosave-*
+nanobot-backups/

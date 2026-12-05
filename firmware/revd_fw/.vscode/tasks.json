@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    { "id": "robot", "type": "pickString", "description": "Which robot is this firmware for?",
+      "options": ["mg90s", "mg92b"] }
+  ],
+  "tasks": [
+    { "label": "build", "type": "shell", "command": "make ROBOT=${input:robot}", "group": { "kind": "build", "isDefault": true }, "problemMatcher": ["$gcc"] },
+    { "label": "flash over USB (no buttons)", "type": "shell", "command": "make ROBOT=${input:robot} update", "problemMatcher": ["$gcc"] },
+    { "label": "flash over USB (after BOOT + RST)", "type": "shell", "command": "make ROBOT=${input:robot} flash", "problemMatcher": [] }
+  ]
+}
