@@ -1,0 +1,55 @@
+2026-12-05 17:28:01.644 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-12-05 17:28:01.911 INFO   Hardware: 16 CPU cores, 594 CPU score, 15872 MB RAM
+2026-12-05 17:28:01.913 WARN   Deprecated settings path '-mp / --router.max_passes'; use '--router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-12-05 17:28:01.913 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-12-05 17:28:02.941 WARN   Deprecated settings path 'router.max_passes'; use 'router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-12-05 17:28:03.207 INFO   [0A7D76\FAA85E] Loading board file 'stage_b.dsn'...
+2026-12-05 17:28:03.258 INFO   New version available: v2.6.0
+2026-12-05 17:28:03.788 WARN   DSN file 'stage_b.dsn' was loaded with 25 warning(s).
+2026-12-05 17:28:03.891 INFO   [0A7D76\FAA85E] Job '0A7D76\FAA85E' started at 2026-12-05T22:28:03.891784186Z.
+2026-12-05 17:28:04.398 WARN   Design Warning: Board has 42 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 42 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 18 pin-to-pin clearance violations (first 5 shown):
+          - MK3.5 <-> MK3.4 [net MIC_CLK2]
+          - MK3.2 <-> MK3.1 [net MIC_D11]
+          - J1.B12 <-> J1.A1
+          - J1.B1 <-> J1.A12
+          - MK57.5 <-> MK57.4 [net MIC_CLK7]
+          ... and 13 more
+      * 24 fixed trace/via clearance violations (first 5 shown):
+          - FixedVia#10422 [net PLN_480] <-> ObstacleArea#3778
+          - FixedVia#10420 [net PLN_354] <-> ObstacleArea#4011
+          - FixedVia#10417 [net PLN_434] <-> C122.1
+          - FixedVia#10417 [net PLN_434] <-> ObstacleArea#3678
+          - FixedVia#10415 [net PLN_456] <-> ObstacleArea#3757
+          ... and 19 more
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 42 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-12-05 17:28:04.491 INFO   [0A7D76\FAA85E] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=15.
+2026-12-05 17:28:04.929 INFO   [0A7D76\FAA85E] Fanout stage started on board '14cd9e6f46858b3a200d52ade23c24c6' with 381 of 1346 SMD pins needing fanout (272 already connected, 693 netless).
+2026-12-05 17:28:09.866 INFO   [0A7D76\FAA85E] Fanout pass #1 on board '0cc5420bdfb0f96eae87c6b8348436b1' completed in 4.55 seconds with 200 SMD pins fanouted, 87 not routed, 0 insert errors, +50 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-05 17:28:11.697 INFO   [0A7D76\FAA85E] Fanout pass #2 on board 'bc436529670f94ad73b03ee24aca9887' completed in 1.69 seconds with 127 SMD pins fanouted, 41 not routed, 0 insert errors, +9 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-05 17:28:13.110 INFO   [0A7D76\FAA85E] Fanout pass #3 on board '7805da7d5541dd730f4aed7c33265ac3' completed in 1.28 seconds with 115 SMD pins fanouted, 34 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-05 17:28:14.484 INFO   [0A7D76\FAA85E] Fanout pass #4 on board 'a081b06aeaeda10b297c93b8979d1d39' completed in 1.22 seconds with 114 SMD pins fanouted, 33 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-12-05 17:28:15.872 INFO   [0A7D76\FAA85E] Fanout pass #5 on board '29ce9ec3b374609b2aa19728c95c73e3' completed in 1.25 seconds with 114 SMD pins fanouted, 33 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+2026-12-05 17:28:17.181 INFO   [0A7D76\FAA85E] Fanout pass #6 on board 'a081b06aeaeda10b297c93b8979d1d39' completed in 1.18 seconds with 114 SMD pins fanouted, 33 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-12-05 17:28:18.448 INFO   [0A7D76\FAA85E] Fanout pass #7 on board 'b58e3418330b921c10552d17031030e3' completed in 1.14 seconds with 114 SMD pins fanouted, 33 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=700).
+2026-12-05 17:28:18.448 INFO   Fanout stopped after 7 passes: no progress for 3 consecutive passes.
+2026-12-05 17:28:18.533 INFO   [0A7D76\FAA85E] Fanout stage completed: started with 653 total SMD pins, completed in 13.38 seconds, escaped pins: 233/653 (35.7%), using 13.63 total CPU seconds, 10.05 GB total allocated, and 307.1 MB peak heap usage.
+2026-12-05 17:28:19.048 INFO   [0A7D76\FAA85E] Auto-routing stage started on board 'b58e3418330b921c10552d17031030e3' with baseline score 213.16 for 208 unrouted items.
+2026-12-05 17:29:11.541 INFO   [0A7D76\FAA85E] Auto-routing pass #1 on board 'b58e3418330b921c10552d17031030e3' was completed in 52.25 seconds with score 681.57 (73 unrouted and 42 violations), using 66.16 CPU seconds and the job allocated 48.83 GB of memory so far.
+2026-12-05 17:29:48.451 INFO   [0A7D76\FAA85E] Auto-routing pass #2 on board 'c4f869583032aa01dcb63bff1da7d17b' was completed in 36.54 seconds with score 668.49 (76 unrouted and 42 violations), using 102.95 CPU seconds and the job allocated 78.69 GB of memory so far.
+2026-12-05 17:30:27.834 INFO   [0A7D76\FAA85E] Auto-routing pass #3 on board 'b7f35a814f6b6d2c92aad65e119865e5' was completed in 39.03 seconds with score 712.07 (66 unrouted and 42 violations), using 141.71 CPU seconds and the job allocated 109.32 GB of memory so far.
+2026-12-05 17:31:06.150 INFO   [0A7D76\FAA85E] Auto-routing pass #4 on board 'eb94c4d8527c1d58e4165888ce6b02bd' was completed in 37.95 seconds with score 707.71 (67 unrouted and 42 violations), using 180.47 CPU seconds and the job allocated 139.42 GB of memory so far.
+2026-12-05 17:31:45.448 INFO   [0A7D76\FAA85E] Auto-routing pass #5 on board '11b1b7befd5c19976ce12c70c1912c99' was completed in 38.92 seconds with score 712.07 (66 unrouted and 42 violations), using 219.25 CPU seconds and the job allocated 169.76 GB of memory so far.
+2026-12-05 17:32:21.444 INFO   [0A7D76\FAA85E] Auto-routing pass #6 on board '8e047339548070c4971ff83b7596194c' was completed in 35.60 seconds with score 707.71 (67 unrouted and 42 violations), using 255.03 CPU seconds and the job allocated 199.41 GB of memory so far.
+2026-12-05 17:32:55.850 INFO   [0A7D76\FAA85E] Auto-routing pass #7 on board 'dff1435d5ae628410db13258dc87725f' was completed in 34.09 seconds with score 712.07 (66 unrouted and 42 violations), using 288.82 CPU seconds and the job allocated 228.65 GB of memory so far.
+2026-12-05 17:33:33.638 INFO   [0A7D76\FAA85E] Auto-routing pass #8 on board 'eb94c4d8527c1d58e4165888ce6b02bd' was completed in 0.00 seconds with score 712.07 (66 unrouted and 42 violations), using 326.58 CPU seconds and the job allocated 259.48 GB of memory so far.
+2026-12-05 17:34:06.101 INFO   [0A7D76\FAA85E] Auto-routing pass #9 on board 'eb94c4d8527c1d58e4165888ce6b02bd' was completed in 32.37 seconds with score 712.07 (66 unrouted and 42 violations), using 359.26 CPU seconds and the job allocated 289.34 GB of memory so far.
+2026-12-05 17:34:35.938 INFO   [0A7D76\FAA85E] Auto-routing pass #10 on board '9dd8eb29f34903055b74134792a561da' was completed in 29.57 seconds with score 716.42 (65 unrouted and 42 violations), using 388.05 CPU seconds and the job allocated 317.23 GB of memory so far.
+2026-12-05 17:34:36.522 INFO   [0A7D76\FAA85E] Auto-routing stage completed: started with 246 unrouted nets, completed in 391.85 seconds, final score: 716.42 (65 unrouted and 42 violations), using 389.05 total CPU seconds, 317.95 GB total allocated, and 1448.9 MB peak heap usage.
+2026-12-05 17:34:36.702 INFO   [0A7D76\FAA85E] Skipping optimization stage: the board has 65 unrouted connection(s) (optimizer only runs on completely routed boards).
+2026-12-05 17:34:36.820 INFO   [0A7D76\FAA85E] Job '0A7D76\FAA85E' finished with state: COMPLETED (elapsed: 6 minutes 32.93 seconds, finished at UTC: 2026-12-05T22:34:36.819621559Z).
+2026-12-05 17:34:36.836 INFO   Saving output file '/home/pstecklein/repos/nanobot/acoustic/acoustic.ses' (SES)...
+2026-12-05 17:34:36.838 INFO   Successfully saved output file '/home/pstecklein/repos/nanobot/acoustic/acoustic.ses' (97215 bytes).

@@ -1,0 +1,147 @@
+ERC report (2026-12-05T17:20:17-0500, Encoding UTF8)
+
+***** Sheet /
+
+***** Sheet /fpga_cfg/
+
+***** Sheet /fpga_io/
+
+***** Sheet /usb/
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(129.54 mm, 104.14 mm): Symbol U7 Pin 45 [EECS, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(129.54 mm, 106.68 mm): Symbol U7 Pin 44 [EECLK, Input, Line]
+
+***** Sheet /mics/
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(144.78 mm, 116.84 mm): Symbol MK39 Pin 1 [DATA, Output, Line]
+    @(73.66 mm, 116.84 mm): Symbol MK60 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(144.78 mm, 160.02 mm): Symbol MK42 Pin 1 [DATA, Output, Line]
+    @(73.66 mm, 160.02 mm): Symbol MK63 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(144.78 mm, 203.20 mm): Symbol MK45 Pin 1 [DATA, Output, Line]
+    @(73.66 mm, 203.20 mm): Symbol MK58 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(144.78 mm, 246.38 mm): Symbol MK40 Pin 1 [DATA, Output, Line]
+    @(73.66 mm, 246.38 mm): Symbol MK61 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(287.02 mm, 116.84 mm): Symbol MK34 Pin 1 [DATA, Output, Line]
+    @(215.90 mm, 116.84 mm): Symbol MK55 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(144.78 mm, 289.56 mm): Symbol MK43 Pin 1 [DATA, Output, Line]
+    @(73.66 mm, 289.56 mm): Symbol MK64 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(287.02 mm, 160.02 mm): Symbol MK37 Pin 1 [DATA, Output, Line]
+    @(215.90 mm, 160.02 mm): Symbol MK50 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(287.02 mm, 203.20 mm): Symbol MK32 Pin 1 [DATA, Output, Line]
+    @(215.90 mm, 203.20 mm): Symbol MK53 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(144.78 mm, 332.74 mm): Symbol MK38 Pin 1 [DATA, Output, Line]
+    @(73.66 mm, 332.74 mm): Symbol MK59 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(287.02 mm, 246.38 mm): Symbol MK35 Pin 1 [DATA, Output, Line]
+    @(215.90 mm, 246.38 mm): Symbol MK48 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(144.78 mm, 375.92 mm): Symbol MK41 Pin 1 [DATA, Output, Line]
+    @(73.66 mm, 375.92 mm): Symbol MK62 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(287.02 mm, 289.56 mm): Symbol MK22 Pin 1 [DATA, Output, Line]
+    @(215.90 mm, 289.56 mm): Symbol MK56 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(287.02 mm, 332.74 mm): Symbol MK33 Pin 1 [DATA, Output, Line]
+    @(215.90 mm, 332.74 mm): Symbol MK54 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(144.78 mm, 419.10 mm): Symbol MK44 Pin 1 [DATA, Output, Line]
+    @(73.66 mm, 419.10 mm): Symbol MK57 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(429.26 mm, 116.84 mm): Symbol MK26 Pin 1 [DATA, Output, Line]
+    @(358.14 mm, 116.84 mm): Symbol MK47 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(429.26 mm, 160.02 mm): Symbol MK16 Pin 1 [DATA, Output, Line]
+    @(358.14 mm, 160.02 mm): Symbol MK29 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(287.02 mm, 375.92 mm): Symbol MK36 Pin 1 [DATA, Output, Line]
+    @(215.90 mm, 375.92 mm): Symbol MK49 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(429.26 mm, 203.20 mm): Symbol MK11 Pin 1 [DATA, Output, Line]
+    @(358.14 mm, 203.20 mm): Symbol MK24 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(429.26 mm, 246.38 mm): Symbol MK14 Pin 1 [DATA, Output, Line]
+    @(358.14 mm, 246.38 mm): Symbol MK27 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(287.02 mm, 419.10 mm): Symbol MK31 Pin 1 [DATA, Output, Line]
+    @(215.90 mm, 419.10 mm): Symbol MK52 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(429.26 mm, 289.56 mm): Symbol MK30 Pin 1 [DATA, Output, Line]
+    @(358.14 mm, 289.56 mm): Symbol MK51 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(429.26 mm, 332.74 mm): Symbol MK25 Pin 1 [DATA, Output, Line]
+    @(358.14 mm, 332.74 mm): Symbol MK46 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(429.26 mm, 375.92 mm): Symbol MK15 Pin 1 [DATA, Output, Line]
+    @(358.14 mm, 375.92 mm): Symbol MK28 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(571.50 mm, 116.84 mm): Symbol MK5 Pin 1 [DATA, Output, Line]
+    @(500.38 mm, 116.84 mm): Symbol MK13 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(571.50 mm, 160.02 mm): Symbol MK8 Pin 1 [DATA, Output, Line]
+    @(500.38 mm, 160.02 mm): Symbol MK21 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(429.26 mm, 419.10 mm): Symbol MK10 Pin 1 [DATA, Output, Line]
+    @(358.14 mm, 419.10 mm): Symbol MK23 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(571.50 mm, 203.20 mm): Symbol MK3 Pin 1 [DATA, Output, Line]
+    @(500.38 mm, 203.20 mm): Symbol MK19 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(571.50 mm, 246.38 mm): Symbol MK1 Pin 1 [DATA, Output, Line]
+    @(500.38 mm, 246.38 mm): Symbol MK6 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(571.50 mm, 289.56 mm): Symbol MK9 Pin 1 [DATA, Output, Line]
+    @(500.38 mm, 289.56 mm): Symbol MK17 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(571.50 mm, 332.74 mm): Symbol MK4 Pin 1 [DATA, Output, Line]
+    @(500.38 mm, 332.74 mm): Symbol MK12 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(571.50 mm, 375.92 mm): Symbol MK7 Pin 1 [DATA, Output, Line]
+    @(500.38 mm, 375.92 mm): Symbol MK20 Pin 1 [DATA, Output, Line]
+[pin_to_pin]: Pins of type Output and Output are connected
+    ; error
+    @(571.50 mm, 419.10 mm): Symbol MK2 Pin 1 [DATA, Output, Line]
+    @(500.38 mm, 419.10 mm): Symbol MK18 Pin 1 [DATA, Output, Line]
+
+ ** ERC messages: 34  Errors 34  Warnings 0

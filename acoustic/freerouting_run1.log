@@ -1,0 +1,400 @@
+2026-11-21 19:40:09.201 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-11-21 19:40:09.474 INFO   Hardware: 16 CPU cores, 603 CPU score, 15872 MB RAM
+2026-11-21 19:40:09.475 WARN   Deprecated settings path '-mp / --router.max_passes'; use '--router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-11-21 19:40:09.476 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-11-21 19:40:10.504 WARN   Deprecated settings path 'router.max_passes'; use 'router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-11-21 19:40:10.764 INFO   [C7F5DE\A92D1F] Loading board file 'acoustic.dsn'...
+2026-11-21 19:40:10.984 INFO   Layer 'In1.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-11-21 19:40:10.984 INFO   Layer 'In3.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-11-21 19:40:10.984 INFO   Layer 'In4.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-11-21 19:40:11.031 INFO   [C7F5DE\A92D1F] Job 'C7F5DE\A92D1F' started at 2026-11-22T00:40:11.031534766Z.
+2026-11-21 19:40:11.263 WARN   Design Warning: Board has 56 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 56 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 56 pin-to-pin clearance violations (first 5 shown):
+          - MK1.5 [net +3V3_MIC] <-> MK1.4 [net MIC_CLK3]
+          - MK1.2 [net +3V3_MIC] <-> MK1.1 [net MIC_D15]
+          - MK2.5 [net +3V3_MIC] <-> MK2.4 [net MIC_CLK7]
+          - MK2.2 [net +3V3_MIC] <-> MK2.1 [net MIC_D31]
+          - MK3.5 [net +3V3_MIC] <-> MK3.4 [net MIC_CLK2]
+          ... and 51 more
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 56 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-11-21 19:40:11.298 INFO   [C7F5DE\A92D1F] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=15.
+2026-11-21 19:40:11.534 INFO   [C7F5DE\A92D1F] Fanout stage started on board '96bac9af7a7d7d5c2786639be08fc0e0' with 1107 of 1346 SMD pins needing fanout (239 already connected, 0 netless).
+2026-11-21 19:42:30.747 INFO   [C7F5DE\A92D1F] Fanout pass #1 on board '6aa10f70729a4fd3507142ed6c0712b2' completed in 138.95 seconds with 918 SMD pins fanouted, 181 not routed, 0 insert errors, +359 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-11-21 19:45:24.413 INFO   [C7F5DE\A92D1F] Fanout pass #2 on board '5c9235a053030029d6a435c5af7a6b9b' completed in 173.56 seconds with 210 SMD pins fanouted, 154 not routed, 0 insert errors, +90 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-11-21 19:47:34.542 INFO   [C7F5DE\A92D1F] Fanout pass #3 on board 'c1318aa5efe17b7d80de148e39d56398' completed in 130.03 seconds with 99 SMD pins fanouted, 92 not routed, 0 insert errors, +10 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-11-21 19:49:31.234 INFO   [C7F5DE\A92D1F] Fanout pass #4 on board '041099e5191322b911b1cf3e05566fd7' completed in 116.59 seconds with 85 SMD pins fanouted, 68 not routed, 0 insert errors, +7 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-11-21 19:50:53.035 INFO   [C7F5DE\A92D1F] Fanout pass #5 on board '91c9d68ae02efa634ce12766a3db67d8' completed in 81.70 seconds with 73 SMD pins fanouted, 66 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+2026-11-21 19:51:34.516 INFO   [C7F5DE\A92D1F] Fanout pass #6 on board '7469bf0eb7da983ba3c2f0efd0d4b8d6' completed in 41.37 seconds with 67 SMD pins fanouted, 66 not routed, 0 insert errors, +10 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-11-21 19:52:17.910 INFO   [C7F5DE\A92D1F] Fanout pass #7 on board '34077a9039ba186c79f04da814c4f0c0' completed in 43.29 seconds with 58 SMD pins fanouted, 67 not routed, 0 insert errors, +3 extra vias (0 SMD pins still to check in pass, ripup costs=700).
+2026-11-21 19:53:00.213 INFO   [C7F5DE\A92D1F] Fanout pass #8 on board '9e75c849c6f22620bf72fbcb9894fddb' completed in 42.20 seconds with 54 SMD pins fanouted, 65 not routed, 0 insert errors, +3 extra vias (0 SMD pins still to check in pass, ripup costs=800).
+2026-11-21 19:54:04.874 INFO   [C7F5DE\A92D1F] Fanout pass #9 on board '22050f498aa2a4d27cf92c97ff77c5bc' completed in 64.55 seconds with 58 SMD pins fanouted, 66 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=900).
+2026-11-21 19:55:44.832 INFO   [C7F5DE\A92D1F] Fanout pass #10 on board '538f65fbaddc6e13c58bf282793580e4' completed in 99.83 seconds with 65 SMD pins fanouted, 65 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=1000).
+2026-11-21 19:56:42.759 INFO   [C7F5DE\A92D1F] Fanout pass #11 on board '2fe974020463daf737f1cc6cb3f0910a' completed in 57.82 seconds with 62 SMD pins fanouted, 64 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1100).
+2026-11-21 19:57:54.215 INFO   [C7F5DE\A92D1F] Fanout pass #12 on board 'f36def7d383b4136569c43aa037f1e3b' completed in 71.35 seconds with 65 SMD pins fanouted, 63 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1200).
+2026-11-21 19:59:04.869 INFO   [C7F5DE\A92D1F] Fanout pass #13 on board '9e8cc2fb6a57a3ac3df2f2d179c671af' completed in 70.55 seconds with 63 SMD pins fanouted, 68 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1300).
+2026-11-21 20:00:30.385 INFO   [C7F5DE\A92D1F] Fanout pass #14 on board '65a7f5fdafbed4047d418635be231054' completed in 85.41 seconds with 66 SMD pins fanouted, 63 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1400).
+2026-11-21 20:02:02.935 INFO   [C7F5DE\A92D1F] Fanout pass #15 on board '3fae90a9f08bf054fa9625a8a6ec0fe8' completed in 92.45 seconds with 69 SMD pins fanouted, 64 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1500).
+2026-11-21 20:03:34.352 INFO   [C7F5DE\A92D1F] Fanout pass #16 on board '27f2ae4a08acf763790d676967130d63' completed in 91.30 seconds with 64 SMD pins fanouted, 65 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1600).
+2026-11-21 20:05:02.860 INFO   [C7F5DE\A92D1F] Fanout pass #17 on board '00502c1ea6f49ad5a158af37e0574861' completed in 88.40 seconds with 59 SMD pins fanouted, 64 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1700).
+2026-11-21 20:06:09.056 INFO   [C7F5DE\A92D1F] Fanout pass #18 on board '694bd841d79e9eb671a852e53493c3ce' completed in 66.09 seconds with 57 SMD pins fanouted, 64 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=1800).
+2026-11-21 20:09:08.933 INFO   [C7F5DE\A92D1F] Fanout pass #19 on board 'c758ba73c741386305cefe2db4cfc8c1' completed in 179.76 seconds with 66 SMD pins fanouted, 65 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1900).
+2026-11-21 20:10:26.990 INFO   [C7F5DE\A92D1F] Fanout pass #20 on board '18b28efa00ca53deb01d64fca5222343' completed in 77.96 seconds with 60 SMD pins fanouted, 66 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=2000).
+2026-11-21 20:10:29.681 INFO   [C7F5DE\A92D1F] Fanout stage completed: started with 1346 total SMD pins, completed in 1817.98 seconds, escaped pins: 928/1346 (68.9%), using 1815.86 total CPU seconds, 553.52 GB total allocated, and 285.1 MB peak heap usage.
+2026-11-21 20:10:37.953 INFO   [C7F5DE\A92D1F] Auto-routing stage started on board '18b28efa00ca53deb01d64fca5222343' with baseline score 381.53 for 478 unrouted items.
+2026-11-21 20:29:17.775 INFO   [C7F5DE\A92D1F] Auto-routing pass #1 on board '18b28efa00ca53deb01d64fca5222343' was completed in 1116.99 seconds with score 725.53 (212 unrouted and 57 violations), using 2940.84 CPU seconds and the job allocated 987.50 GB of memory so far.
+2026-11-21 20:32:42.769 INFO   [C7F5DE\A92D1F] Auto-routing pass #2 on board 'f5a556df0de0ebaeef40e78aa366453d' was completed in 200.11 seconds with score 273.87 (607 unrouted and 56 violations), using 3144.56 CPU seconds and the job allocated 1135.15 GB of memory so far.
+2026-11-21 20:41:06.813 INFO   [C7F5DE\A92D1F] Auto-routing pass #3 on board '8bf66e28e14028fa5c88eef06940470b' was completed in 503.36 seconds with score 598.80 (310 unrouted and 56 violations), using 3646.64 CPU seconds and the job allocated 1377.54 GB of memory so far.
+2026-11-21 20:44:13.733 INFO   [C7F5DE\A92D1F] Auto-routing pass #4 on board '592b69dcc65a81f34bac5dd4a5a47815' was completed in 183.96 seconds with score 293.91 (576 unrouted and 56 violations), using 3832.66 CPU seconds and the job allocated 1497.60 GB of memory so far.
+2026-11-21 20:49:50.741 INFO   [C7F5DE\A92D1F] Auto-routing pass #5 on board '5b5fc88174937ff598c444011e3b2ad0' was completed in 335.91 seconds with score 437.14 (435 unrouted and 56 violations), using 4168.80 CPU seconds and the job allocated 1663.05 GB of memory so far.
+2026-11-21 20:53:07.558 INFO   [C7F5DE\A92D1F] Auto-routing pass #6 on board 'fabcdac4e55f7d8b7872618e9e51f559' was completed in 194.73 seconds with score 297.15 (571 unrouted and 56 violations), using 4365.17 CPU seconds and the job allocated 1790.85 GB of memory so far.
+2026-11-21 20:57:45.139 INFO   [C7F5DE\A92D1F] Auto-routing pass #7 on board '0cdb08ae026e1faf1673f34daca34622' was completed in 276.73 seconds with score 438.43 (434 unrouted and 56 violations), using 4642.43 CPU seconds and the job allocated 1947.57 GB of memory so far.
+2026-11-21 21:00:34.805 INFO   [C7F5DE\A92D1F] Auto-routing pass #8 on board 'f5a556df0de0ebaeef40e78aa366453d' was completed in 0.00 seconds with score 725.53 (212 unrouted and 57 violations), using 4810.87 CPU seconds and the job allocated 2062.26 GB of memory so far.
+2026-11-21 21:03:02.646 INFO   [C7F5DE\A92D1F] Auto-routing pass #9 on board 'f5a556df0de0ebaeef40e78aa366453d' was completed in 147.77 seconds with score 286.80 (587 unrouted and 56 violations), using 4957.95 CPU seconds and the job allocated 2225.32 GB of memory so far.
+2026-11-21 21:09:59.943 INFO   [C7F5DE\A92D1F] Auto-routing pass #10 on board 'b3e433352b0e551912985c5e774d3abb' was completed in 416.86 seconds with score 597.50 (311 unrouted and 56 violations), using 5373.55 CPU seconds and the job allocated 2482.21 GB of memory so far.
+2026-11-21 21:12:09.464 INFO   [C7F5DE\A92D1F] Auto-routing pass #11 on board 'b71af8c1dfc482b6385ef18bf0334dec' was completed in 124.76 seconds with score 297.79 (570 unrouted and 56 violations), using 5502.76 CPU seconds and the job allocated 2603.65 GB of memory so far.
+2026-11-21 21:15:56.165 INFO   [C7F5DE\A92D1F] Auto-routing pass #12 on board 'f5a556df0de0ebaeef40e78aa366453d' was completed in 0.00 seconds with score 725.53 (212 unrouted and 57 violations), using 5728.00 CPU seconds and the job allocated 2762.13 GB of memory so far.
+2026-11-21 21:18:23.612 INFO   [C7F5DE\A92D1F] Auto-routing pass #13 on board 'f5a556df0de0ebaeef40e78aa366453d' was completed in 147.38 seconds with score 288.09 (585 unrouted and 56 violations), using 5875.14 CPU seconds and the job allocated 2928.06 GB of memory so far.
+2026-11-21 21:25:14.100 INFO   [C7F5DE\A92D1F] Auto-routing pass #14 on board '15c5021edbbe8778a04765b29a9b1184' was completed in 410.05 seconds with score 593.62 (314 unrouted and 56 violations), using 6283.90 CPU seconds and the job allocated 3172.22 GB of memory so far.
+2026-11-21 21:27:05.416 INFO   [C7F5DE\A92D1F] Auto-routing pass #15 on board 'b03ee70f874461a232ab5ea064c565e8' was completed in 108.85 seconds with score 295.21 (574 unrouted and 56 violations), using 6395.45 CPU seconds and the job allocated 3275.38 GB of memory so far.
+2026-11-21 21:31:48.679 INFO   [C7F5DE\A92D1F] Auto-routing pass #16 on board 'f5a556df0de0ebaeef40e78aa366453d' was completed in 0.00 seconds with score 725.53 (212 unrouted and 57 violations), using 6677.74 CPU seconds and the job allocated 3448.12 GB of memory so far.
+2026-11-21 21:34:17.306 INFO   [C7F5DE\A92D1F] Auto-routing pass #17 on board 'f5a556df0de0ebaeef40e78aa366453d' was completed in 148.56 seconds with score 288.09 (585 unrouted and 56 violations), using 6824.88 CPU seconds and the job allocated 3613.44 GB of memory so far.
+2026-11-21 21:41:10.763 INFO   [C7F5DE\A92D1F] Auto-routing pass #18 on board 'fe7f59661b56ac7914ea462677a0aefc' was completed in 413.02 seconds with score 593.62 (314 unrouted and 56 violations), using 7237.63 CPU seconds and the job allocated 3861.31 GB of memory so far.
+2026-11-21 21:41:10.871 INFO   [C7F5DE\A92D1F] The router's best score (725.53) has not improved by more than 0.5 points since pass #8. Stopping the auto-router after 18 passes (212 items still unconnected).
+The following connections could not be routed -- please review your design (e.g. check pad clearances, trace width rules, and available routing space):
+  Net 'GND' (222 unrouted connections):
+    - U1-A7  ->  C64-2
+    - C59-2  ->  U1-L22
+    - U1-B11  ->  C41-2
+    - C20-2  ->  U1-D11
+    - U1-P11  ->  C17-2
+    - U1-L8  ->  C27-2
+    - U1-H7  ->  C43-2
+    - C18-2  ->  U1-U14
+    - U1-U9  ->  C19-2
+    - C50-2  ->  U1-P3
+    - C26-2  ->  U1-K15
+    - U1-J10  ->  C16-2
+    - C24-2  ->  U1-G5
+    - U1-M11  ->  C15-2
+    - C37-2  ->  U1-T11
+    - C36-2  ->  U1-F11
+    - C61-2  ->  U1-F7
+    - via  ->  U1-E20
+    - C41-2  ->  U1-B10
+    - U1-D10  ->  C20-2
+    - C37-2  ->  U1-U10
+    - U1-M10  ->  C15-2
+    - U1-G10  ->  C36-2
+    - C55-2  ->  U1-K5
+    - U1-C8  ->  C40-2
+    - C64-2  ->  U1-A8
+    - U1-A11  ->  via
+    - C47-2  ->  U1-R20
+    - C45-2  ->  U1-H21
+    - C57-2  ->  U1-W18
+    - C56-2  ->  U1-D4
+    - U1-A10  ->  via
+    - U1-E12  ->  U1-D12
+    - U1-D12  ->  U1-D13
+    - U1-C12  ->  U1-B12
+    - U1-B12  ->  U1-A12
+    - U1-B12  ->  U1-B11
+    - U1-F11  ->  U1-E11
+    - U1-D11  ->  U1-D12
+    - U1-C11  ->  U1-C12
+    - U1-N10  ->  U1-N9
+    - U1-M10  ->  U1-N10
+    - U1-M10  ->  U1-L10
+    - U1-G10  ->  U1-G9
+    - U1-C10  ->  U1-C11
+    - U1-U9  ->  U1-T9
+    - U1-P9  ->  U1-N9
+    - U1-N9  ->  U1-N8
+    - U1-M9  ->  U1-M10
+    - U1-M9  ->  U1-L9
+    - U1-L9  ->  U1-K9
+    - U1-G9  ->  U1-H9
+    - U1-F9  ->  U1-G9
+    - U1-E9  ->  U1-F9
+    - U1-E9  ->  U1-E8
+    - U1-D9  ->  U1-D10
+    - U1-C9  ->  U1-C10
+    - U1-B9  ->  U1-B10
+    - U1-A9  ->  U1-A10
+    - U1-G8  ->  U1-F8
+    - U1-F8  ->  U1-E8
+    - U1-E8  ->  U1-D8
+    - U1-E8  ->  U1-E7
+    - U1-B8  ->  U1-B9
+    - U1-B8  ->  U1-B7
+    - U1-H7  ->  U1-G7
+    - U1-D6  ->  U1-C6
+    - U1-G5  ->  U1-G6
+    - U1-F5  ->  U1-G5
+    - U1-E5  ->  U1-F5
+    - U1-E5  ->  U1-E4
+    - U1-B5  ->  U1-A5
+    - U1-D4  ->  U1-C4
+    - U1-D3  ->  U1-D4
+    - U1-C3  ->  U1-D3
+    - U1-B3  ->  U1-C3
+    - U1-A3  ->  U1-B3
+    - U1-A2  ->  U1-A3
+    - U1-V11  ->  C21-2
+    - C38-2  ->  U1-L2
+    - U1-H11  ->  C16-2
+    - C16-2  ->  U1-K11
+    - U1-T7  ->  C49-2
+    - C49-2  ->  U1-P7
+    - C42-2  ->  U1-G14
+    - C17-2  ->  U1-N10
+    - U1-R10  ->  C17-2
+    - U1-K7  ->  C27-2
+    - C40-2  ->  U1-C6
+    - C51-2  ->  U1-Y15
+    - C44-2  ->  U1-AA12
+    - C53-2  ->  U1-B19
+    - U1-T17  ->  C30-2
+    - C56-2  ->  U1-B5
+    - U1-U4  ->  C58-2
+    - U1-R12  ->  U1-P13
+    - U1-J12  ->  U1-K11
+    - U1-G12  ->  U1-F11
+    - U1-T9  ->  U1-R8
+    - U1-K9  ->  U1-J8
+    - U1-P7  ->  U1-N6
+    - U1-M7  ->  U1-L8
+    - via  ->  MK59-3
+    - U1-R20  ->  C28-2
+    - U1-J18  ->  via
+    - via  ->  U1-AB9
+    - MK5-3  ->  via
+    - C32-2  ->  U1-M19
+    - C22-2  ->  U1-F17
+    - C46-2  ->  U1-H1
+    - C39-2  ->  U1-C16
+    - U1-W8  ->  C19-2
+    - C58-2  ->  U1-Y5
+    - U1-P13  ->  C48-2
+    - C28-2  ->  U1-T17
+    - via  ->  MK39-3
+    - MK59-2  ->  via
+    - MK50-2  ->  via
+    - J2-11  ->  J2-13
+    - MK52-2  ->  via
+    - MK49-2  ->  MK49-3
+    - MK13-2  ->  MK13-3
+    - MK64-3  ->  MK64-2
+    - MK46-2  ->  MK46-3
+    - MK63-2  ->  MK63-3
+    - MK6-3  ->  MK6-2
+    - MK51-2  ->  MK51-3
+    - MK60-3  ->  MK60-2
+    - MK18-2  ->  MK18-3
+    - MK55-2  ->  MK55-3
+    - MK23-3  ->  MK23-2
+    - MK47-3  ->  MK47-2
+    - MK17-3  ->  MK17-2
+    - MK53-3  ->  MK53-2
+    - MK58-2  ->  MK58-3
+    - MK19-2  ->  MK19-3
+    - MK12-2  ->  MK12-3
+    - MK28-3  ->  MK28-2
+    - MK62-2  ->  MK62-3
+    - MK56-2  ->  MK56-3
+    - MK21-2  ->  MK21-3
+    - MK24-2  ->  MK24-3
+    - MK50-3  ->  MK50-2
+    - MK29-2  ->  MK29-3
+    - MK27-3  ->  MK27-2
+    - MK20-3  ->  MK20-2
+    - MK52-2  ->  MK52-3
+    - MK57-3  ->  MK57-2
+    - MK54-3  ->  MK54-2
+    - MK61-2  ->  MK61-3
+    - MK48-2  ->  MK48-3
+    - MK6-2  ->  via
+    - MK57-2  ->  via
+    - MK54-3  ->  via
+    - MK60-2  ->  via
+    - C48-2  ->  U1-N16
+    - U1-V21  ->  C57-2
+    - MK46-2  ->  R7-2
+    - via  ->  MK29-3
+    - C26-2  ->  U1-N16
+    - MK58-2  ->  via
+    - C69-2  ->  U8-5
+    - C71-2  ->  J1-S1@2
+    - U5-4  ->  via
+    - via  ->  MK43-3
+    - C122-2  ->  D1-1
+    - C96-2  ->  MK13-2
+    - via  ->  MK51-2
+    - MK19-2  ->  via
+    - U1-A22  ->  C65-2
+    - MK18-2  ->  via
+    - via  ->  MK7-3
+    - U1-AA22  ->  U1-V21
+    - U1-AA22  ->  U1-AB19
+    - U1-AA2  ->  U1-Y5
+    - U1-AA2  ->  U1-V1
+    - MK27-2  ->  via
+    - via  ->  MK17-2
+    - C136-2  ->  MK53-2
+    - MK61-3  ->  via
+    - via  ->  MK33-3
+    - MK31-3  ->  C13-2
+    - J2-7  ->  MK47-3
+    - MK8-3  ->  via
+    - MK62-3  ->  C145-2
+    - MK55-2  ->  C138-2
+    - MK21-3  ->  via
+    - MK3-3  ->  via
+    - C132-2  ->  MK49-2
+    - MK25-3  ->  via
+    - MK1-3  ->  via
+    - C111-2  ->  MK28-3
+    - MK40-3  ->  C110-2
+    - via  ->  MK45-3
+    - MK26-3  ->  C109-2
+    - MK11-3  ->  via
+    - via  ->  MK42-3
+    - C107-2  ->  MK24-2
+    - via  ->  MK10-3
+    - MK23-2  ->  C106-2
+    - MK63-2  ->  C146-2
+    - C124-2  ->  MK41-3
+    - C131-2  ->  MK48-2
+    - U1-AB19  ->  MK44-3
+    - MK4-3  ->  via
+    - C139-2  ->  MK56-2
+    - C116-2  ->  MK20-2
+    - MK16-3  ->  via
+    - MK14-3  ->  via
+    - C95-2  ->  MK12-2
+    - C102-2  ->  MK32-3
+    - MK35-3  ->  via
+    - C121-2  ->  MK38-3
+    - MK34-3  ->  C117-2
+    - MK22-3  ->  C105-2
+    - MK30-3  ->  C113-2
+    - C92-2  ->  MK9-3
+    - MK36-3  ->  C106-2
+    - MK15-3  ->  C98-2
+    - MK2-3  ->  C85-2
+    - MK37-3  ->  C120-2
+    - C14-2  ->  C143-2
+  Net '+3V3' (48 unrouted connections):
+    - U1-H16  ->  C42-1
+    - U1-J3  ->  C46-1
+    - C50-1  ->  U1-T2
+    - C37-1  ->  U1-T12
+    - U1-F12  ->  C36-1
+    - via  ->  U1-F22
+    - via  ->  U1-N1
+    - U1-D18  ->  C53-1
+    - C38-1  ->  U1-M4
+    - C51-1  ->  U1-AA17
+    - U1-N21  ->  C59-1
+    - C45-1  ->  U1-K20
+    - U1-R15  ->  C48-1
+    - U1-T22  ->  C47-1
+    - U1-Y20  ->  C57-1
+    - C54-1  ->  U1-L17
+    - U1-E15  ->  C60-1
+    - via  ->  U1-H6
+    - U1-Y10  ->  C52-1
+    - U1-P18  ->  C54-1
+    - U1-W3  ->  C58-1
+    - U1-B14  ->  C41-1
+    - U1-AA7  ->  C52-1
+    - C47-1  ->  U1-U19
+    - C44-1  ->  U1-AB14
+    - via  ->  R14-1
+    - C51-1  ->  U1-AB14
+    - C39-1  ->  U1-B14
+    - C49-1  ->  U1-U8
+    - U1-W13  ->  C44-1
+    - U1-V6  ->  U1-U8
+    - U1-G19  ->  C53-1
+    - C58-1  ->  U1-AB4
+    - U1-V6  ->  C58-1
+    - U1-C21  ->  C65-1
+    - C44-1  ->  U1-Y10
+    - R14-1  ->  R13-1
+    - via  ->  U1-J13
+    - C55-1  ->  U1-R5
+    - C50-1  ->  U1-R5
+    - U7-34  ->  C74-1
+    - U1-F2  ->  C56-1
+    - C47-1  ->  U1-N21
+    - C57-1  ->  U1-U19
+    - U1-L17  ->  via
+    - C51-1  ->  U1-V16
+    - U1-M14  ->  U1-L17
+    - U1-F2  ->  U1-C1
+  Net '+1V0' (14 unrouted connections):
+    - conductionarea  ->  via
+    - U1-T10  ->  U1-R9
+    - U1-P10  ->  U1-N11
+    - U1-P10  ->  U1-R9
+    - U1-R9  ->  U1-T8
+    - U1-R9  ->  U1-P8
+    - U1-H8  ->  U1-J7
+    - U1-R7  ->  U1-T8
+    - C16-1  ->  U1-J11
+    - C15-1  ->  U1-L11
+    - U1-N11  ->  U1-L11
+    - U1-N7  ->  U1-R7
+    - U1-J7  ->  C24-1
+    - U1-T8  ->  C19-1
+  Net '+1V8' (17 unrouted connections):
+    - U1-P12  ->  U1-M12
+    - U1-M12  ->  U1-K12
+    - U1-K12  ->  U1-H12
+    - U1-K12  ->  U1-K10
+    - U1-M12  ->  C26-1
+    - C27-1  ->  U1-K10
+    - C30-1  ->  C28-1
+    - C31-1  ->  C29-1
+    - C66-1  ->  C25-1
+    - R6-1  ->  C6-1
+    - C32-1  ->  C28-1
+    - C7-1  ->  L2-2
+    - C26-1  ->  C32-1
+    - C27-1  ->  C29-1
+    - L2-2  ->  C6-1
+    - C66-1  ->  C32-1
+    - C7-1  ->  C31-1
+  Net '+3V3_MIC' (1 unrouted connection):
+    - C88-1  ->  MK10-2
+  Net 'FT_AC9' (1 unrouted connection):
+    - U1-T20  ->  U7-33
+  Net 'FT_D7' (1 unrouted connection):
+    - U7-20  ->  U1-P17
+  Net 'FT_TXE_B' (1 unrouted connection):
+    - U7-25  ->  U1-P20
+  Net 'FT_WR_B' (1 unrouted connection):
+    - U1-R16  ->  U7-27
+  Net 'JTAG_TDI' (1 unrouted connection):
+    - J2-10  ->  U1-R13
+  Net 'MIC_D0' (1 unrouted connection):
+    - U1-A1  ->  MK60-1
+  Net 'MIC_D13' (2 unrouted connections):
+    - MK48-1  ->  MK35-1
+    - MK48-1  ->  J3-14
+  Net 'MIC_D14' (2 unrouted connections):
+    - J3-15  ->  via
+    - U1-G3  ->  via
+  Net 'MIC_D20' (1 unrouted connection):
+    - MK38-1  ->  via
+  Net 'MIC_D25' (1 unrouted connection):
+    - via  ->  MK49-1
+2026-11-21 21:41:23.904 INFO   [C7F5DE\A92D1F] Auto-routing stage completed: started with 1016 unrouted nets, completed in 7269.83 seconds, final score: 725.53 (212 unrouted and 57 violations), using 7250.58 total CPU seconds, 3866.82 GB total allocated, and 1645.2 MB peak heap usage.
+2026-11-21 21:41:26.814 INFO   [C7F5DE\A92D1F] Skipping optimization stage: the board has 212 unrouted connection(s) (optimizer only runs on completely routed boards).
+2026-11-21 21:41:26.891 INFO   [C7F5DE\A92D1F] Job 'C7F5DE\A92D1F' finished with state: COMPLETED (elapsed: 2 hours 1 minute 15.86 seconds, finished at UTC: 2026-11-22T02:41:26.890810218Z).
+2026-11-21 21:41:26.925 INFO   Saving output file '/home/pstecklein/repos/nanobot/acoustic/acoustic.ses' (SES)...
+2026-11-21 21:41:26.927 INFO   Successfully saved output file '/home/pstecklein/repos/nanobot/acoustic/acoustic.ses' (321996 bytes).

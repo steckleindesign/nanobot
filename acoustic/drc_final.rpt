@@ -1,0 +1,40 @@
+** Drc report for acoustic_final.kicad_pcb **
+** Created on 2026-12-05T17:37:13-0500 **
+
+** Found 10 DRC violations **
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(112.3903 mm, 146.4253 mm): Footprint MK45
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(148.4423 mm, 129.7668 mm): Footprint MK13
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(193.5083 mm, 155.9200 mm): Footprint MK62
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(180.3522 mm, 151.6565 mm): Footprint MK28
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(159.7630 mm, 109.3543 mm): Footprint MK60
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(147.6569 mm, 193.0059 mm): Footprint MK64
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(150.9447 mm, 179.8113 mm): Footprint MK30
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(122.3865 mm, 143.8161 mm): Footprint MK24
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(117.9255 mm, 153.6098 mm): Footprint MK32
+[lib_footprint_mismatch]: Footprint 'USB_C_Receptacle_HRO_TYPE-C-31-M-12' does not match copy in library 'Connector_USB'.
+    Local override; warning
+    @(183.7500 mm, 196.1000 mm): Footprint J1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

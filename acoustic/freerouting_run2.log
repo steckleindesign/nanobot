@@ -1,0 +1,67 @@
+2026-11-21 21:52:07.317 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-11-21 21:52:07.593 INFO   Hardware: 16 CPU cores, 583 CPU score, 15872 MB RAM
+2026-11-21 21:52:07.594 WARN   Deprecated settings path '-mp / --router.max_passes'; use '--router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-11-21 21:52:07.594 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-11-21 21:52:08.624 WARN   Deprecated settings path 'router.max_passes'; use 'router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-11-21 21:52:08.695 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-21 21:52:08.695 WARN   Layer 'In3.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-21 21:52:08.695 WARN   Layer 'In4.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-21 21:52:08.888 INFO   [1F5168\91BE3D] Loading board file 'acoustic.dsn'...
+2026-11-21 21:52:08.925 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-21 21:52:08.925 WARN   Layer 'In3.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-21 21:52:08.925 WARN   Layer 'In4.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-21 21:52:09.189 WARN   Polygon.winding_number_after_closing: winding number != 0 expected
+2026-11-21 21:52:09.189 WARN   Polygon.winding_number_after_closing: winding number != 0 expected
+2026-11-21 21:52:09.346 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-21 21:52:09.346 WARN   Layer 'In3.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-21 21:52:09.346 WARN   Layer 'In4.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-21 21:52:09.379 INFO   [1F5168\91BE3D] Job '1F5168\91BE3D' started at 2026-11-22T02:52:09.379038423Z.
+2026-11-21 21:52:09.674 WARN   Design Warning: Board has 66 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 66 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 47 pin-to-pin clearance violations (first 5 shown):
+          - MK5.5 [net +3V3_MIC] <-> MK5.4 [net MIC_CLK0]
+          - MK5.2 [net +3V3_MIC] <-> MK5.1 [net MIC_D3]
+          - MK18.5 [net +3V3_MIC] <-> MK18.4 [net MIC_CLK7]
+          - MK3.5 [net +3V3_MIC] <-> MK3.4 [net MIC_CLK2]
+          - MK3.2 [net +3V3_MIC] <-> MK3.1 [net MIC_D11]
+          ... and 42 more
+      * 19 fixed trace/via clearance violations (first 5 shown):
+          - FixedVia#7213 [net PLN_112] <-> ObstacleArea#10
+          - FixedVia#7213 [net PLN_112] <-> ObstacleArea#2886
+          - FixedVia#7212 [net PLN_215] <-> ObstacleArea#2987
+          - FixedVia#7211 [net PLN_190] <-> ObstacleArea#2771
+          - FixedVia#7210 [net PLN_187] <-> MK48.3
+          ... and 14 more
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 66 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-11-21 21:52:09.741 INFO   [1F5168\91BE3D] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=15.
+2026-11-21 21:52:09.945 INFO   [1F5168\91BE3D] Fanout stage started on board '077257984d5b7b9c0b662137c82391bd' with 561 of 1346 SMD pins needing fanout (239 already connected, 546 netless).
+2026-11-21 21:52:20.441 INFO   [1F5168\91BE3D] Fanout pass #1 on board '11bcf1237a75cc5e2d32c2723809f98e' completed in 10.24 seconds with 469 SMD pins fanouted, 87 not routed, 0 insert errors, +265 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-11-21 21:52:24.489 INFO   [1F5168\91BE3D] Fanout pass #2 on board 'bad35eaa1d0800626c931adf4e85f82d' completed in 3.94 seconds with 91 SMD pins fanouted, 79 not routed, 0 insert errors, +49 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-11-21 21:52:26.238 INFO   [1F5168\91BE3D] Fanout pass #3 on board '9b537fb161368fac99b92a747b90fe84' completed in 1.63 seconds with 32 SMD pins fanouted, 30 not routed, 0 insert errors, +5 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-11-21 21:52:27.280 INFO   [1F5168\91BE3D] Fanout pass #4 on board '080da622eecd83bffffca04c80d51735' completed in 0.94 seconds with 15 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=400).
+2026-11-21 21:52:28.242 INFO   [1F5168\91BE3D] Fanout pass #5 on board '9b22e0046da5434cd6cc502e6e4cd6de' completed in 0.85 seconds with 14 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+2026-11-21 21:52:29.160 INFO   [1F5168\91BE3D] Fanout pass #6 on board 'a404dc12f4a61c47c458c8a51fbe7b54' completed in 0.81 seconds with 14 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-11-21 21:52:30.082 INFO   [1F5168\91BE3D] Fanout pass #7 on board '8e118a4d1950ed7f748eb58534040ab2' completed in 0.81 seconds with 14 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=700).
+2026-11-21 21:52:30.998 INFO   [1F5168\91BE3D] Fanout pass #8 on board 'ce5fe38e0bbea83de6b8922a46a8046d' completed in 0.81 seconds with 14 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=800).
+2026-11-21 21:52:30.998 INFO   Fanout stopped after 8 passes: no progress for 3 consecutive passes.
+2026-11-21 21:52:31.086 INFO   [1F5168\91BE3D] Fanout stage completed: started with 800 total SMD pins, completed in 20.99 seconds, escaped pins: 471/800 (58.9%), using 21.05 total CPU seconds, 23.23 GB total allocated, and 312.7 MB peak heap usage.
+2026-11-21 21:52:31.504 INFO   [1F5168\91BE3D] Auto-routing stage started on board 'ce5fe38e0bbea83de6b8922a46a8046d' with baseline score 210.75 for 315 unrouted items.
+2026-11-21 21:59:47.847 INFO   [1F5168\91BE3D] Auto-routing pass #1 on board 'ce5fe38e0bbea83de6b8922a46a8046d' was completed in 436.13 seconds with score 693.03 (106 unrouted and 66 violations), using 454.51 CPU seconds and the job allocated 485.91 GB of memory so far.
+2026-11-21 22:04:46.508 INFO   [1F5168\91BE3D] Auto-routing pass #2 on board '8401cc69890d1b694594558314478114' was completed in 298.12 seconds with score 736.42 (91 unrouted and 66 violations), using 750.40 CPU seconds and the job allocated 810.71 GB of memory so far.
+2026-11-21 22:09:40.075 INFO   [1F5168\91BE3D] Auto-routing pass #3 on board '509130f0c1227b781b75aa2a44f2aef1' was completed in 292.94 seconds with score 753.77 (85 unrouted and 66 violations), using 1042.33 CPU seconds and the job allocated 1128.41 GB of memory so far.
+2026-11-21 22:15:02.124 INFO   [1F5168\91BE3D] Auto-routing pass #4 on board '69d4c42dd04f879cd351147c66332e0d' was completed in 321.38 seconds with score 765.34 (81 unrouted and 66 violations), using 1361.94 CPU seconds and the job allocated 1465.53 GB of memory so far.
+2026-11-21 22:19:50.657 INFO   [1F5168\91BE3D] Auto-routing pass #5 on board '76911465166bb0bdb9de5b6cd15698f1' was completed in 287.94 seconds with score 747.99 (87 unrouted and 66 violations), using 1647.90 CPU seconds and the job allocated 1798.74 GB of memory so far.
+2026-11-21 22:25:03.621 INFO   [1F5168\91BE3D] Auto-routing pass #6 on board '77c69ce228d3974fa5527e62d4b84466' was completed in 312.34 seconds with score 774.02 (78 unrouted and 66 violations), using 1958.43 CPU seconds and the job allocated 2141.27 GB of memory so far.
+2026-11-21 22:30:30.153 INFO   [1F5168\91BE3D] Auto-routing pass #7 on board 'a4e18ecd354f6eeeae4a7df4fd236245' was completed in 325.79 seconds with score 791.37 (72 unrouted and 66 violations), using 2282.69 CPU seconds and the job allocated 2496.45 GB of memory so far.
+2026-11-21 22:35:34.752 INFO   [1F5168\91BE3D] Auto-routing pass #8 on board '02a4844f161f14b569000160df868542' was completed in 303.91 seconds with score 791.37 (72 unrouted and 66 violations), using 2584.24 CPU seconds and the job allocated 2827.75 GB of memory so far.
+2026-11-21 22:40:58.619 INFO   [1F5168\91BE3D] Auto-routing pass #9 on board '02a4844f161f14b569000160df868542' was completed in 323.80 seconds with score 779.80 (76 unrouted and 66 violations), using 2905.69 CPU seconds and the job allocated 3164.57 GB of memory so far.
+2026-11-21 22:51:31.918 INFO   [1F5168\91BE3D] Auto-routing pass #10 on board '55ba35545a804b9fbcc87957d412ab58' was completed in 632.68 seconds with score 791.37 (72 unrouted and 66 violations), using 3529.24 CPU seconds and the job allocated 3525.18 GB of memory so far.
+2026-11-21 23:00:38.282 INFO   [1F5168\91BE3D] Auto-routing pass #11 on board 'b6f2c547d965fd29e888e234f72529f7' was completed in 544.16 seconds with score 782.70 (75 unrouted and 66 violations), using 4069.90 CPU seconds and the job allocated 3897.73 GB of memory so far.
+2026-11-21 23:05:38.510 INFO   [1F5168\91BE3D] Auto-routing pass #12 on board '02a4844f161f14b569000160df868542' was completed in 0.00 seconds with score 791.37 (72 unrouted and 66 violations), using 4368.42 CPU seconds and the job allocated 4297.01 GB of memory so far.
+2026-11-21 23:05:39.937 INFO   [1F5168\91BE3D] Auto-routing stage completed: started with 459 unrouted nets, completed in 4409.72 seconds, final score: 791.37 (72 unrouted and 66 violations), using 4370.40 total CPU seconds, 4298.51 GB total allocated, and 2564.4 MB peak heap usage.
+2026-11-21 23:05:40.414 INFO   [1F5168\91BE3D] Skipping optimization stage: the board has 72 unrouted connection(s) (optimizer only runs on completely routed boards).
+2026-11-21 23:05:40.502 INFO   [1F5168\91BE3D] Job '1F5168\91BE3D' finished with state: COMPLETED (elapsed: 1 hour 13 minutes 31.12 seconds, finished at UTC: 2026-11-22T04:05:40.501731031Z).
+2026-11-21 23:05:40.533 INFO   Saving output file '/home/pstecklein/repos/nanobot/acoustic/acoustic.ses' (SES)...
+2026-11-21 23:05:40.544 INFO   Successfully saved output file '/home/pstecklein/repos/nanobot/acoustic/acoustic.ses' (236866 bytes).

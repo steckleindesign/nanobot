@@ -1,0 +1,3048 @@
+** Drc report for acoustic.kicad_pcb **
+** Created on 2026-12-05T17:21:00-0500 **
+
+** Found 532 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.3600 mm, 111.6078 mm): Segment of C28 on F.Silkscreen
+    @(184.0900 mm, 111.2500 mm): Reference field of C18
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(182.5100 mm, 111.6406 mm): Segment of C27 on F.Silkscreen
+    @(182.8400 mm, 111.5000 mm): Reference field of C28
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(188.5900 mm, 107.7500 mm): Reference field of C31
+    @(188.6100 mm, 107.8578 mm): Segment of C19 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.0900 mm, 107.5000 mm): Reference field of C30
+    @(184.7500 mm, 108.0900 mm): Reference field of C29
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(176.5700 mm, 114.2500 mm): Reference field of C60
+    @(176.5100 mm, 113.6406 mm): Segment of C61 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(191.8594 mm, 118.7600 mm): Segment of C15 on F.Silkscreen
+    @(192.5000 mm, 118.5900 mm): Reference field of C63
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.6200 mm, 114.6536 mm): Segment of R17 on B.Silkscreen
+    @(163.6700 mm, 114.5000 mm): Reference field of R20
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(166.6700 mm, 111.0000 mm): Reference field of R16
+    @(166.6200 mm, 111.1536 mm): Segment of R14 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(166.6200 mm, 113.6536 mm): Segment of R13 on B.Silkscreen
+    @(166.6700 mm, 113.5000 mm): Reference field of R15
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(129.5000 mm, 140.1500 mm): Reference field of C99
+    @(127.9489 mm, 137.8250 mm): Segment of MK16 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(129.5000 mm, 140.1500 mm): Reference field of C99
+    @(129.3685 mm, 139.9794 mm): Segment of MK16 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.5856 mm, 138.9913 mm): Reference field of MK8
+    @(139.0000 mm, 139.1500 mm): Reference field of C91
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(127.7913 mm, 139.2942 mm): Reference field of MK16
+    @(129.5000 mm, 140.1500 mm): Reference field of C99
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.5068 mm, 130.9737 mm): Reference field of MK29
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+    @(128.1944 mm, 131.3043 mm): Segment of MK29 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.3453 mm, 129.5050 mm): Segment of MK29 on B.Silkscreen
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(120.0697 mm, 119.1788 mm): Reference field of MK63
+    @(121.5000 mm, 119.6500 mm): Reference field of C146
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(130.5000 mm, 122.6500 mm): Reference field of C125
+    @(129.2269 mm, 122.5869 mm): Reference field of MK42
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(136.5000 mm, 114.6500 mm): Reference field of C138
+    @(135.2648 mm, 114.9341 mm): Reference field of MK55
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(130.5000 mm, 122.6500 mm): Reference field of C125
+    @(130.9461 mm, 122.5474 mm): Segment of MK42 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(128.7538 mm, 121.1871 mm): Segment of MK42 on B.Silkscreen
+    @(130.5000 mm, 122.6500 mm): Reference field of C125
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(162.1200 mm, 114.6536 mm): Segment of R20 on B.Silkscreen
+    @(162.1600 mm, 114.5000 mm): Reference field of C13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(150.4638 mm, 115.7733 mm): Reference field of MK47
+    @(152.2113 mm, 115.5900 mm): Segment of C130 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(151.5000 mm, 114.6500 mm): Reference field of C130
+    @(149.3133 mm, 114.8462 mm): Segment of MK47 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(151.8932 mm, 114.8172 mm): Segment of MK47 on B.Silkscreen
+    @(151.5000 mm, 114.6500 mm): Reference field of C130
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.9062 mm, 129.5488 mm): Reference field of MK21
+    @(140.2113 mm, 130.0900 mm): Segment of C104 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(149.0000 mm, 131.6500 mm): Reference field of C96
+    @(147.1724 mm, 131.5407 mm): Segment of MK13 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(148.2424 mm, 132.5597 mm): Reference field of MK13
+    @(149.7113 mm, 132.5900 mm): Segment of C96 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(151.8650 mm, 129.4600 mm): Segment of Y1 on B.Silkscreen
+    @(151.9200 mm, 126.2500 mm): Reference field of R21
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(155.9500 mm, 127.5000 mm): Reference field of Y1
+    @(156.1400 mm, 129.2113 mm): Segment of C33 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(149.7459 mm, 131.7249 mm): Segment of MK13 on B.Silkscreen
+    @(149.0000 mm, 131.6500 mm): Reference field of C96
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.0000 mm, 139.1500 mm): Reference field of C91
+    @(139.3022 mm, 139.0939 mm): Segment of MK8 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.0000 mm, 139.1500 mm): Reference field of C91
+    @(137.2297 mm, 137.5573 mm): Segment of MK8 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(144.0000 mm, 121.1500 mm): Reference field of C117
+    @(144.2650 mm, 121.1144 mm): Segment of MK34 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(144.0000 mm, 121.1500 mm): Reference field of C117
+    @(141.7391 mm, 120.5887 mm): Segment of MK34 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(144.7113 mm, 122.0900 mm): Segment of C117 on B.Silkscreen
+    @(142.6637 mm, 121.7413 mm): Reference field of MK34
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.6047 mm, 129.2804 mm): Segment of MK21 on B.Silkscreen
+    @(139.5000 mm, 129.1500 mm): Reference field of C104
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(136.5000 mm, 114.6500 mm): Reference field of C138
+    @(134.5021 mm, 113.6686 mm): Segment of MK55 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(136.9354 mm, 114.5263 mm): Segment of MK55 on B.Silkscreen
+    @(136.5000 mm, 114.6500 mm): Reference field of C138
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.2113 mm, 115.5900 mm): Segment of C138 on B.Silkscreen
+    @(135.2648 mm, 114.9341 mm): Reference field of MK55
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.2506 mm, 128.2246 mm): Segment of MK21 on B.Silkscreen
+    @(139.5000 mm, 129.1500 mm): Reference field of C104
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(165.1200 mm, 111.1536 mm): Segment of R16 on B.Silkscreen
+    @(165.3500 mm, 110.5000 mm): Reference field of C143
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(166.6078 mm, 107.8600 mm): Segment of C12 on B.Silkscreen
+    @(166.5000 mm, 107.8300 mm): Reference field of R18
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(167.4150 mm, 106.2600 mm): Segment of C14 on B.Silkscreen
+    @(166.5000 mm, 106.3400 mm): Reference field of C12
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.7350 mm, 133.4850 mm): Segment of D4 on B.Silkscreen
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.7350 mm, 131.2000 mm): Segment of D4 on B.Silkscreen
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.7350 mm, 133.4850 mm): Segment of D4 on B.Silkscreen
+    @(194.3500 mm, 133.0000 mm): Reference field of C140
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(194.2650 mm, 133.4850 mm): Segment of D4 on B.Silkscreen
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(194.3500 mm, 133.0000 mm): Reference field of C140
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(188.7113 mm, 128.8600 mm): Segment of C34 on B.Silkscreen
+    @(186.5000 mm, 128.8300 mm): Reference field of R23
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(189.0000 mm, 128.8300 mm): Reference field of R22
+    @(188.7113 mm, 128.8600 mm): Segment of C34 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(194.2650 mm, 133.4850 mm): Segment of D4 on B.Silkscreen
+    @(194.3500 mm, 133.0000 mm): Reference field of C140
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(185.8500 mm, 128.5000 mm): Reference field of C127
+    @(186.5000 mm, 128.8300 mm): Reference field of R23
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(182.5000 mm, 130.7000 mm): Reference field of C35
+    @(182.1762 mm, 130.1802 mm): Reference field of MK44
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(176.0900 mm, 146.7113 mm): Segment of C98 on B.Silkscreen
+    @(175.6322 mm, 147.0206 mm): Reference field of MK15
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(183.1476 mm, 151.4958 mm): Reference field of MK28
+    @(183.0900 mm, 151.2113 mm): Segment of C111 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(159.7387 mm, 128.3838 mm): Segment of MK18 on B.Silkscreen
+    @(159.8000 mm, 128.5000 mm): Reference field of C33
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.0000 mm, 129.7000 mm): Reference field of C25
+    @(170.9116 mm, 129.4043 mm): Polygon of MK31 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.6160 mm, 129.1760 mm): Reference field of MK31
+    @(171.0000 mm, 129.7000 mm): Reference field of C25
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(177.5900 mm, 137.7113 mm): Segment of C106 on B.Silkscreen
+    @(176.7594 mm, 138.5425 mm): Reference field of MK23
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.2113 mm, 122.4100 mm): Segment of C135 on B.Silkscreen
+    @(171.0000 mm, 122.3300 mm): Reference field of R19
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.1474 mm, 119.5953 mm): Segment of MK52 on B.Silkscreen
+    @(171.5000 mm, 119.6500 mm): Reference field of C135
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(167.5000 mm, 114.0700 mm): Reference field of D1
+    @(168.1700 mm, 113.5000 mm): Reference field of R13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.1700 mm, 111.0000 mm): Reference field of R14
+    @(168.2400 mm, 106.7400 mm): Segment of U5 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(169.6700 mm, 117.5000 mm): Reference field of R12
+    @(169.8644 mm, 116.6430 mm): Segment of MK52 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.5000 mm, 119.6500 mm): Reference field of C135
+    @(169.8644 mm, 116.6430 mm): Segment of MK52 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.8961 mm, 119.7592 mm): Polygon of MK52 on B.Silkscreen
+    @(171.5000 mm, 119.6500 mm): Reference field of C135
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(109.5000 mm, 115.3400 mm): Reference field of C82
+    @(109.6536 mm, 115.3800 mm): Segment of R32 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.5500 mm, 103.2550 mm): Segment of J3 on B.Silkscreen
+    @(111.4500 mm, 110.0000 mm): Reference field of U9
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(116.5978 mm, 126.6933 mm): Segment of MK50 on B.Silkscreen
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(116.5620 mm, 128.1704 mm): Reference field of MK50
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(118.1905 mm, 128.7231 mm): Segment of MK50 on B.Silkscreen
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(119.7875 mm, 117.7284 mm): Segment of MK63 on B.Silkscreen
+    @(121.5000 mm, 119.6500 mm): Reference field of C146
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(121.5000 mm, 119.6500 mm): Reference field of C146
+    @(121.7788 mm, 119.3688 mm): Segment of MK63 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(105.1700 mm, 107.5000 mm): Reference field of R36
+    @(105.2650 mm, 107.6900 mm): Segment of U9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(109.6078 mm, 103.8600 mm): Segment of C81 on B.Silkscreen
+    @(109.5000 mm, 103.8300 mm): Reference field of R31
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(105.1700 mm, 112.5000 mm): Reference field of R38
+    @(105.2650 mm, 107.6900 mm): Segment of U9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(109.5000 mm, 113.8300 mm): Reference field of R32
+    @(110.2800 mm, 113.8600 mm): Polygon of U9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(105.1700 mm, 110.0000 mm): Reference field of R35
+    @(105.2650 mm, 107.6900 mm): Segment of U9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(117.8507 mm, 137.7928 mm): Segment of MK37 on B.Silkscreen
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+    @(116.7310 mm, 135.4684 mm): Segment of MK37 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+    @(116.3789 mm, 136.9034 mm): Reference field of MK37
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(107.4009 mm, 136.7738 mm): Segment of MK58 on B.Silkscreen
+    @(108.5000 mm, 139.1500 mm): Reference field of C141
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5000 mm, 139.1500 mm): Reference field of C141
+    @(108.2006 mm, 139.2267 mm): Segment of MK58 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(120.9084 mm, 145.6460 mm): Segment of MK24 on B.Silkscreen
+    @(121.5000 mm, 145.6500 mm): Reference field of C107
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(120.3139 mm, 143.1354 mm): Segment of MK24 on B.Silkscreen
+    @(121.5000 mm, 145.6500 mm): Reference field of C107
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.8027 mm, 149.7412 mm): Reference field of MK11
+    @(126.9100 mm, 151.2113 mm): Segment of C94 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(127.8500 mm, 150.5000 mm): Reference field of C94
+    @(127.7242 mm, 148.5862 mm): Segment of MK11 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(127.8500 mm, 150.5000 mm): Reference field of C94
+    @(127.7657 mm, 151.1659 mm): Segment of MK11 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(110.6813 mm, 148.0417 mm): Segment of MK45 on B.Silkscreen
+    @(111.0000 mm, 148.1500 mm): Reference field of C128
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(110.4269 mm, 145.4743 mm): Segment of MK45 on B.Silkscreen
+    @(111.0000 mm, 148.1500 mm): Reference field of C128
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(124.3500 mm, 168.0000 mm): Reference field of C110
+    @(124.6526 mm, 166.1607 mm): Reference field of MK27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.1016 mm, 165.8714 mm): Segment of MK27 on B.Silkscreen
+    @(124.3500 mm, 168.0000 mm): Reference field of C110
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(124.4709 mm, 167.8708 mm): Segment of MK27 on B.Silkscreen
+    @(124.3500 mm, 168.0000 mm): Reference field of C110
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(120.8500 mm, 177.0000 mm): Reference field of C131
+    @(121.4542 mm, 175.2570 mm): Reference field of MK48
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(121.0460 mm, 176.9275 mm): Segment of MK48 on B.Silkscreen
+    @(120.8500 mm, 177.0000 mm): Reference field of C131
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(122.9288 mm, 175.1635 mm): Segment of MK48 on B.Silkscreen
+    @(120.8500 mm, 177.0000 mm): Reference field of C131
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.7432 mm, 172.2184 mm): Reference field of MK61
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+    @(113.1633 mm, 171.8105 mm): Segment of MK61 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.7033 mm, 173.9376 mm): Segment of MK61 on B.Silkscreen
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.8500 mm, 165.5000 mm): Reference field of C123
+    @(115.5626 mm, 164.1785 mm): Reference field of MK40
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.5626 mm, 164.1785 mm): Reference field of MK40
+    @(114.9100 mm, 166.2113 mm): Segment of C123 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(116.9157 mm, 163.5849 mm): Segment of MK40 on B.Silkscreen
+    @(115.8500 mm, 165.5000 mm): Reference field of C123
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.8500 mm, 165.5000 mm): Reference field of C123
+    @(115.7523 mm, 165.8877 mm): Segment of MK40 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.8500 mm, 166.0000 mm): Reference field of C97
+    @(135.7617 mm, 164.2622 mm): Segment of MK14 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.7397 mm, 165.8647 mm): Segment of MK14 on B.Silkscreen
+    @(133.8500 mm, 166.0000 mm): Reference field of C97
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.8500 mm, 157.5000 mm): Reference field of C89
+    @(133.7903 mm, 157.9623 mm): Segment of MK6 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.8500 mm, 157.5000 mm): Reference field of C89
+    @(135.1399 mm, 155.7635 mm): Segment of MK6 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(123.5731 mm, 158.6438 mm): Segment of MK19 on B.Silkscreen
+    @(123.3500 mm, 158.5000 mm): Reference field of C102
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(123.1572 mm, 156.9752 mm): Reference field of MK19
+    @(123.3500 mm, 158.5000 mm): Reference field of C102
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(124.4190 mm, 156.2064 mm): Segment of MK19 on B.Silkscreen
+    @(123.3500 mm, 158.5000 mm): Reference field of C102
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.8500 mm, 157.5000 mm): Reference field of C89
+    @(133.7424 mm, 156.2434 mm): Reference field of MK6
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(116.2122 mm, 152.2594 mm): Segment of MK32 on B.Silkscreen
+    @(115.8500 mm, 154.5000 mm): Reference field of C115
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.8500 mm, 154.5000 mm): Reference field of C115
+    @(115.9094 mm, 154.8216 mm): Segment of MK32 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.1449 mm, 153.2812 mm): Reference field of MK32
+    @(114.9100 mm, 155.2113 mm): Segment of C115 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(130.3500 mm, 177.0000 mm): Reference field of C118
+    @(130.6142 mm, 176.7351 mm): Segment of MK35 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(130.3500 mm, 177.0000 mm): Reference field of C118
+    @(132.8318 mm, 175.4165 mm): Segment of MK35 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.3500 mm, 173.5000 mm): Reference field of C105
+    @(139.4579 mm, 173.1453 mm): Segment of MK22 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.3500 mm, 173.5000 mm): Reference field of C105
+    @(141.9069 mm, 172.3337 mm): Segment of MK22 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.9617 mm, 158.1998 mm): Segment of MK53 on B.Silkscreen
+    @(108.3500 mm, 160.5000 mm): Reference field of C136
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.3199 mm, 160.6987 mm): Segment of MK53 on B.Silkscreen
+    @(108.3500 mm, 160.5000 mm): Reference field of C136
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(107.4100 mm, 161.2113 mm): Segment of C136 on B.Silkscreen
+    @(107.7676 mm, 159.0701 mm): Reference field of MK53
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(147.5098 mm, 190.2098 mm): Reference field of MK64
+    @(147.7113 mm, 189.9100 mm): Segment of C147 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(141.3867 mm, 183.2889 mm): Segment of MK43 on B.Silkscreen
+    @(141.3500 mm, 183.5000 mm): Reference field of C126
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(141.3500 mm, 183.5000 mm): Reference field of C126
+    @(142.6276 mm, 182.0984 mm): Reference field of MK43
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(141.3500 mm, 183.5000 mm): Reference field of C126
+    @(143.9220 mm, 182.8110 mm): Segment of MK43 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.0000 mm, 188.5700 mm): Reference field of FB3
+    @(168.6600 mm, 188.0000 mm): Reference field of C73
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(174.0000 mm, 189.6000 mm): Reference field of U8
+    @(178.0600 mm, 189.7100 mm): Segment of Y2 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(177.1600 mm, 185.0000 mm): Reference field of C74
+    @(177.1400 mm, 185.1078 mm): Segment of C76 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.4417 mm, 188.3604 mm): Segment of MK59 on B.Silkscreen
+    @(172.5000 mm, 188.3400 mm): Reference field of C67
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(175.6600 mm, 185.0000 mm): Reference field of C70
+    @(175.6400 mm, 185.1078 mm): Segment of C74 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.0000 mm, 188.5700 mm): Reference field of FB3
+    @(167.1600 mm, 188.0000 mm): Reference field of C80
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(167.1400 mm, 188.1078 mm): Segment of C73 on B.Silkscreen
+    @(167.1600 mm, 188.0000 mm): Reference field of C80
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.4790 mm, 183.5946 mm): Reference field of MK59
+    @(171.7113 mm, 182.9100 mm): Segment of C142 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.2113 mm, 177.9100 mm): Segment of C121 on B.Silkscreen
+    @(164.0094 mm, 178.4192 mm): Reference field of MK38
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(166.6600 mm, 191.0000 mm): Reference field of C78
+    @(167.0000 mm, 191.8300 mm): Reference field of R30
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(156.7113 mm, 184.9100 mm): Segment of C134 on B.Silkscreen
+    @(156.9935 mm, 185.2547 mm): Reference field of MK51
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(150.7113 mm, 176.9100 mm): Segment of C113 on B.Silkscreen
+    @(151.0290 mm, 177.0125 mm): Reference field of MK30
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(132.4915 mm, 184.5330 mm): Reference field of MK56
+    @(131.3500 mm, 186.0000 mm): Reference field of C139
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.9087 mm, 184.9510 mm): Segment of MK56 on B.Silkscreen
+    @(131.3500 mm, 186.0000 mm): Reference field of C139
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(131.5350 mm, 185.9622 mm): Segment of MK56 on B.Silkscreen
+    @(131.3500 mm, 186.0000 mm): Reference field of C139
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(143.3500 mm, 157.5000 mm): Reference field of C84
+    @(145.5879 mm, 155.9194 mm): Segment of MK1 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(143.2691 mm, 157.0504 mm): Segment of MK1 on B.Silkscreen
+    @(143.3500 mm, 157.5000 mm): Reference field of C84
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.0000 mm, 148.1500 mm): Reference field of C86
+    @(136.4934 mm, 147.8498 mm): Segment of MK3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.0000 mm, 148.1500 mm): Reference field of C86
+    @(135.5694 mm, 145.4409 mm): Segment of MK3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(156.2113 mm, 168.9100 mm): Segment of C100 on B.Silkscreen
+    @(156.6417 mm, 169.4716 mm): Reference field of MK17
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(147.7595 mm, 164.4451 mm): Reference field of MK9
+    @(147.7113 mm, 164.4100 mm): Segment of C92 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.9000 mm, 174.5000 mm): Reference field of U3
+    @(196.0150 mm, 175.2613 mm): Segment of C7 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(196.5000 mm, 171.0800 mm): Reference field of R6
+    @(197.2613 mm, 170.7350 mm): Segment of C11 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(170.0900 mm, 152.7113 mm): Segment of C90 on B.Silkscreen
+    @(169.6196 mm, 152.4405 mm): Reference field of MK7
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(192.0054 mm, 147.3322 mm): Reference field of MK49
+    @(192.0900 mm, 147.2113 mm): Segment of C132 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(167.8099 mm, 170.3136 mm): Reference field of MK25
+    @(167.2113 mm, 169.4100 mm): Segment of C108 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(188.5800 mm, 167.0000 mm): Reference field of R3
+    @(188.7859 mm, 167.3379 mm): Reference field of MK54
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(191.0100 mm, 171.1628 mm): Segment of FB1 on B.Silkscreen
+    @(191.0800 mm, 171.0000 mm): Reference field of R8
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(191.8700 mm, 170.8464 mm): Segment of R8 on B.Silkscreen
+    @(191.9300 mm, 171.0000 mm): Reference field of FB1
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.5700 mm, 161.2500 mm): Reference field of C4
+    @(195.6100 mm, 162.8600 mm): Segment of L1 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(196.4500 mm, 160.7500 mm): Reference field of L1
+    @(196.5150 mm, 160.9887 mm): Segment of C4 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(178.6600 mm, 185.0000 mm): Reference field of C76
+    @(179.5000 mm, 185.3400 mm): Reference field of C75
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.7500 mm, 189.5700 mm): Reference field of C10
+    @(194.1400 mm, 189.6100 mm): Segment of L3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(196.2500 mm, 190.4500 mm): Reference field of L3
+    @(196.0113 mm, 190.5150 mm): Segment of C10 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(189.5500 mm, 179.2500 mm): Reference field of L2
+    @(190.1000 mm, 179.2300 mm): Reference field of U7
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(190.1000 mm, 179.2300 mm): Reference field of U7
+    @(190.3900 mm, 177.1400 mm): Segment of L2 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(191.5000 mm, 184.1000 mm): Reference field of U4
+    @(191.6536 mm, 184.1300 mm): Segment of R9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(176.0000 mm, 185.5500 mm): Reference field of Y2
+    @(175.6600 mm, 185.0000 mm): Reference field of C70
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(174.0000 mm, 195.5700 mm): Reference field of C69
+    @(171.9400 mm, 195.5600 mm): Segment of U8 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(185.5900 mm, 140.7113 mm): Segment of C119 on B.Silkscreen
+    @(185.3168 mm, 141.4166 mm): Reference field of MK36
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.0000 mm, 134.3300 mm): Reference field of R26
+    @(183.2113 mm, 134.3600 mm): Segment of C35 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(190.9937 mm, 134.3278 mm): Reference field of MK57
+    @(191.5900 mm, 133.7113 mm): Segment of C140 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(192.9300 mm, 128.5000 mm): Reference field of D2
+    @(192.7650 mm, 129.9850 mm): Segment of D3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(162.2728 mm, 127.0155 mm): Segment of MK18 on B.Silkscreen
+    @(159.8000 mm, 128.5000 mm): Reference field of C33
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.5000 mm, 128.3300 mm): Reference field of R25
+    @(194.9300 mm, 128.5000 mm): Reference field of D3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(194.5900 mm, 110.5000 mm): Reference field of C56
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.2500 mm, 117.5700 mm): Reference field of C26
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.2500 mm, 111.0900 mm): Reference field of C21
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.0900 mm, 107.5000 mm): Reference field of C30
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.0000 mm, 116.8200 mm): Reference field of C15
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(176.5700 mm, 114.2500 mm): Reference field of C60
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.0900 mm, 111.2500 mm): Reference field of C18
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.7500 mm, 108.0900 mm): Reference field of C29
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(179.0900 mm, 112.5000 mm): Reference field of C38
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(182.8400 mm, 111.5000 mm): Reference field of C28
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.7500 mm, 119.5700 mm): Reference field of C37
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.5000 mm, 118.5900 mm): Reference field of C63
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(188.0000 mm, 120.3200 mm): Reference field of C36
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(180.5700 mm, 111.5000 mm): Reference field of C27
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.2500 mm, 112.5700 mm): Reference field of C17
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(176.5700 mm, 119.2500 mm): Reference field of C54
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(188.5900 mm, 107.7500 mm): Reference field of C31
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(109.5000 mm, 115.3400 mm): Reference field of C82
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(163.6700 mm, 114.5000 mm): Reference field of R20
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(107.0000 mm, 113.8300 mm): Reference field of R34
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(174.0000 mm, 189.6000 mm): Reference field of U8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.6600 mm, 191.0000 mm): Reference field of C78
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(188.0000 mm, 188.9200 mm): Reference field of R11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.7500 mm, 189.5700 mm): Reference field of C10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(109.5000 mm, 103.8300 mm): Reference field of R31
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(196.5000 mm, 171.0800 mm): Reference field of R6
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.6700 mm, 111.0000 mm): Reference field of R16
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.5000 mm, 121.7000 mm): Reference field of C23
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(121.5000 mm, 145.6500 mm): Reference field of C107
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(177.1600 mm, 185.0000 mm): Reference field of C74
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.8027 mm, 149.7412 mm): Reference field of MK11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(148.2424 mm, 132.5597 mm): Reference field of MK13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(186.5000 mm, 128.8300 mm): Reference field of R23
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(169.6196 mm, 152.4405 mm): Reference field of MK7
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.0000 mm, 188.5700 mm): Reference field of FB3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(196.5000 mm, 180.3300 mm): Reference field of R1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.1600 mm, 188.0000 mm): Reference field of C80
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(191.0800 mm, 171.0000 mm): Reference field of R8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(196.4500 mm, 160.7500 mm): Reference field of L1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.1600 mm, 193.5000 mm): Reference field of C79
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(142.6637 mm, 121.7413 mm): Reference field of MK34
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.5000 mm, 195.5700 mm): Reference field of C77
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(133.8500 mm, 166.0000 mm): Reference field of C97
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(127.8500 mm, 150.5000 mm): Reference field of C94
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(139.5000 mm, 129.1500 mm): Reference field of C104
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.5000 mm, 114.0700 mm): Reference field of D1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(171.0000 mm, 122.3300 mm): Reference field of R19
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(183.1476 mm, 151.4958 mm): Reference field of MK28
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.4638 mm, 115.7733 mm): Reference field of MK47
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(191.5000 mm, 184.1000 mm): Reference field of U4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(190.1700 mm, 189.5000 mm): Reference field of R2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(164.0094 mm, 178.4192 mm): Reference field of MK38
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.3500 mm, 110.5000 mm): Reference field of C143
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(147.5098 mm, 190.2098 mm): Reference field of MK64
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(151.0290 mm, 177.0125 mm): Reference field of MK30
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(151.5000 mm, 114.6500 mm): Reference field of C130
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.0000 mm, 134.3300 mm): Reference field of R26
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.1600 mm, 114.5000 mm): Reference field of C13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(189.0000 mm, 128.8300 mm): Reference field of R22
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.1700 mm, 114.5000 mm): Reference field of R17
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.7500 mm, 182.0700 mm): Reference field of C9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(151.9200 mm, 126.2500 mm): Reference field of R21
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(191.9300 mm, 171.0000 mm): Reference field of FB1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(149.0000 mm, 131.6500 mm): Reference field of C96
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(188.3500 mm, 140.0000 mm): Reference field of C119
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(155.9500 mm, 127.5000 mm): Reference field of Y1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.5000 mm, 196.8400 mm): Reference field of C72
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.6600 mm, 195.0000 mm): Reference field of C68
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(137.9062 mm, 129.5488 mm): Reference field of MK21
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(108.5000 mm, 139.1500 mm): Reference field of C141
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(115.1449 mm, 153.2812 mm): Reference field of MK32
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(147.7595 mm, 164.4451 mm): Reference field of MK9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(109.5000 mm, 113.8300 mm): Reference field of R32
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(175.6600 mm, 185.0000 mm): Reference field of C70
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(196.2500 mm, 190.4500 mm): Reference field of L3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(160.7500 mm, 116.0000 mm): Reference field of SW1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.5000 mm, 107.8300 mm): Reference field of R18
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.4300 mm, 193.0000 mm): Reference field of C71
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.0054 mm, 147.3322 mm): Reference field of MK49
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(107.7676 mm, 159.0701 mm): Reference field of MK53
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(173.6158 mm, 119.7601 mm): Reference field of MK52
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.9300 mm, 128.5000 mm): Reference field of D2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(182.5000 mm, 130.7000 mm): Reference field of C35
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.6700 mm, 113.5000 mm): Reference field of R15
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.0000 mm, 135.2500 mm): Reference field of SW2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.9000 mm, 174.5000 mm): Reference field of U3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(176.0000 mm, 185.5500 mm): Reference field of Y2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(115.8500 mm, 165.5000 mm): Reference field of C123
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(185.8500 mm, 128.5000 mm): Reference field of C127
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(185.3168 mm, 141.4166 mm): Reference field of MK36
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(169.1700 mm, 196.0000 mm): Reference field of R29
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(194.3500 mm, 133.0000 mm): Reference field of C140
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.5000 mm, 113.5900 mm): Reference field of C58
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(178.5000 mm, 110.5900 mm): Reference field of C39
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.5900 mm, 110.5000 mm): Reference field of C56
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(185.7500 mm, 104.5900 mm): Reference field of C51
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(175.0900 mm, 107.5000 mm): Reference field of C40
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.5000 mm, 104.5900 mm): Reference field of C45
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(181.2500 mm, 114.5700 mm): Reference field of C49
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(193.5000 mm, 108.5900 mm): Reference field of C53
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.2500 mm, 117.5700 mm): Reference field of C26
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(192.2500 mm, 111.0900 mm): Reference field of C21
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.0900 mm, 107.5000 mm): Reference field of C30
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(192.0000 mm, 116.8200 mm): Reference field of C15
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.8200 mm, 119.0000 mm): Reference field of C48
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(176.5700 mm, 114.2500 mm): Reference field of C60
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(185.7500 mm, 122.0700 mm): Reference field of C42
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.0900 mm, 111.2500 mm): Reference field of C18
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.5000 mm, 121.5900 mm): Reference field of C65
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(190.5900 mm, 110.5000 mm): Reference field of C20
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(181.8400 mm, 108.7500 mm): Reference field of C46
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(181.5000 mm, 121.5700 mm): Reference field of C43
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.5000 mm, 112.5900 mm): Reference field of C57
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(193.5000 mm, 115.5900 mm): Reference field of C59
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.0900 mm, 116.5000 mm): Reference field of C32
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.7500 mm, 108.0900 mm): Reference field of C29
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(175.0900 mm, 104.5000 mm): Reference field of C44
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(187.0900 mm, 107.7500 mm): Reference field of C19
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.5000 mm, 105.5900 mm): Reference field of C47
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.0900 mm, 112.5000 mm): Reference field of C38
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(182.8400 mm, 111.5000 mm): Reference field of C28
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.5000 mm, 103.5900 mm): Reference field of C52
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.7500 mm, 119.5700 mm): Reference field of C37
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(192.5000 mm, 118.5900 mm): Reference field of C63
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.5000 mm, 102.5900 mm): Reference field of C50
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(190.5900 mm, 116.2500 mm): Reference field of C24
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(186.5700 mm, 118.7500 mm): Reference field of C16
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(174.5700 mm, 117.5000 mm): Reference field of C55
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(174.5700 mm, 113.5000 mm): Reference field of C61
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.0000 mm, 120.3200 mm): Reference field of C36
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.5000 mm, 122.5900 mm): Reference field of C64
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.5700 mm, 111.5000 mm): Reference field of C27
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.2500 mm, 112.5700 mm): Reference field of C17
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.5000 mm, 107.5900 mm): Reference field of C41
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(176.5700 mm, 119.2500 mm): Reference field of C54
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.5000 mm, 119.5900 mm): Reference field of C62
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.5900 mm, 107.7500 mm): Reference field of C31
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.5900 mm, 114.0000 mm): Reference field of C22
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(130.3500 mm, 177.0000 mm): Reference field of C118
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(159.8000 mm, 128.5000 mm): Reference field of C33
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(109.5000 mm, 115.3400 mm): Reference field of C82
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.6700 mm, 114.5000 mm): Reference field of R20
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.5000 mm, 171.5700 mm): Reference field of FB2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(131.3500 mm, 186.0000 mm): Reference field of C139
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.0000 mm, 113.8300 mm): Reference field of R34
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(174.0000 mm, 189.6000 mm): Reference field of U8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(185.8500 mm, 150.5000 mm): Reference field of C111
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.8500 mm, 146.5000 mm): Reference field of C132
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.5700 mm, 161.2500 mm): Reference field of C4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(116.5620 mm, 128.1704 mm): Reference field of MK50
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.5000 mm, 190.9300 mm): Reference field of C8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(147.0000 mm, 187.1500 mm): Reference field of C147
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(190.1000 mm, 179.2300 mm): Reference field of U7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(144.0000 mm, 121.1500 mm): Reference field of C117
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(117.6700 mm, 110.0000 mm): Reference field of R37
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.6600 mm, 191.0000 mm): Reference field of C78
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.0000 mm, 188.9200 mm): Reference field of R11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(198.4300 mm, 175.0000 mm): Reference field of C7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.7500 mm, 189.5700 mm): Reference field of C10
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(105.1700 mm, 107.5000 mm): Reference field of R36
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(109.5000 mm, 103.8300 mm): Reference field of R31
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.7012 mm, 147.2182 mm): Reference field of MK2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(137.0000 mm, 148.1500 mm): Reference field of C86
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(159.8500 mm, 123.5000 mm): Reference field of C109
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.5000 mm, 157.1500 mm): Reference field of C95
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(127.7913 mm, 139.2942 mm): Reference field of MK16
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(155.5000 mm, 166.1500 mm): Reference field of C100
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(116.3789 mm, 136.9034 mm): Reference field of MK37
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.8500 mm, 154.5000 mm): Reference field of C115
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.0000 mm, 103.8300 mm): Reference field of R33
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(137.5856 mm, 138.9913 mm): Reference field of MK8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.6160 mm, 129.1760 mm): Reference field of MK31
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.0000 mm, 129.7000 mm): Reference field of C25
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.5000 mm, 171.0800 mm): Reference field of R6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.9300 mm, 178.7500 mm): Reference field of C6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(134.2844 mm, 164.2336 mm): Reference field of MK14
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(189.5500 mm, 179.2500 mm): Reference field of L2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(109.6039 mm, 146.7014 mm): Reference field of MK45
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(156.9935 mm, 185.2547 mm): Reference field of MK51
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.6700 mm, 111.0000 mm): Reference field of R16
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(168.6600 mm, 188.0000 mm): Reference field of C73
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.5000 mm, 121.7000 mm): Reference field of C23
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(186.6500 mm, 187.2300 mm): Reference field of U6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.8500 mm, 152.0000 mm): Reference field of C90
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.0000 mm, 191.8300 mm): Reference field of R30
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(159.8500 mm, 138.0000 mm): Reference field of C88
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(121.5000 mm, 145.6500 mm): Reference field of C107
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.4790 mm, 183.5946 mm): Reference field of MK59
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(124.3500 mm, 168.0000 mm): Reference field of C110
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(177.1600 mm, 185.0000 mm): Reference field of C74
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.8099 mm, 170.3136 mm): Reference field of MK25
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(120.0697 mm, 119.1788 mm): Reference field of MK63
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(162.5000 mm, 175.1500 mm): Reference field of C121
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(126.8027 mm, 149.7412 mm): Reference field of MK11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(178.8544 mm, 166.6013 mm): Reference field of MK33
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(178.8500 mm, 146.0000 mm): Reference field of C98
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(148.2424 mm, 132.5597 mm): Reference field of MK13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(186.5000 mm, 128.8300 mm): Reference field of R23
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(169.6196 mm, 152.4405 mm): Reference field of MK7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(129.5000 mm, 140.1500 mm): Reference field of C99
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.9200 mm, 169.0000 mm): Reference field of R5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(168.0000 mm, 188.5700 mm): Reference field of FB3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.5000 mm, 180.3300 mm): Reference field of R1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.1600 mm, 188.0000 mm): Reference field of C80
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(105.1700 mm, 112.5000 mm): Reference field of R38
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(175.0000 mm, 154.1500 mm): Reference field of C103
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.0000 mm, 125.2000 mm): Reference field of C34
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.9300 mm, 189.0000 mm): Reference field of FB4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(176.7594 mm, 138.5425 mm): Reference field of MK23
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.0800 mm, 171.0000 mm): Reference field of R8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.4500 mm, 160.7500 mm): Reference field of L1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.2809 mm, 155.5291 mm): Reference field of MK62
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(120.8500 mm, 177.0000 mm): Reference field of C131
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.1600 mm, 193.5000 mm): Reference field of C79
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(142.6637 mm, 121.7413 mm): Reference field of MK34
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(170.5000 mm, 195.5700 mm): Reference field of C77
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(133.8500 mm, 166.0000 mm): Reference field of C97
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(127.8500 mm, 150.5000 mm): Reference field of C94
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.5800 mm, 167.0000 mm): Reference field of R3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(139.5000 mm, 129.1500 mm): Reference field of C104
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(187.0000 mm, 100.5000 mm): Reference field of U1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.5000 mm, 114.0700 mm): Reference field of D1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(156.0000 mm, 182.1500 mm): Reference field of C134
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.0000 mm, 122.3300 mm): Reference field of R19
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.0000 mm, 170.3300 mm): Reference field of R7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.1476 mm, 151.4958 mm): Reference field of MK28
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(174.0000 mm, 195.5700 mm): Reference field of C69
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.3949 mm, 112.0820 mm): Reference field of MK60
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(135.2648 mm, 114.9341 mm): Reference field of MK55
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(109.5000 mm, 102.3400 mm): Reference field of C81
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.0700 mm, 161.2500 mm): Reference field of C3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(192.0000 mm, 169.6700 mm): Reference field of R4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.5000 mm, 188.3400 mm): Reference field of C67
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(150.4638 mm, 115.7733 mm): Reference field of MK47
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(178.6600 mm, 185.0000 mm): Reference field of C76
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.5000 mm, 184.1000 mm): Reference field of U4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(156.6417 mm, 169.4716 mm): Reference field of MK17
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(133.7424 mm, 156.2434 mm): Reference field of MK6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(154.9820 mm, 139.4529 mm): Reference field of MK5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.3500 mm, 146.0000 mm): Reference field of C85
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(123.3500 mm, 158.5000 mm): Reference field of C102
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.5000 mm, 166.6500 mm): Reference field of C108
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(190.1700 mm, 189.5000 mm): Reference field of R2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(150.0000 mm, 174.1500 mm): Reference field of C113
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.4500 mm, 110.0000 mm): Reference field of U9
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(133.8500 mm, 157.5000 mm): Reference field of C89
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.4300 mm, 132.0000 mm): Reference field of D4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(157.6259 mm, 158.8909 mm): Reference field of MK4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(164.0094 mm, 178.4192 mm): Reference field of MK38
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.3500 mm, 110.5000 mm): Reference field of C143
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(147.5098 mm, 190.2098 mm): Reference field of MK64
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(131.3715 mm, 175.1912 mm): Reference field of MK35
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(176.6153 mm, 158.6612 mm): Reference field of MK20
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(182.1762 mm, 130.1802 mm): Reference field of MK44
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(168.1700 mm, 113.5000 mm): Reference field of R13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(130.5000 mm, 122.6500 mm): Reference field of C125
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(129.2269 mm, 122.5869 mm): Reference field of MK42
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.0000 mm, 168.3200 mm): Reference field of C11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.0000 mm, 148.1500 mm): Reference field of C128
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(151.0290 mm, 177.0125 mm): Reference field of MK30
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(113.3650 mm, 102.2550 mm): Reference field of J3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(151.5000 mm, 114.6500 mm): Reference field of C130
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.2199 mm, 131.8001 mm): Reference field of MK18
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.0000 mm, 102.8400 mm): Reference field of C66
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.0000 mm, 134.3300 mm): Reference field of R26
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(162.1600 mm, 114.5000 mm): Reference field of C13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(189.0000 mm, 128.8300 mm): Reference field of R22
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(106.8606 mm, 138.1490 mm): Reference field of MK58
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(132.4915 mm, 184.5330 mm): Reference field of MK56
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.1700 mm, 114.5000 mm): Reference field of R17
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(175.5000 mm, 171.1500 mm): Reference field of C129
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.5626 mm, 164.1785 mm): Reference field of MK40
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.7500 mm, 182.0700 mm): Reference field of C9
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(189.0700 mm, 174.5000 mm): Reference field of C5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(151.9200 mm, 126.2500 mm): Reference field of R21
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.9300 mm, 171.0000 mm): Reference field of FB1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.4938 mm, 120.9772 mm): Reference field of MK39
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(147.0000 mm, 161.6500 mm): Reference field of C92
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.5000 mm, 119.6500 mm): Reference field of C135
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(149.0000 mm, 131.6500 mm): Reference field of C96
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.3500 mm, 137.0000 mm): Reference field of C106
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(186.5000 mm, 135.3300 mm): Reference field of R24
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.5000 mm, 150.6500 mm): Reference field of C145
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.3500 mm, 140.0000 mm): Reference field of C119
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.0000 mm, 180.1500 mm): Reference field of C142
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(155.9500 mm, 127.5000 mm): Reference field of Y1
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(118.7649 mm, 126.4420 mm): Footprint MK50
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(130.1293 mm, 137.7535 mm): Footprint MK16
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(118.9015 mm, 135.6883 mm): Footprint MK37
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(112.3903 mm, 146.4253 mm): Footprint MK45
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(148.4423 mm, 129.7668 mm): Footprint MK13
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(136.1957 mm, 112.2934 mm): Footprint MK55
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(122.3865 mm, 143.8161 mm): Footprint MK24
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(139.0520 mm, 126.9939 mm): Footprint MK21
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(179.0500 mm, 198.1000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(188.4500 mm, 198.1000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(188.4500 mm, 200.0000 mm): Segment of J1 on B.Silkscreen
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(186.0000 mm, 115.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(187.0000 mm, 116.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(183.0000 mm, 118.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(186.0000 mm, 111.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(181.0000 mm, 113.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(183.0000 mm, 117.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(186.0000 mm, 109.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(186.0000 mm, 113.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(188.0000 mm, 111.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(184.0000 mm, 110.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(183.0000 mm, 112.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(186.0000 mm, 112.0000 mm): Via [CFG_CCLK] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(179.0000 mm, 117.0000 mm): Via [CFG_CS_B] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 115.0000 mm): Via [CFG_D2] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 116.0000 mm): Via [CFG_D3] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(187.0000 mm, 118.0000 mm): Via [CFG_M0] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(179.0000 mm, 120.0000 mm): Via [CLK50] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(187.0000 mm, 108.0000 mm): Via [FPGA_DONE] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(186.0000 mm, 118.0000 mm): Via [FPGA_INIT_B] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(186.0000 mm, 114.0000 mm): Via [FPGA_PROG_B] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(192.0000 mm, 122.0000 mm): Via [FT_AC8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(190.0000 mm, 122.0000 mm): Via [FT_AC9] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(180.0000 mm, 121.0000 mm): Via [FT_CLKOUT] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(194.0000 mm, 122.0000 mm): Via [FT_OE_B] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(193.0000 mm, 122.0000 mm): Via [FT_PWRSAV_B] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(195.0000 mm, 122.0000 mm): Via [FT_SIWU] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(186.0000 mm, 119.0000 mm): Via [JTAG_TCK] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(185.0000 mm, 116.0000 mm): Via [JTAG_TDI] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(185.0000 mm, 118.0000 mm): Via [JTAG_TDO] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(185.0000 mm, 117.0000 mm): Via [JTAG_TMS] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(178.0000 mm, 103.0000 mm): Via [LED1] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 103.0000 mm): Via [LED2] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(178.0000 mm, 104.0000 mm): Via [MIC_CLK] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(180.0000 mm, 122.0000 mm): Via [MIC_D0] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(179.0000 mm, 122.0000 mm): Via [MIC_D1] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 117.0000 mm): Via [MIC_D10] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 113.0000 mm): Via [MIC_D12] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 112.0000 mm): Via [MIC_D14] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 111.0000 mm): Via [MIC_D15] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(178.0000 mm, 110.0000 mm): Via [MIC_D17] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 110.0000 mm): Via [MIC_D18] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(178.0000 mm, 122.0000 mm): Via [MIC_D2] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(178.0000 mm, 109.0000 mm): Via [MIC_D20] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(178.0000 mm, 108.0000 mm): Via [MIC_D22] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 108.0000 mm): Via [MIC_D23] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(178.0000 mm, 107.0000 mm): Via [MIC_D25] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 107.0000 mm): Via [MIC_D26] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 106.0000 mm): Via [MIC_D27] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(178.0000 mm, 105.0000 mm): Via [MIC_D29] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 122.0000 mm): Via [MIC_D3] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 105.0000 mm): Via [MIC_D30] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 121.0000 mm): Via [MIC_D4] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 120.0000 mm): Via [MIC_D6] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 118.0000 mm): Via [MIC_D9] on F.Cu - B.Cu
+
+** Found 317 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(172.4750 mm, 132.0000 mm): Pad 1 [+1V8] of C25 on B.Cu
+    @(183.4750 mm, 119.0000 mm): Track [+1V8] on F.Cu, length 1.1071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(172.4750 mm, 132.0000 mm): Pad 1 [+1V8] of C25 on B.Cu
+    @(197.0100 mm, 172.2500 mm): Pad 1 [+1V8] of R6 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(182.0000 mm, 112.2750 mm): Track [+1V8] on F.Cu, length 1.2352 mm
+    @(171.4800 mm, 104.0000 mm): Pad 1 [+1V8] of C66 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(182.0000 mm, 112.2750 mm): Track [+1V8] on F.Cu, length 1.2352 mm
+    @(184.0000 mm, 111.9800 mm): Track [+1V8] on F.Cu, length 1.0002 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(183.0000 mm, 117.0000 mm): Via [+1V8] on F.Cu - B.Cu
+    @(183.4750 mm, 119.0000 mm): Track [+1V8] on F.Cu, length 1.1071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(184.2700 mm, 109.2500 mm): Track [+1V8] on F.Cu, length 0.7971 mm
+    @(184.0000 mm, 111.9800 mm): Track [+1V8] on F.Cu, length 1.0002 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.2500 mm, 107.9800 mm): Track [+1V8] on F.Cu, length 1.6042 mm
+    @(186.0000 mm, 109.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.0000 mm, 115.0000 mm): Via [+1V8] on F.Cu - B.Cu
+    @(186.5000 mm, 113.5000 mm): Track [+1V8] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.0000 mm, 115.0000 mm): Via [+1V8] on F.Cu - B.Cu
+    @(184.2500 mm, 116.9800 mm): Track [+1V8] on F.Cu, length 1.2502 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.5000 mm, 109.5000 mm): Track [+1V8] on B.Cu, length 0.7071 mm
+    @(186.0000 mm, 111.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.5000 mm, 111.5000 mm): Track [+1V8] on B.Cu, length 0.7071 mm
+    @(186.0000 mm, 113.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.5000 mm, 111.5000 mm): Track [+1V8] on B.Cu, length 0.7071 mm
+    @(188.0000 mm, 111.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.5000 mm, 115.5000 mm): Track [+1V8] on B.Cu, length 0.7071 mm
+    @(187.0000 mm, 116.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(188.0000 mm, 111.0000 mm): Via [+1V8] on F.Cu - B.Cu
+    @(189.7500 mm, 108.2300 mm): Pad 1 [+1V8] of C31 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(192.5000 mm, 180.7500 mm): Pad 2 [+1V8] of L2 on B.Cu
+    @(196.2500 mm, 179.7000 mm): Pad 1 [+1V8] of C6 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(196.2500 mm, 179.7000 mm): Pad 1 [+1V8] of C6 on B.Cu
+    @(196.7500 mm, 175.9500 mm): Pad 1 [+1V8] of C7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(196.7500 mm, 175.9500 mm): Pad 1 [+1V8] of C7 on B.Cu
+    @(197.0100 mm, 172.2500 mm): Pad 1 [+1V8] of R6 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(119.0000 mm, 130.5000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(118.2560 mm, 127.9058 mm): Pad 5 [+3V3_MIC] of MK50 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(121.8659 mm, 176.9213 mm): Pad 5 [+3V3_MIC] of MK48 on B.Cu
+    @(119.0000 mm, 177.5000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(122.0000 mm, 121.5000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(121.6673 mm, 118.5566 mm): Pad 5 [+3V3_MIC] of MK63 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(122.5000 mm, 168.5000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(125.2826 mm, 167.7553 mm): Pad 5 [+3V3_MIC] of MK27 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(128.5000 mm, 133.0000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(128.1503 mm, 130.4856 mm): Pad 5 [+3V3_MIC] of MK29 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.5572 mm, 165.9262 mm): Pad 5 [+3V3_MIC] of MK14 on B.Cu
+    @(136.3805 mm, 165.5301 mm): Pad 2 [+3V3_MIC] of MK14 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.5572 mm, 165.9262 mm): Pad 5 [+3V3_MIC] of MK14 on B.Cu
+    @(132.0000 mm, 166.5000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(138.2934 mm, 136.6305 mm): Pad 2 [+3V3_MIC] of MK8 on B.Cu
+    @(139.1493 mm, 138.2884 mm): Pad 5 [+3V3_MIC] of MK8 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.5000 mm, 141.0000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(139.1493 mm, 138.2884 mm): Pad 5 [+3V3_MIC] of MK8 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(166.0000 mm, 159.0000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(165.7168 mm, 161.9557 mm): Pad 5 [+3V3_MIC] of MK12 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(166.2305 mm, 138.2241 mm): Pad 5 [+3V3_MIC] of MK10 on B.Cu
+    @(164.5041 mm, 138.9318 mm): Pad 2 [+3V3_MIC] of MK10 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(169.0000 mm, 138.5000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(166.2305 mm, 138.2241 mm): Pad 5 [+3V3_MIC] of MK10 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(172.2735 mm, 127.4961 mm): Pad 5 [+3V3_MIC] of MK31 on B.Cu
+    @(170.4681 mm, 127.9673 mm): Pad 2 [+3V3_MIC] of MK31 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(172.9750 mm, 121.5000 mm): Pad 1 [+3V3_MIC] of C135 on B.Cu
+    @(172.2735 mm, 127.4961 mm): Pad 5 [+3V3_MIC] of MK31 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(173.5003 mm, 118.0496 mm): Pad 5 [+3V3_MIC] of MK52 on B.Cu
+    @(172.9750 mm, 121.5000 mm): Pad 1 [+3V3_MIC] of C135 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(175.0000 mm, 129.0000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(172.2735 mm, 127.4961 mm): Pad 5 [+3V3_MIC] of MK31 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.0000 mm, 173.0000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(175.7207 mm, 175.7660 mm): Pad 5 [+3V3_MIC] of MK46 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(181.4809 mm, 128.6131 mm): Pad 5 [+3V3_MIC] of MK44 on B.Cu
+    @(179.8189 mm, 129.4609 mm): Pad 2 [+3V3_MIC] of MK44 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(184.0000 mm, 129.0000 mm): Via [+3V3_MIC] on F.Cu - B.Cu
+    @(181.4809 mm, 128.6131 mm): Pad 5 [+3V3_MIC] of MK44 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(188.4500 mm, 172.5000 mm): Pad 1 [+5V] of C1 on B.Cu
+    @(190.5000 mm, 173.7250 mm): Pad 1 [+5V] of C5 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(190.3625 mm, 187.4500 mm): Pad 4 [+5V] of U4 on B.Cu
+    @(190.7250 mm, 189.5000 mm): Pad 1 [+5V] of C8 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(190.5000 mm, 173.7250 mm): Pad 1 [+5V] of C5 on B.Cu
+    @(192.5500 mm, 173.3625 mm): Pad 4 [+5V] of U3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(190.5000 mm, 173.7250 mm): Pad 1 [+5V] of C5 on B.Cu
+    @(190.3625 mm, 187.4500 mm): Pad 4 [+5V] of U4 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(191.5500 mm, 164.3625 mm): Pad 1 [+5V] of U2 on B.Cu
+    @(193.4500 mm, 166.6375 mm): Pad 4 [+5V] of U2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(192.2500 mm, 170.4900 mm): Pad 1 [+5V] of R8 on B.Cu
+    @(190.5000 mm, 170.2125 mm): Pad 2 [+5V] of FB1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(192.2500 mm, 170.4900 mm): Pad 1 [+5V] of R8 on B.Cu
+    @(193.7500 mm, 169.5100 mm): Pad 1 [+5V] of R5 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(192.2500 mm, 170.4900 mm): Pad 1 [+5V] of R8 on B.Cu
+    @(192.5500 mm, 173.3625 mm): Pad 4 [+5V] of U3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(193.7500 mm, 169.5100 mm): Pad 1 [+5V] of R5 on B.Cu
+    @(193.4500 mm, 166.6375 mm): Pad 4 [+5V] of U2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(195.5000 mm, 166.2750 mm): Pad 1 [+5V] of C2 on B.Cu
+    @(193.4500 mm, 166.6375 mm): Pad 4 [+5V] of U2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(189.0000 mm, 137.1250 mm): Pad 1 [BTN1] of SW2 on B.Cu
+    @(195.0000 mm, 137.1250 mm): Pad 1 [BTN1] of SW2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(194.9900 mm, 129.5000 mm): Pad 2 [BTN1] of R25 on B.Cu
+    @(178.5000 mm, 102.5000 mm): Pad A20 [BTN1] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(195.0000 mm, 137.1250 mm): Pad 1 [BTN1] of SW2 on B.Cu
+    @(194.9900 mm, 129.5000 mm): Pad 2 [BTN1] of R25 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.5000 mm, 112.5000 mm): Track [CFG_CCLK] on B.Cu, length 0.7071 mm
+    @(170.3650 mm, 105.9125 mm): Pad 6 [CFG_CCLK] of U5 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(172.9050 mm, 113.0875 mm): Pad 1 [CFG_CS_B] of U5 on B.Cu
+    @(164.0000 mm, 113.9900 mm): Pad 2 [CFG_CS_B] of R17 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(179.5000 mm, 117.5000 mm): Track [CFG_CS_B] on B.Cu, length 0.7071 mm
+    @(172.9050 mm, 113.0875 mm): Pad 1 [CFG_CS_B] of U5 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(169.0950 mm, 105.9125 mm): Pad 5 [CFG_D0] of U5 on B.Cu
+    @(176.5000 mm, 115.5000 mm): Pad P22 [CFG_D0] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(171.6350 mm, 113.0875 mm): Pad 2 [CFG_D1] of U5 on B.Cu
+    @(176.5000 mm, 116.5000 mm): Pad R22 [CFG_D1] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.9900 mm, 109.0000 mm): Pad 2 [CFG_D2] of R18 on B.Cu
+    @(170.3650 mm, 113.0875 mm): Pad 3 [CFG_D2] of U5 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(170.3650 mm, 113.0875 mm): Pad 3 [CFG_D2] of U5 on B.Cu
+    @(177.5000 mm, 115.5000 mm): Track [CFG_D2] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(170.4900 mm, 123.5000 mm): Pad 2 [CFG_D3] of R19 on B.Cu
+    @(177.5000 mm, 116.5000 mm): Track [CFG_D3] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(171.6350 mm, 105.9125 mm): Pad 7 [CFG_D3] of U5 on B.Cu
+    @(177.5000 mm, 116.5000 mm): Track [CFG_D3] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(187.5000 mm, 118.5000 mm): Track [CFG_M0] on B.Cu, length 0.7071 mm
+    @(168.5000 mm, 116.9900 mm): Pad 2 [CFG_M0] of R12 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.5000 mm, 110.4900 mm): Pad 2 [CFG_PUDC] of R16 on B.Cu
+    @(176.5000 mm, 118.5000 mm): Pad U22 [CFG_PUDC] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(179.5000 mm, 120.5000 mm): Track [CLK50] on B.Cu, length 0.7071 mm
+    @(150.7500 mm, 125.7400 mm): Pad 2 [CLK50] of R21 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(150.7500 mm, 126.7600 mm): Pad 1 [CLK50_R] of R21 on B.Cu
+    @(154.3250 mm, 126.4500 mm): Pad 3 [CLK50_R] of Y1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(191.4900 mm, 168.5000 mm): Pad 1 [FB_1V0] of R4 on B.Cu
+    @(191.5500 mm, 166.6375 mm): Pad 6 [FB_1V0] of U2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(191.5500 mm, 166.6375 mm): Pad 6 [FB_1V0] of U2 on B.Cu
+    @(189.7500 mm, 167.5100 mm): Pad 2 [FB_1V0] of R3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(194.5100 mm, 171.5000 mm): Pad 1 [FB_1V8] of R7 on B.Cu
+    @(194.4500 mm, 173.3625 mm): Pad 6 [FB_1V8] of U3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(195.9900 mm, 172.2500 mm): Pad 2 [FB_1V8] of R6 on B.Cu
+    @(194.5100 mm, 171.5000 mm): Pad 1 [FB_1V8] of R7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(188.5000 mm, 185.4900 mm): Pad 1 [FB_3V3] of R10 on B.Cu
+    @(190.3625 mm, 185.5500 mm): Pad 6 [FB_3V3] of U4 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(190.3625 mm, 185.5500 mm): Pad 6 [FB_3V3] of U4 on B.Cu
+    @(190.9900 mm, 183.7500 mm): Pad 2 [FB_3V3] of R9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.5000 mm, 112.9900 mm): Pad 2 [FPGA_DONE] of R15 on B.Cu
+    @(162.5000 mm, 115.0100 mm): Pad 1 [FPGA_DONE] of R20 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(187.5000 mm, 108.5000 mm): Track [FPGA_DONE] on B.Cu, length 0.7071 mm
+    @(165.5000 mm, 112.9900 mm): Pad 2 [FPGA_DONE] of R15 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.5000 mm, 118.5000 mm): Track [FPGA_INIT_B] on B.Cu, length 0.7071 mm
+    @(167.0000 mm, 110.4900 mm): Pad 2 [FPGA_INIT_B] of R14 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(158.8750 mm, 113.0000 mm): Pad 1 [FPGA_PROG_B] of SW1 on B.Cu
+    @(158.8750 mm, 119.0000 mm): Pad 1 [FPGA_PROG_B] of SW1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(167.0000 mm, 112.9900 mm): Pad 2 [FPGA_PROG_B] of R13 on B.Cu
+    @(158.8750 mm, 113.0000 mm): Pad 1 [FPGA_PROG_B] of SW1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.5000 mm, 114.5000 mm): Track [FPGA_PROG_B] on B.Cu, length 0.7071 mm
+    @(167.0000 mm, 112.9900 mm): Pad 2 [FPGA_PROG_B] of R13 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.0000 mm, 175.0675 mm): Pad 32 [FT_AC8] of U7 on B.Cu
+    @(192.5000 mm, 122.5000 mm): Track [FT_AC8] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.5000 mm, 175.0675 mm): Pad 33 [FT_AC9] of U7 on B.Cu
+    @(190.5000 mm, 122.5000 mm): Track [FT_AC9] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(183.5000 mm, 175.0675 mm): Pad 29 [FT_CLKOUT] of U7 on B.Cu
+    @(180.5000 mm, 121.5000 mm): Track [FT_CLKOUT] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.0875 mm, 181.9800 mm): Pad 13 [FT_D0] of U7 on B.Cu
+    @(197.5000 mm, 123.5000 mm): Pad AB1 [FT_D0] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.0875 mm, 181.4800 mm): Pad 14 [FT_D1] of U7 on B.Cu
+    @(196.5000 mm, 123.5000 mm): Pad AB2 [FT_D1] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.0875 mm, 180.9800 mm): Pad 15 [FT_D2] of U7 on B.Cu
+    @(195.5000 mm, 123.5000 mm): Pad AB3 [FT_D2] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.0875 mm, 180.4800 mm): Pad 16 [FT_D3] of U7 on B.Cu
+    @(193.5000 mm, 123.5000 mm): Pad AB5 [FT_D3] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.0875 mm, 179.9800 mm): Pad 17 [FT_D4] of U7 on B.Cu
+    @(192.5000 mm, 123.5000 mm): Pad AB6 [FT_D4] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.0875 mm, 179.4800 mm): Pad 18 [FT_D5] of U7 on B.Cu
+    @(191.5000 mm, 123.5000 mm): Pad AB7 [FT_D5] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.0875 mm, 178.9800 mm): Pad 19 [FT_D6] of U7 on B.Cu
+    @(190.5000 mm, 123.5000 mm): Pad AB8 [FT_D6] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.0875 mm, 178.4800 mm): Pad 20 [FT_D7] of U7 on B.Cu
+    @(180.5000 mm, 123.5000 mm): Pad AB18 [FT_D7] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.4750 mm, 192.3650 mm): Pad 2 [FT_EECLK] of U8 on B.Cu
+    @(188.4125 mm, 179.9800 mm): Pad 44 [FT_EECLK] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.4750 mm, 191.0950 mm): Pad 1 [FT_EECS] of U8 on B.Cu
+    @(188.4125 mm, 180.4800 mm): Pad 45 [FT_EECS] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(168.0000 mm, 195.4900 mm): Pad 2 [FT_EEDATA] of R29 on B.Cu
+    @(176.4750 mm, 193.6350 mm): Pad 3 [FT_EEDATA] of U8 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.4750 mm, 193.6350 mm): Pad 3 [FT_EEDATA] of U8 on B.Cu
+    @(188.4125 mm, 179.4800 mm): Pad 43 [FT_EEDATA] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(166.4900 mm, 193.0000 mm): Pad 2 [FT_EEDO] of R30 on B.Cu
+    @(168.0000 mm, 196.5100 mm): Pad 1 [FT_EEDO] of R29 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(168.0000 mm, 196.5100 mm): Pad 1 [FT_EEDO] of R29 on B.Cu
+    @(176.4750 mm, 194.9050 mm): Pad 4 [FT_EEDO] of U8 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(184.0000 mm, 175.0675 mm): Pad 30 [FT_OE_B] of U7 on B.Cu
+    @(194.5000 mm, 122.5000 mm): Track [FT_OE_B] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(184.5000 mm, 175.0675 mm): Pad 31 [FT_PWRSAV_B] of U7 on B.Cu
+    @(193.5000 mm, 122.5000 mm): Track [FT_PWRSAV_B] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 123.5000 mm): Pad AB22 [FT_RD_B] of U1 on B.Cu
+    @(182.0000 mm, 175.0675 mm): Pad 26 [FT_RD_B] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 197.5100 mm): Pad 1 [FT_REF] of R28 on B.Cu
+    @(185.0000 mm, 183.3925 mm): Pad 5 [FT_REF] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.5000 mm, 123.5000 mm): Pad AB20 [FT_RXF_B] of U1 on B.Cu
+    @(180.0875 mm, 177.9800 mm): Pad 21 [FT_RXF_B] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(183.0000 mm, 175.0675 mm): Pad 28 [FT_SIWU] of U7 on B.Cu
+    @(195.5000 mm, 122.5000 mm): Track [FT_SIWU] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 123.5000 mm): Pad AB21 [FT_TXE_B] of U1 on B.Cu
+    @(181.5000 mm, 175.0675 mm): Pad 25 [FT_TXE_B] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(166.5000 mm, 195.4800 mm): Pad 1 [FT_VCCA] of C68 on B.Cu
+    @(188.4125 mm, 176.4800 mm): Pad 37 [FT_VCCA] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(172.9800 mm, 189.5000 mm): Pad 1 [FT_VCORE] of C67 on B.Cu
+    @(188.4125 mm, 176.9800 mm): Pad 38 [FT_VCORE] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(167.2125 mm, 190.0000 mm): Pad 2 [FT_VPHY] of FB3 on B.Cu
+    @(174.7750 mm, 197.0000 mm): Pad 1 [FT_VPHY] of C69 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(174.5000 mm, 185.4800 mm): Pad 1 [FT_VPHY] of C70 on B.Cu
+    @(167.2125 mm, 190.0000 mm): Pad 2 [FT_VPHY] of FB3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.0000 mm, 183.3925 mm): Pad 3 [FT_VPHY] of U7 on B.Cu
+    @(174.5000 mm, 185.4800 mm): Pad 1 [FT_VPHY] of C70 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(169.0000 mm, 193.7750 mm): Pad 1 [FT_VPLL] of C71 on B.Cu
+    @(167.9800 mm, 198.0000 mm): Pad 1 [FT_VPLL] of C72 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(169.0000 mm, 193.7750 mm): Pad 1 [FT_VPLL] of C71 on B.Cu
+    @(179.5000 mm, 188.2125 mm): Pad 2 [FT_VPLL] of FB4 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(179.5000 mm, 188.2125 mm): Pad 2 [FT_VPLL] of FB4 on B.Cu
+    @(183.5000 mm, 183.3925 mm): Pad 8 [FT_VPLL] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(182.5000 mm, 175.0675 mm): Pad 27 [FT_WR_B] of U7 on B.Cu
+    @(197.5000 mm, 122.5000 mm): Pad AA1 [FT_WR_B] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.5000 mm, 191.4800 mm): Pad 1 [FT_XI] of C78 on B.Cu
+    @(177.1000 mm, 188.8500 mm): Pad 1 [FT_XI] of Y2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.1000 mm, 188.8500 mm): Pad 1 [FT_XI] of Y2 on B.Cu
+    @(187.0000 mm, 183.3925 mm): Pad 1 [FT_XI] of U7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(174.9000 mm, 187.1500 mm): Pad 3 [FT_XO] of Y2 on B.Cu
+    @(165.0000 mm, 193.9800 mm): Pad 1 [FT_XO] of C79 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.5000 mm, 183.3925 mm): Pad 2 [FT_XO] of U7 on B.Cu
+    @(174.9000 mm, 187.1500 mm): Pad 3 [FT_XO] of Y2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(119.8919 mm, 125.5577 mm): Track [GND] on B.Cu, length 0.8251 mm
+    @(117.8687 mm, 126.0806 mm): Pad 2 [GND] of MK50 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(120.8972 mm, 116.8572 mm): Pad 2 [GND] of MK63 on B.Cu
+    @(122.7609 mm, 115.9120 mm): Track [GND] on B.Cu, length 0.6621 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.3480 mm, 178.3456 mm): Track [GND] on B.Cu, length 0.6617 mm
+    @(123.6502 mm, 176.3759 mm): Pad 2 [GND] of MK48 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(127.9325 mm, 168.8359 mm): Track [GND] on B.Cu, length 0.8220 mm
+    @(126.9783 mm, 166.9768 mm): Pad 2 [GND] of MK27 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(129.4585 mm, 127.9403 mm): Track [GND] on B.Cu, length 0.6916 mm
+    @(127.5231 mm, 128.7284 mm): Pad 2 [GND] of MK29 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(164.3046 mm, 164.4448 mm): Track [GND] on B.Cu, length 0.8065 mm
+    @(166.2709 mm, 163.7374 mm): Pad 2 [GND] of MK12 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(174.5189 mm, 178.3632 mm): Track [GND] on B.Cu, length 0.7772 mm
+    @(176.4201 mm, 177.4958 mm): Pad 2 [GND] of MK46 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.5000 mm, 119.5000 mm): Track [JTAG_TCK] on B.Cu, length 0.7071 mm
+    @(150.5000 mm, 104.3750 mm): Pad 6 [JTAG_TCK] of J2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.5000 mm, 116.5000 mm): Track [JTAG_TDI] on B.Cu, length 0.7071 mm
+    @(146.5000 mm, 104.3750 mm): Pad 10 [JTAG_TDI] of J2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.5000 mm, 118.5000 mm): Track [JTAG_TDO] on B.Cu, length 0.7071 mm
+    @(148.5000 mm, 104.3750 mm): Pad 8 [JTAG_TDO] of J2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.5000 mm, 117.5000 mm): Track [JTAG_TMS] on B.Cu, length 0.7071 mm
+    @(152.5000 mm, 104.3750 mm): Pad 4 [JTAG_TMS] of J2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(189.5100 mm, 130.0000 mm): Pad 1 [LED1] of R22 on B.Cu
+    @(178.5000 mm, 103.5000 mm): Track [LED1] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(188.4900 mm, 130.0000 mm): Pad 2 [LED1_A] of R22 on B.Cu
+    @(191.5000 mm, 127.7125 mm): Pad 2 [LED1_A] of D2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(187.0100 mm, 130.0000 mm): Pad 1 [LED2] of R23 on B.Cu
+    @(177.5000 mm, 103.5000 mm): Track [LED2] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.9900 mm, 130.0000 mm): Pad 2 [LED2_A] of R23 on B.Cu
+    @(193.5000 mm, 127.7125 mm): Pad 2 [LED2_A] of D3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 103.5000 mm): Pad B22 [LED3] of U1 on B.Cu
+    @(187.0100 mm, 136.5000 mm): Pad 1 [LED3] of R24 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.9900 mm, 136.5000 mm): Pad 2 [LED3_A] of R24 on B.Cu
+    @(195.0000 mm, 131.2125 mm): Pad 2 [LED3_A] of D4 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(162.5000 mm, 113.9900 mm): Pad 2 [LED_DONE_A] of R20 on B.Cu
+    @(166.7125 mm, 115.5000 mm): Pad 2 [LED_DONE_A] of D1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(110.2750 mm, 112.8625 mm): Pad 1 [MIC_CLK] of U9 on B.Cu
+    @(114.0000 mm, 124.3200 mm): PTH pad 33 [MIC_CLK] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.5000 mm, 104.5000 mm): Track [MIC_CLK] on B.Cu, length 0.7071 mm
+    @(114.0000 mm, 124.3200 mm): PTH pad 33 [MIC_CLK] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(195.5100 mm, 134.5000 mm): Pad 1 [MIC_CLK] of R27 on B.Cu
+    @(178.5000 mm, 104.5000 mm): Track [MIC_CLK] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.9900 mm, 105.0000 mm): Pad 2 [MIC_CLK0] of R31 on B.Cu
+    @(136.8253 mm, 113.0264 mm): Pad 4 [MIC_CLK0] of MK55 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.8253 mm, 113.0264 mm): Pad 4 [MIC_CLK0] of MK55 on B.Cu
+    @(143.9559 mm, 119.6426 mm): Pad 4 [MIC_CLK0] of MK34 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(143.9559 mm, 119.6426 mm): Pad 4 [MIC_CLK0] of MK34 on B.Cu
+    @(151.2752 mm, 113.4461 mm): Pad 4 [MIC_CLK0] of MK47 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(151.2752 mm, 113.4461 mm): Pad 4 [MIC_CLK0] of MK47 on B.Cu
+    @(155.1466 mm, 122.7805 mm): Pad 4 [MIC_CLK0] of MK26 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(155.1466 mm, 122.7805 mm): Pad 4 [MIC_CLK0] of MK26 on B.Cu
+    @(149.2432 mm, 130.3074 mm): Pad 4 [MIC_CLK0] of MK13 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(155.1496 mm, 136.9940 mm): Pad 4 [MIC_CLK0] of MK5 on B.Cu
+    @(149.2432 mm, 130.3074 mm): Pad 4 [MIC_CLK0] of MK13 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(163.4577 mm, 118.5128 mm): Pad 4 [MIC_CLK0] of MK39 on B.Cu
+    @(160.6877 mm, 109.6348 mm): Pad 4 [MIC_CLK0] of MK60 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(163.4577 mm, 118.5128 mm): Pad 4 [MIC_CLK0] of MK39 on B.Cu
+    @(155.1466 mm, 122.7805 mm): Pad 4 [MIC_CLK0] of MK26 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(118.8307 mm, 136.6520 mm): Pad 4 [MIC_CLK1] of MK37 on B.Cu
+    @(118.9027 mm, 127.3984 mm): Pad 4 [MIC_CLK1] of MK50 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(122.1900 mm, 117.9222 mm): Pad 4 [MIC_CLK1] of MK63 on B.Cu
+    @(118.9027 mm, 127.3984 mm): Pad 4 [MIC_CLK1] of MK50 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(122.1900 mm, 117.9222 mm): Pad 4 [MIC_CLK1] of MK63 on B.Cu
+    @(108.9900 mm, 115.0000 mm): Pad 2 [MIC_CLK1] of R32 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(128.7236 mm, 129.8965 mm): Pad 4 [MIC_CLK1] of MK29 on B.Cu
+    @(131.1606 mm, 121.0588 mm): Pad 4 [MIC_CLK1] of MK42 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(130.1877 mm, 138.7180 mm): Pad 4 [MIC_CLK1] of MK16 on B.Cu
+    @(128.7236 mm, 129.8965 mm): Pad 4 [MIC_CLK1] of MK29 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(130.1877 mm, 138.7180 mm): Pad 4 [MIC_CLK1] of MK16 on B.Cu
+    @(139.6389 mm, 137.6281 mm): Pad 4 [MIC_CLK1] of MK8 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(131.1606 mm, 121.0588 mm): Pad 4 [MIC_CLK1] of MK42 on B.Cu
+    @(122.1900 mm, 117.9222 mm): Pad 4 [MIC_CLK1] of MK63 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.6389 mm, 137.6281 mm): Pad 4 [MIC_CLK1] of MK8 on B.Cu
+    @(139.6189 mm, 127.7765 mm): Pad 4 [MIC_CLK1] of MK21 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.3240 mm, 138.2268 mm): Pad 4 [MIC_CLK2] of MK58 on B.Cu
+    @(106.4900 mm, 105.0000 mm): Pad 2 [MIC_CLK2] of R33 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(111.9932 mm, 147.3063 mm): Pad 4 [MIC_CLK2] of MK45 on B.Cu
+    @(117.3486 mm, 154.3849 mm): Pad 4 [MIC_CLK2] of MK32 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(111.9932 mm, 147.3063 mm): Pad 4 [MIC_CLK2] of MK45 on B.Cu
+    @(109.3240 mm, 138.2268 mm): Pad 4 [MIC_CLK2] of MK58 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(117.3486 mm, 154.3849 mm): Pad 4 [MIC_CLK2] of MK32 on B.Cu
+    @(109.8044 mm, 160.4579 mm): Pad 4 [MIC_CLK2] of MK53 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(125.0724 mm, 158.5264 mm): Pad 4 [MIC_CLK2] of MK19 on B.Cu
+    @(117.3486 mm, 154.3849 mm): Pad 4 [MIC_CLK2] of MK32 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(125.0724 mm, 158.5264 mm): Pad 4 [MIC_CLK2] of MK19 on B.Cu
+    @(129.1338 mm, 150.5413 mm): Pad 4 [MIC_CLK2] of MK11 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(129.1338 mm, 150.5413 mm): Pad 4 [MIC_CLK2] of MK11 on B.Cu
+    @(122.1105 mm, 144.7422 mm): Pad 4 [MIC_CLK2] of MK24 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.5642 mm, 146.7938 mm): Pad 4 [MIC_CLK2] of MK3 on B.Cu
+    @(129.1338 mm, 150.5413 mm): Pad 4 [MIC_CLK2] of MK11 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(113.1803 mm, 174.2207 mm): Pad 4 [MIC_CLK3] of MK61 on B.Cu
+    @(122.4279 mm, 177.5211 mm): Pad 4 [MIC_CLK3] of MK48 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(117.2539 mm, 165.9713 mm): Pad 4 [MIC_CLK3] of MK40 on B.Cu
+    @(113.1803 mm, 174.2207 mm): Pad 4 [MIC_CLK3] of MK61 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(122.4279 mm, 177.5211 mm): Pad 4 [MIC_CLK3] of MK48 on B.Cu
+    @(131.8364 mm, 177.6116 mm): Pad 4 [MIC_CLK3] of MK35 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(125.9196 mm, 168.2748 mm): Pad 4 [MIC_CLK3] of MK27 on B.Cu
+    @(117.2539 mm, 165.9713 mm): Pad 4 [MIC_CLK3] of MK40 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.0678 mm, 166.5705 mm): Pad 4 [MIC_CLK3] of MK14 on B.Cu
+    @(125.9196 mm, 168.2748 mm): Pad 4 [MIC_CLK3] of MK27 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.2799 mm, 158.1697 mm): Pad 4 [MIC_CLK3] of MK6 on B.Cu
+    @(135.0678 mm, 166.5705 mm): Pad 4 [MIC_CLK3] of MK14 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.2799 mm, 158.1697 mm): Pad 4 [MIC_CLK3] of MK6 on B.Cu
+    @(144.4147 mm, 158.0249 mm): Pad 4 [MIC_CLK3] of MK1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.2799 mm, 158.1697 mm): Pad 4 [MIC_CLK3] of MK6 on B.Cu
+    @(106.4900 mm, 115.0000 mm): Pad 2 [MIC_CLK3] of R34 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(132.6294 mm, 186.9938 mm): Pad 4 [MIC_CLK4] of MK56 on B.Cu
+    @(142.2340 mm, 184.5314 mm): Pad 4 [MIC_CLK4] of MK43 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(140.4633 mm, 174.2638 mm): Pad 4 [MIC_CLK4] of MK22 on B.Cu
+    @(147.1662 mm, 166.8373 mm): Pad 4 [MIC_CLK4] of MK9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(142.2340 mm, 184.5314 mm): Pad 4 [MIC_CLK4] of MK43 on B.Cu
+    @(150.1221 mm, 179.3043 mm): Pad 4 [MIC_CLK4] of MK30 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(146.7952 mm, 192.5686 mm): Pad 4 [MIC_CLK4] of MK64 on B.Cu
+    @(142.2340 mm, 184.5314 mm): Pad 4 [MIC_CLK4] of MK43 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(147.1662 mm, 166.8373 mm): Pad 4 [MIC_CLK4] of MK9 on B.Cu
+    @(155.2639 mm, 171.5152 mm): Pad 4 [MIC_CLK4] of MK17 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(147.1662 mm, 166.8373 mm): Pad 4 [MIC_CLK4] of MK9 on B.Cu
+    @(104.0000 mm, 109.4900 mm): Pad 2 [MIC_CLK4] of R35 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(150.1221 mm, 179.3043 mm): Pad 4 [MIC_CLK4] of MK30 on B.Cu
+    @(155.2639 mm, 171.5152 mm): Pad 4 [MIC_CLK4] of MK17 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(150.1221 mm, 179.3043 mm): Pad 4 [MIC_CLK4] of MK30 on B.Cu
+    @(155.7891 mm, 187.4051 mm): Pad 4 [MIC_CLK4] of MK51 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(155.8414 mm, 160.5910 mm): Pad 4 [MIC_CLK5] of MK4 on B.Cu
+    @(165.1197 mm, 162.5207 mm): Pad 4 [MIC_CLK5] of MK12 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(155.8414 mm, 160.5910 mm): Pad 4 [MIC_CLK5] of MK4 on B.Cu
+    @(104.0000 mm, 106.9900 mm): Pad 2 [MIC_CLK5] of R36 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(162.3714 mm, 180.2607 mm): Pad 4 [MIC_CLK5] of MK38 on B.Cu
+    @(170.6100 mm, 185.2013 mm): Pad 4 [MIC_CLK5] of MK59 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.8147 mm, 171.7605 mm): Pad 4 [MIC_CLK5] of MK25 on B.Cu
+    @(162.3714 mm, 180.2607 mm): Pad 4 [MIC_CLK5] of MK38 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.8147 mm, 171.7605 mm): Pad 4 [MIC_CLK5] of MK25 on B.Cu
+    @(165.1197 mm, 162.5207 mm): Pad 4 [MIC_CLK5] of MK12 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(170.6100 mm, 185.2013 mm): Pad 4 [MIC_CLK5] of MK59 on B.Cu
+    @(175.1723 mm, 176.3783 mm): Pad 4 [MIC_CLK5] of MK46 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(175.1723 mm, 176.3783 mm): Pad 4 [MIC_CLK5] of MK46 on B.Cu
+    @(176.4839 mm, 167.2759 mm): Pad 4 [MIC_CLK5] of MK33 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.3466 mm, 167.6904 mm): Pad 4 [MIC_CLK5] of MK54 on B.Cu
+    @(176.4839 mm, 167.2759 mm): Pad 4 [MIC_CLK5] of MK33 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(167.1847 mm, 152.0587 mm): Pad 4 [MIC_CLK6] of MK7 on B.Cu
+    @(116.5000 mm, 109.4900 mm): Pad 2 [MIC_CLK6] of R37 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(173.4760 mm, 145.8267 mm): Pad 4 [MIC_CLK6] of MK15 on B.Cu
+    @(180.7854 mm, 150.7927 mm): Pad 4 [MIC_CLK6] of MK28 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(173.4760 mm, 145.8267 mm): Pad 4 [MIC_CLK6] of MK15 on B.Cu
+    @(167.1847 mm, 152.0587 mm): Pad 4 [MIC_CLK6] of MK7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(174.1552 mm, 158.8112 mm): Pad 4 [MIC_CLK6] of MK20 on B.Cu
+    @(167.1847 mm, 152.0587 mm): Pad 4 [MIC_CLK6] of MK7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.7854 mm, 150.7927 mm): Pad 4 [MIC_CLK6] of MK28 on B.Cu
+    @(185.0829 mm, 158.4349 mm): Pad 4 [MIC_CLK6] of MK41 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.0829 mm, 158.4349 mm): Pad 4 [MIC_CLK6] of MK41 on B.Cu
+    @(193.8686 mm, 155.0234 mm): Pad 4 [MIC_CLK6] of MK62 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(189.7580 mm, 146.3204 mm): Pad 4 [MIC_CLK6] of MK49 on B.Cu
+    @(183.3390 mm, 139.9459 mm): Pad 4 [MIC_CLK6] of MK36 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(193.8686 mm, 155.0234 mm): Pad 4 [MIC_CLK6] of MK62 on B.Cu
+    @(189.7580 mm, 146.3204 mm): Pad 4 [MIC_CLK6] of MK49 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(161.8517 mm, 145.5891 mm): Pad 4 [MIC_CLK7] of MK2 on B.Cu
+    @(165.6155 mm, 137.6787 mm): Pad 4 [MIC_CLK7] of MK10 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(162.8554 mm, 129.3625 mm): Pad 4 [MIC_CLK7] of MK18 on B.Cu
+    @(165.6155 mm, 137.6787 mm): Pad 4 [MIC_CLK7] of MK10 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(162.8554 mm, 129.3625 mm): Pad 4 [MIC_CLK7] of MK18 on B.Cu
+    @(104.0000 mm, 111.9900 mm): Pad 2 [MIC_CLK7] of R38 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.6155 mm, 137.6787 mm): Pad 4 [MIC_CLK7] of MK10 on B.Cu
+    @(175.1436 mm, 136.6814 mm): Pad 4 [MIC_CLK7] of MK23 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(171.7367 mm, 126.8735 mm): Pad 4 [MIC_CLK7] of MK31 on B.Cu
+    @(180.8230 mm, 128.1203 mm): Pad 4 [MIC_CLK7] of MK44 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(171.7367 mm, 126.8735 mm): Pad 4 [MIC_CLK7] of MK31 on B.Cu
+    @(162.8554 mm, 129.3625 mm): Pad 4 [MIC_CLK7] of MK18 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(171.7367 mm, 126.8735 mm): Pad 4 [MIC_CLK7] of MK31 on B.Cu
+    @(173.0513 mm, 117.3610 mm): Pad 4 [MIC_CLK7] of MK52 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.8230 mm, 128.1203 mm): Pad 4 [MIC_CLK7] of MK44 on B.Cu
+    @(189.2298 mm, 132.6065 mm): Pad 4 [MIC_CLK7] of MK57 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.9750 mm, 112.8625 mm): Pad 3 [MIC_CLKB0] of U9 on B.Cu
+    @(110.0100 mm, 105.0000 mm): Pad 1 [MIC_CLKB0] of R31 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(110.0100 mm, 115.0000 mm): Pad 1 [MIC_CLKB1] of R32 on B.Cu
+    @(110.2750 mm, 107.1375 mm): Pad 16 [MIC_CLKB1] of U9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(107.5100 mm, 105.0000 mm): Pad 1 [MIC_CLKB2] of R33 on B.Cu
+    @(108.3250 mm, 107.1375 mm): Pad 13 [MIC_CLKB2] of U9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(107.5100 mm, 115.0000 mm): Pad 1 [MIC_CLKB3] of R34 on B.Cu
+    @(109.6250 mm, 107.1375 mm): Pad 15 [MIC_CLKB3] of U9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.0000 mm, 110.5100 mm): Pad 1 [MIC_CLKB4] of R35 on B.Cu
+    @(107.0250 mm, 112.8625 mm): Pad 6 [MIC_CLKB4] of U9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.0000 mm, 108.0100 mm): Pad 1 [MIC_CLKB5] of R36 on B.Cu
+    @(107.0250 mm, 107.1375 mm): Pad 11 [MIC_CLKB5] of U9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(105.7250 mm, 112.8625 mm): Pad 8 [MIC_CLKB6] of U9 on B.Cu
+    @(116.5000 mm, 110.5100 mm): Pad 1 [MIC_CLKB6] of R37 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.0000 mm, 113.0100 mm): Pad 1 [MIC_CLKB7] of R38 on B.Cu
+    @(105.7250 mm, 107.1375 mm): Pad 9 [MIC_CLKB7] of U9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.6250 mm, 112.8625 mm): Pad 2 [MIC_CLK_EN] of U9 on B.Cu
+    @(112.7300 mm, 124.3200 mm): PTH pad 34 [MIC_CLK_EN] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 104.5000 mm): Pad C22 [MIC_CLK_EN] of U1 on B.Cu
+    @(112.7300 mm, 124.3200 mm): PTH pad 34 [MIC_CLK_EN] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(184.5100 mm, 135.5000 mm): Pad 1 [MIC_CLK_EN] of R26 on B.Cu
+    @(176.5000 mm, 104.5000 mm): Pad C22 [MIC_CLK_EN] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(159.2414 mm, 110.8136 mm): Pad 1 [MIC_D0] of MK60 on B.Cu
+    @(162.1814 mm, 119.8739 mm): Pad 1 [MIC_D0] of MK39 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(159.2414 mm, 110.8136 mm): Pad 1 [MIC_D0] of MK60 on B.Cu
+    @(114.0000 mm, 104.0000 mm): PTH pad 1 [MIC_D0] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(162.1814 mm, 119.8739 mm): Pad 1 [MIC_D0] of MK39 on B.Cu
+    @(180.5000 mm, 122.5000 mm): Track [MIC_D0] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.9723 mm, 113.2448 mm): Pad 1 [MIC_D1] of MK55 on B.Cu
+    @(142.1486 mm, 120.1060 mm): Pad 1 [MIC_D1] of MK34 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.9723 mm, 113.2448 mm): Pad 1 [MIC_D1] of MK55 on B.Cu
+    @(112.7300 mm, 104.0000 mm): PTH pad 2 [MIC_D1] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(142.1486 mm, 120.1060 mm): Pad 1 [MIC_D1] of MK34 on B.Cu
+    @(179.5000 mm, 122.5000 mm): Track [MIC_D1] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(114.0000 mm, 110.3500 mm): PTH pad 11 [MIC_D10] of J3
+    @(120.9246 mm, 143.3016 mm): Pad 1 [MIC_D10] of MK24 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(120.9246 mm, 143.3016 mm): Pad 1 [MIC_D10] of MK24 on B.Cu
+    @(128.2850 mm, 148.8798 mm): Pad 1 [MIC_D10] of MK11 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.0000 mm, 117.0000 mm): Via [MIC_D10] on F.Cu - B.Cu
+    @(128.2850 mm, 148.8798 mm): Pad 1 [MIC_D10] of MK11 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.8451 mm, 156.6745 mm): Pad 1 [MIC_D11] of MK19 on B.Cu
+    @(136.1969 mm, 145.5242 mm): Pad 1 [MIC_D11] of MK3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.1969 mm, 145.5242 mm): Pad 1 [MIC_D11] of MK3 on B.Cu
+    @(112.7300 mm, 110.3500 mm): PTH pad 12 [MIC_D11] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.1969 mm, 145.5242 mm): Pad 1 [MIC_D11] of MK3 on B.Cu
+    @(176.5000 mm, 114.5000 mm): Pad N22 [MIC_D11] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(113.4505 mm, 172.3745 mm): Pad 1 [MIC_D12] of MK61 on B.Cu
+    @(117.2755 mm, 164.1056 mm): Pad 1 [MIC_D12] of MK40 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(117.2755 mm, 164.1056 mm): Pad 1 [MIC_D12] of MK40 on B.Cu
+    @(114.0000 mm, 111.6200 mm): PTH pad 13 [MIC_D12] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 113.5000 mm): Track [MIC_D12] on B.Cu, length 0.7071 mm
+    @(114.0000 mm, 111.6200 mm): PTH pad 13 [MIC_D12] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.7300 mm, 111.6200 mm): PTH pad 14 [MIC_D13] of J3
+    @(123.0882 mm, 175.7761 mm): Pad 1 [MIC_D13] of MK48 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(123.0882 mm, 175.7761 mm): Pad 1 [MIC_D13] of MK48 on B.Cu
+    @(132.8559 mm, 176.0490 mm): Pad 1 [MIC_D13] of MK35 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 113.5000 mm): Pad M22 [MIC_D13] of U1 on B.Cu
+    @(112.7300 mm, 111.6200 mm): PTH pad 14 [MIC_D13] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(114.0000 mm, 112.8900 mm): PTH pad 15 [MIC_D14] of J3
+    @(126.3413 mm, 166.4573 mm): Pad 1 [MIC_D14] of MK27 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.3413 mm, 166.4573 mm): Pad 1 [MIC_D14] of MK27 on B.Cu
+    @(135.8699 mm, 164.8859 mm): Pad 1 [MIC_D14] of MK14 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 112.5000 mm): Track [MIC_D14] on B.Cu, length 0.7071 mm
+    @(114.0000 mm, 112.8900 mm): PTH pad 15 [MIC_D14] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.7300 mm, 112.8900 mm): PTH pad 16 [MIC_D15] of J3
+    @(135.4555 mm, 156.3121 mm): Pad 1 [MIC_D15] of MK6 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(135.4555 mm, 156.3121 mm): Pad 1 [MIC_D15] of MK6 on B.Cu
+    @(145.5598 mm, 156.5518 mm): Pad 1 [MIC_D15] of MK1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(145.5598 mm, 156.5518 mm): Pad 1 [MIC_D15] of MK1 on B.Cu
+    @(177.5000 mm, 111.5000 mm): Track [MIC_D15] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(114.0000 mm, 114.1600 mm): PTH pad 17 [MIC_D16] of J3
+    @(143.7277 mm, 183.4134 mm): Pad 1 [MIC_D16] of MK43 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(143.7277 mm, 183.4134 mm): Pad 1 [MIC_D16] of MK43 on B.Cu
+    @(148.4247 mm, 191.6597 mm): Pad 1 [MIC_D16] of MK64 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 111.5000 mm): Pad K22 [MIC_D16] of U1 on B.Cu
+    @(114.0000 mm, 114.1600 mm): PTH pad 17 [MIC_D16] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(133.8483 mm, 185.5811 mm): Pad 1 [MIC_D17] of MK56 on B.Cu
+    @(141.7946 mm, 172.9566 mm): Pad 1 [MIC_D17] of MK22 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(141.7946 mm, 172.9566 mm): Pad 1 [MIC_D17] of MK22 on B.Cu
+    @(112.7300 mm, 114.1600 mm): PTH pad 18 [MIC_D17] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.5000 mm, 110.5000 mm): Track [MIC_D17] on B.Cu, length 0.7071 mm
+    @(112.7300 mm, 114.1600 mm): PTH pad 18 [MIC_D17] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(151.8211 mm, 178.5331 mm): Pad 1 [MIC_D18] of MK30 on B.Cu
+    @(157.5758 mm, 186.8673 mm): Pad 1 [MIC_D18] of MK51 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 110.5000 mm): Track [MIC_D18] on B.Cu, length 0.7071 mm
+    @(114.0000 mm, 115.4300 mm): PTH pad 19 [MIC_D18] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 110.5000 mm): Track [MIC_D18] on B.Cu, length 0.7071 mm
+    @(151.8211 mm, 178.5331 mm): Pad 1 [MIC_D18] of MK30 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.7300 mm, 115.4300 mm): PTH pad 20 [MIC_D19] of J3
+    @(148.7472 mm, 165.8465 mm): Pad 1 [MIC_D19] of MK9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(148.7472 mm, 165.8465 mm): Pad 1 [MIC_D19] of MK9 on B.Cu
+    @(157.0888 mm, 171.1267 mm): Pad 1 [MIC_D19] of MK17 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 110.5000 mm): Pad J22 [MIC_D19] of U1 on B.Cu
+    @(148.7472 mm, 165.8465 mm): Pad 1 [MIC_D19] of MK9 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(149.6096 mm, 114.2868 mm): Pad 1 [MIC_D2] of MK47 on B.Cu
+    @(153.6079 mm, 123.8358 mm): Pad 1 [MIC_D2] of MK26 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(149.6096 mm, 114.2868 mm): Pad 1 [MIC_D2] of MK47 on B.Cu
+    @(114.0000 mm, 105.2700 mm): PTH pad 3 [MIC_D2] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(153.6079 mm, 123.8358 mm): Pad 1 [MIC_D2] of MK26 on B.Cu
+    @(178.5000 mm, 122.5000 mm): Track [MIC_D2] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(164.2319 mm, 180.1191 mm): Pad 1 [MIC_D20] of MK38 on B.Cu
+    @(172.4727 mm, 185.3090 mm): Pad 1 [MIC_D20] of MK59 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.5000 mm, 109.5000 mm): Track [MIC_D20] on B.Cu, length 0.7071 mm
+    @(114.0000 mm, 116.7000 mm): PTH pad 21 [MIC_D20] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.5000 mm, 109.5000 mm): Track [MIC_D20] on B.Cu, length 0.7071 mm
+    @(164.2319 mm, 180.1191 mm): Pad 1 [MIC_D20] of MK38 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 109.5000 mm): Pad H22 [MIC_D21] of U1 on B.Cu
+    @(178.1296 mm, 168.1550 mm): Pad 1 [MIC_D21] of MK33 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 109.5000 mm): Pad H22 [MIC_D21] of U1 on B.Cu
+    @(112.7300 mm, 116.7000 mm): PTH pad 22 [MIC_D21] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.1296 mm, 168.1550 mm): Pad 1 [MIC_D21] of MK33 on B.Cu
+    @(187.8604 mm, 168.7811 mm): Pad 1 [MIC_D21] of MK54 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(167.6621 mm, 172.0217 mm): Pad 1 [MIC_D22] of MK25 on B.Cu
+    @(176.9685 mm, 176.8835 mm): Pad 1 [MIC_D22] of MK46 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.5000 mm, 108.5000 mm): Track [MIC_D22] on B.Cu, length 0.7071 mm
+    @(114.0000 mm, 117.9700 mm): PTH pad 23 [MIC_D22] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.5000 mm, 108.5000 mm): Pad G20 [MIC_D22] of U1 on B.Cu
+    @(167.6621 mm, 172.0217 mm): Pad 1 [MIC_D22] of MK25 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.7300 mm, 117.9700 mm): PTH pad 24 [MIC_D23] of J3
+    @(157.7072 mm, 160.6035 mm): Pad 1 [MIC_D23] of MK4 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(157.7072 mm, 160.6035 mm): Pad 1 [MIC_D23] of MK4 on B.Cu
+    @(166.8680 mm, 163.1724 mm): Pad 1 [MIC_D23] of MK12 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(166.8680 mm, 163.1724 mm): Pad 1 [MIC_D23] of MK12 on B.Cu
+    @(177.5000 mm, 108.5000 mm): Pad G21 [MIC_D23] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 108.5000 mm): Pad G22 [MIC_D24] of U1 on B.Cu
+    @(114.0000 mm, 119.2400 mm): PTH pad 25 [MIC_D24] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(186.3272 mm, 159.8252 mm): Pad 1 [MIC_D24] of MK41 on B.Cu
+    @(194.9164 mm, 156.5673 mm): Pad 1 [MIC_D24] of MK62 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(194.9164 mm, 156.5673 mm): Pad 1 [MIC_D24] of MK62 on B.Cu
+    @(176.5000 mm, 108.5000 mm): Pad G22 [MIC_D24] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.5000 mm, 107.5000 mm): Track [MIC_D25] on B.Cu, length 0.7071 mm
+    @(112.7300 mm, 119.2400 mm): PTH pad 26 [MIC_D25] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(183.6427 mm, 141.7868 mm): Pad 1 [MIC_D25] of MK36 on B.Cu
+    @(190.4499 mm, 148.0532 mm): Pad 1 [MIC_D25] of MK49 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(183.6427 mm, 141.7868 mm): Pad 1 [MIC_D25] of MK36 on B.Cu
+    @(178.5000 mm, 107.5000 mm): Pad F20 [MIC_D25] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(174.0225 mm, 147.6107 mm): Pad 1 [MIC_D26] of MK15 on B.Cu
+    @(181.7021 mm, 152.4178 mm): Pad 1 [MIC_D26] of MK28 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 107.5000 mm): Track [MIC_D26] on B.Cu, length 0.7071 mm
+    @(114.0000 mm, 120.5100 mm): PTH pad 27 [MIC_D26] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 107.5000 mm): Track [MIC_D26] on B.Cu, length 0.7071 mm
+    @(174.0225 mm, 147.6107 mm): Pad 1 [MIC_D26] of MK15 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(168.3100 mm, 153.5470 mm): Pad 1 [MIC_D27] of MK7 on B.Cu
+    @(175.5738 mm, 160.0231 mm): Pad 1 [MIC_D27] of MK20 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(168.3100 mm, 153.5470 mm): Pad 1 [MIC_D27] of MK7 on B.Cu
+    @(112.7300 mm, 120.5100 mm): PTH pad 28 [MIC_D27] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 106.5000 mm): Track [MIC_D27] on B.Cu, length 0.7071 mm
+    @(168.3100 mm, 153.5470 mm): Pad 1 [MIC_D27] of MK7 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 106.5000 mm): Pad E22 [MIC_D28] of U1 on B.Cu
+    @(180.4768 mm, 129.9537 mm): Pad 1 [MIC_D28] of MK44 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 106.5000 mm): Pad E22 [MIC_D28] of U1 on B.Cu
+    @(114.0000 mm, 121.7800 mm): PTH pad 29 [MIC_D28] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.4768 mm, 129.9537 mm): Pad 1 [MIC_D28] of MK44 on B.Cu
+    @(189.2853 mm, 134.4715 mm): Pad 1 [MIC_D28] of MK57 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.7300 mm, 121.7800 mm): PTH pad 30 [MIC_D29] of J3
+    @(171.0049 mm, 128.5898 mm): Pad 1 [MIC_D29] of MK31 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(172.0971 mm, 118.9644 mm): Pad 1 [MIC_D29] of MK52 on B.Cu
+    @(171.0049 mm, 128.5898 mm): Pad 1 [MIC_D29] of MK31 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.5000 mm, 105.5000 mm): Track [MIC_D29] on B.Cu, length 0.7071 mm
+    @(172.0971 mm, 118.9644 mm): Pad 1 [MIC_D29] of MK52 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(147.5138 mm, 131.0077 mm): Pad 1 [MIC_D3] of MK13 on B.Cu
+    @(153.7653 mm, 138.2450 mm): Pad 1 [MIC_D3] of MK5 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(147.5138 mm, 131.0077 mm): Pad 1 [MIC_D3] of MK13 on B.Cu
+    @(112.7300 mm, 105.2700 mm): PTH pad 4 [MIC_D3] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(153.7653 mm, 138.2450 mm): Pad 1 [MIC_D3] of MK5 on B.Cu
+    @(177.5000 mm, 122.5000 mm): Track [MIC_D3] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(114.0000 mm, 123.0500 mm): PTH pad 31 [MIC_D30] of J3
+    @(165.1191 mm, 139.4773 mm): Pad 1 [MIC_D30] of MK10 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.1191 mm, 139.4773 mm): Pad 1 [MIC_D30] of MK10 on B.Cu
+    @(175.0449 mm, 138.5446 mm): Pad 1 [MIC_D30] of MK23 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(175.0449 mm, 138.5446 mm): Pad 1 [MIC_D30] of MK23 on B.Cu
+    @(177.5000 mm, 105.5000 mm): Track [MIC_D30] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(161.7721 mm, 130.8816 mm): Pad 1 [MIC_D31] of MK18 on B.Cu
+    @(176.5000 mm, 105.5000 mm): Pad D22 [MIC_D31] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(161.7721 mm, 130.8816 mm): Pad 1 [MIC_D31] of MK18 on B.Cu
+    @(112.7300 mm, 123.0500 mm): PTH pad 32 [MIC_D31] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(162.0023 mm, 147.4488 mm): Pad 1 [MIC_D31] of MK2 on B.Cu
+    @(161.7721 mm, 130.8816 mm): Pad 1 [MIC_D31] of MK18 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(114.0000 mm, 106.5400 mm): PTH pad 5 [MIC_D4] of J3
+    @(120.3745 mm, 117.4916 mm): Pad 1 [MIC_D4] of MK63 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(120.3745 mm, 117.4916 mm): Pad 1 [MIC_D4] of MK63 on B.Cu
+    @(129.3039 mm, 120.8742 mm): Pad 1 [MIC_D4] of MK42 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 121.5000 mm): Track [MIC_D4] on B.Cu, length 0.7071 mm
+    @(129.3039 mm, 120.8742 mm): Pad 1 [MIC_D4] of MK42 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.7300 mm, 106.5400 mm): PTH pad 6 [MIC_D5] of J3
+    @(117.2220 mm, 126.5881 mm): Pad 1 [MIC_D5] of MK50 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(117.2220 mm, 126.5881 mm): Pad 1 [MIC_D5] of MK50 on B.Cu
+    @(117.3632 mm, 135.4997 mm): Pad 1 [MIC_D5] of MK37 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 121.5000 mm): Pad Y22 [MIC_D5] of U1 on B.Cu
+    @(117.2220 mm, 126.5881 mm): Pad 1 [MIC_D5] of MK50 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.9499 mm, 129.3175 mm): Pad 1 [MIC_D6] of MK29 on B.Cu
+    @(128.5796 mm, 137.7717 mm): Pad 1 [MIC_D6] of MK16 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.9499 mm, 129.3175 mm): Pad 1 [MIC_D6] of MK29 on B.Cu
+    @(114.0000 mm, 107.8100 mm): PTH pad 7 [MIC_D6] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(126.9499 mm, 129.3175 mm): Pad 1 [MIC_D6] of MK29 on B.Cu
+    @(177.5000 mm, 120.5000 mm): Track [MIC_D6] on B.Cu, length 0.7071 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.7300 mm, 107.8100 mm): PTH pad 8 [MIC_D7] of J3
+    @(137.7542 mm, 127.8411 mm): Pad 1 [MIC_D7] of MK21 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(137.7542 mm, 127.8411 mm): Pad 1 [MIC_D7] of MK21 on B.Cu
+    @(137.8038 mm, 137.2908 mm): Pad 1 [MIC_D7] of MK8 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 120.5000 mm): Pad W22 [MIC_D7] of U1 on B.Cu
+    @(137.7542 mm, 127.8411 mm): Pad 1 [MIC_D7] of MK21 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.0233 mm, 136.8891 mm): Pad 1 [MIC_D8] of MK58 on B.Cu
+    @(111.0101 mm, 145.7205 mm): Pad 1 [MIC_D8] of MK45 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(114.0000 mm, 109.0800 mm): PTH pad 9 [MIC_D8] of J3
+    @(108.0233 mm, 136.8891 mm): Pad 1 [MIC_D8] of MK58 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 119.5000 mm): Pad V22 [MIC_D8] of U1 on B.Cu
+    @(114.0000 mm, 109.0800 mm): PTH pad 9 [MIC_D8] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(109.4249 mm, 158.6311 mm): Pad 1 [MIC_D9] of MK53 on B.Cu
+    @(116.7288 mm, 152.6251 mm): Pad 1 [MIC_D9] of MK32 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(116.7288 mm, 152.6251 mm): Pad 1 [MIC_D9] of MK32 on B.Cu
+    @(112.7300 mm, 109.0800 mm): PTH pad 10 [MIC_D9] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(177.5000 mm, 118.5000 mm): Track [MIC_D9] on B.Cu, length 0.7071 mm
+    @(112.7300 mm, 109.0800 mm): PTH pad 10 [MIC_D9] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(193.7500 mm, 168.4900 mm): Pad 2 [PG_1V0] of R5 on B.Cu
+    @(192.5000 mm, 166.6375 mm): Pad 5 [PG_1V0] of U2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(194.4500 mm, 175.6375 mm): Pad 1 [PG_1V0] of U3 on B.Cu
+    @(193.7500 mm, 168.4900 mm): Pad 2 [PG_1V0] of R5 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(192.6375 mm, 185.5500 mm): Pad 1 [PG_1V8] of U4 on B.Cu
+    @(193.5000 mm, 173.3625 mm): Pad 5 [PG_1V8] of U3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(193.5000 mm, 173.3625 mm): Pad 5 [PG_1V8] of U3 on B.Cu
+    @(192.2500 mm, 171.5100 mm): Pad 2 [PG_1V8] of R8 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(188.5100 mm, 187.7500 mm): Pad 2 [PG_3V3] of R11 on B.Cu
+    @(190.3625 mm, 186.5000 mm): Pad 5 [PG_3V3] of U4 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(190.3625 mm, 186.5000 mm): Pad 5 [PG_3V3] of U4 on B.Cu
+    @(177.5000 mm, 102.5000 mm): Pad A21 [PG_3V3] of U1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(193.4500 mm, 164.3625 mm): Pad 3 [SW_1V0] of U2 on B.Cu
+    @(193.5000 mm, 162.2500 mm): Pad 1 [SW_1V0] of L1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(192.5000 mm, 177.7500 mm): Pad 1 [SW_1V8] of L2 on B.Cu
+    @(192.5500 mm, 175.6375 mm): Pad 3 [SW_1V8] of U3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(192.6375 mm, 187.4500 mm): Pad 3 [SW_3V3] of U4 on B.Cu
+    @(194.7500 mm, 187.5000 mm): Pad 1 [SW_3V3] of L3 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.0000 mm, 192.0550 mm): Pad A5 [USB_CC1] of J1 on B.Cu
+    @(197.0100 mm, 181.5000 mm): Pad 1 [USB_CC1] of R1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(182.0000 mm, 192.0550 mm): Pad B5 [USB_CC2] of J1 on B.Cu
+    @(189.0000 mm, 190.0100 mm): Pad 1 [USB_CC2] of R2 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(181.3000 mm, 192.0550 mm): Pad A9 [VBUS] of J1 on B.Cu
+    @(186.2000 mm, 192.0550 mm): Pad B9 [VBUS] of J1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(184.2500 mm, 186.0925 mm): Pad 5 [VBUS] of U6 on B.Cu
+    @(186.2000 mm, 192.0550 mm): Pad B9 [VBUS] of J1 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(184.2500 mm, 186.0925 mm): Pad 5 [VBUS] of U6 on B.Cu
+    @(190.5000 mm, 171.7875 mm): Pad 1 [VBUS] of FB1 on B.Cu
+
+** Found 0 Footprint errors **
+
+** End of Report **

@@ -1,0 +1,115 @@
+wrote acoustic.kicad_sch, fpga_cfg.kicad_sch, fpga_io.kicad_sch, usb.kicad_sch, mics.kicad_sch
+VERIFY: passed (1144 pin checks, 1383 nodes, 365 nets, 233 FPGA balls unused)
+Saved ERC Report to /home/pstecklein/repos/nanobot/acoustic/erc.rpt
+17:20:55: Debug: Adding duplicate image handler for 'PNG file'
+17:20:55: Debug: Adding duplicate image handler for 'JPEG file'
+17:20:55: Debug: Adding duplicate image handler for 'TIFF file'
+17:20:55: Debug: Adding duplicate image handler for 'GIF file'
+17:20:55: Debug: Adding duplicate image handler for 'PNM file'
+17:20:55: Debug: Adding duplicate image handler for 'PCX file'
+17:20:55: Debug: Adding duplicate image handler for 'IFF file'
+17:20:55: Debug: Adding duplicate image handler for 'Windows icon file'
+17:20:55: Debug: Adding duplicate image handler for 'Windows cursor file'
+17:20:55: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+17:20:55: Debug: Adding duplicate image handler for 'TGA file'
+17:20:55: Debug: Adding duplicate image handler for 'XPM file'
+17:20:55: Debug: Adding duplicate image handler for 'PNG file'
+17:20:55: Debug: Adding duplicate image handler for 'JPEG file'
+17:20:55: Debug: Adding duplicate image handler for 'TIFF file'
+17:20:55: Debug: Adding duplicate image handler for 'GIF file'
+17:20:55: Debug: Adding duplicate image handler for 'PNM file'
+17:20:55: Debug: Adding duplicate image handler for 'PCX file'
+17:20:55: Debug: Adding duplicate image handler for 'IFF file'
+17:20:55: Debug: Adding duplicate image handler for 'Windows icon file'
+17:20:55: Debug: Adding duplicate image handler for 'Windows cursor file'
+17:20:55: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+17:20:55: Debug: Adding duplicate image handler for 'TGA file'
+17:20:55: Debug: Adding duplicate image handler for 'XPM file'
+FPGA phase: 187 vias, 217 ball stubs, 4 supply balls still open
+FPGA decoupling: 46 of 46 under the FPGA, the rest beside it; farthest from its ball 4.5 mm
+USB pair, drawn: {'USB_DM_C': 3.977, 'USB_DM': 2.99, 'USB_DP_C': 3.977, 'USB_DP': 2.99}
+converter U2: cluster cost 36.0, parts U2 C2 L1 C3 C4 R3 R4 R5
+converter U3: cluster cost 37.6, parts U3 C5 L2 C6 C7 R6 R7 R8
+converter U4: cluster cost 35.4, parts U4 C8 L3 C9 C10 R9 R10 R11
+converter U2: ground link to C2, 4.3 mm, 0.3 mm wide, nearest other pad 0.32 mm
+converter U3: ground link to C5, 4.3 mm, 0.3 mm wide, nearest other pad 0.32 mm
+converter U4: ground link to C8, 4.3 mm, 0.3 mm wide, nearest other pad 0.32 mm
+access vias for routed nets: 6 placed, 1 without: C31.1
+plane stubs: 764 pads on 636 vias (0 in-pad: ); left for the router: 26: MK8.2(+3V3_MIC) MK8.5(+3V3_MIC) MK10.2(+3V3_MIC) MK10.5(+3V3_MIC) MK12.2(GND) MK12.5(+3V3_MIC) MK14.2(+3V3_MIC) MK14.5(+3V3_MIC) MK27.2(GND) MK27.5(+3V3_MIC) MK29.2(GND) MK29.5(+3V3_MIC) MK31.2(+3V3_MIC) MK31.5(+3V3_MIC) MK44.2(+3V3_MIC) MK44.5(+3V3_MIC) MK46.2(GND) MK46.5(+3V3_MIC) MK48.2(GND) MK48.5(+3V3_MIC) MK50.2(GND) MK50.5(+3V3_MIC) MK52.5(+3V3_MIC) MK63.2(GND) MK63.5(+3V3_MIC) C135.1(+3V3_MIC)
+router input: keep-outs 4462 | power layers 2 | plane nets present: []
+saved acoustic.kicad_pcb: 276 parts placed, spiral rotated 244 deg, 46 on the front
+DRC: {'lib_footprint_mismatch': 8, 'silk_edge_clearance': 3, 'silk_over_copper': 97, 'silk_overlap': 171, 'text_height': 199, 'via_dangling': 54} | unrouted connections: 317
+stage_a.ses | completed in 255.09 seconds, final score: 999.41 (0 unrouted and 64 violations)
+17:28:01: Debug: Adding duplicate image handler for 'PNG file'
+17:28:01: Debug: Adding duplicate image handler for 'JPEG file'
+17:28:01: Debug: Adding duplicate image handler for 'TIFF file'
+17:28:01: Debug: Adding duplicate image handler for 'GIF file'
+17:28:01: Debug: Adding duplicate image handler for 'PNM file'
+17:28:01: Debug: Adding duplicate image handler for 'PCX file'
+17:28:01: Debug: Adding duplicate image handler for 'IFF file'
+17:28:01: Debug: Adding duplicate image handler for 'Windows icon file'
+17:28:01: Debug: Adding duplicate image handler for 'Windows cursor file'
+17:28:01: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+17:28:01: Debug: Adding duplicate image handler for 'TGA file'
+17:28:01: Debug: Adding duplicate image handler for 'XPM file'
+stage B input: 2501 locked tracks and vias
+acoustic.ses | completed in 391.85 seconds, final score: 716.42 (65 unrouted and 42 violations)
+17:34:38: Debug: Adding duplicate image handler for 'PNG file'
+17:34:38: Debug: Adding duplicate image handler for 'JPEG file'
+17:34:38: Debug: Adding duplicate image handler for 'TIFF file'
+17:34:38: Debug: Adding duplicate image handler for 'GIF file'
+17:34:38: Debug: Adding duplicate image handler for 'PNM file'
+17:34:38: Debug: Adding duplicate image handler for 'PCX file'
+17:34:38: Debug: Adding duplicate image handler for 'IFF file'
+17:34:38: Debug: Adding duplicate image handler for 'Windows icon file'
+17:34:38: Debug: Adding duplicate image handler for 'Windows cursor file'
+17:34:38: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+17:34:38: Debug: Adding duplicate image handler for 'TGA file'
+17:34:38: Debug: Adding duplicate image handler for 'XPM file'
+stage A items added back: 2354
+tracks+vias: 1400 before import, 4841 after (1400 plane stubs re-added)
+track length by layer, mm: {'B.Cu': 1779, 'F.Cu': 279, 'In2.Cu': 3527, 'In3.Cu': 3202}
+DRC: {'track_width': 199, 'unconnected_items': 9, 'via_dangling': 4}
+open connections by net: {'MIC_CLK7': 7, 'FT_VPLL': 1, 'VBUS': 1}
+evicted from the +1V0 feed area: ['CFG_CS_B', 'CFG_D3', 'CFG_PUDC', 'CLK50', 'MIC_D17']
+split nets: [('FT_VPLL', 2), ('MIC_CLK7', 8), ('VBUS', 2), ('CFG_CS_B', 2), ('CFG_D3', 2), ('CFG_PUDC', 2), ('CLK50', 2), ('MIC_D17', 2)]
+  FT_VPLL: cutting 8 track piece(s) of ['FT_D0', 'FT_REF', 'FT_XO']
+  FT_VPLL: joined, 8.6 mm, 2 vias, (183.50,183.39) -> (179.50,188.21)
+    FT_D0: joined, 7.4 mm, 0 vias, width 0.127, (180.29,182.29) -> (187.21,182.25)
+    FT_REF: joined, 4.0 mm, 0 vias, width 0.127, (184.71,182.48) -> (181.24,182.46)
+    FT_XO: joined, 6.4 mm, 2 vias, width 0.127, (185.53,182.26) -> (180.00,183.30)
+  VBUS: joined, 1.4 mm, 1 vias, width 0.3, (184.25,186.09) -> (184.91,187.09)
+  CFG_CS_B: joined, 20.4 mm, 4 vias, width 0.127, (179.50,117.50) -> (174.10,113.06)
+  CFG_D3: joined, 27.6 mm, 3 vias, width 0.127, (171.63,105.91) -> (170.49,122.81)
+  CFG_PUDC: joined, 30.9 mm, 5 vias, width 0.127, (165.50,110.49) -> (176.50,118.50)
+  CLK50: joined, 35.7 mm, 3 vias, width 0.127, (179.50,120.50) -> (150.75,125.74)
+  MIC_D17: joined, 82.1 mm, 4 vias, width 0.127, (178.50,110.50) -> (141.50,160.65)
+  MIC_CLK7: joined, 11.4 mm, 0 vias, width 0.127, (171.74,126.87) -> (162.86,129.36)
+  MIC_CLK7: joined, 74.2 mm, 2 vias, width 0.127, (104.00,111.99) -> (163.31,128.89)
+  MIC_CLK7: joined, 10.2 mm, 0 vias, width 0.127, (175.14,136.68) -> (166.00,137.24)
+  MIC_CLK7: joined, 11.2 mm, 0 vias, width 0.127, (180.82,128.12) -> (189.23,132.61)
+  MIC_CLK7: joined, 14.5 mm, 0 vias, width 0.127, (173.05,117.36) -> (170.65,125.45)
+  MIC_CLK7: joined, 14.6 mm, 0 vias, width 0.127, (180.82,128.12) -> (174.05,135.80)
+  MIC_CLK7: joined, 7.9 mm, 0 vias, width 0.127, (164.94,136.16) -> (163.15,129.05)
+loose ends removed or shortened: 379
+joined: ['FT_VPLL', 'VBUS', 'CFG_CS_B', 'CFG_D3', 'CFG_PUDC', 'CLK50', 'MIC_D17', 'MIC_CLK7', '+1V0 (pour)', '+3V3 (pour)', '+3V3_MIC (pour)', 'GND (pour)'] failed: []
+tracks widened to 0.1 mm: 319
+evicted from the +1V0 feed area: []
+split nets: []
+loose ends removed or shortened: 0
+joined: ['+1V0 (pour)', '+3V3 (pour)', '+3V3_MIC (pour)', 'GND (pour)'] failed: []
+DRC: {'clearance': 5, 'track_dangling': 1}
+  MIC_D18: removed 2 track(s) at (143.1013,117.189), then 8 loose end(s)
+  MIC_D9: removed 2 track(s) at (174.7196,125.6927), then 25 loose end(s)
+  PG_1V0: removed 2 track(s) at (194.3139,169.3187), then 13 loose end(s)
+evicted from the +1V0 feed area: []
+split nets: [('MIC_D18', 2), ('MIC_D9', 2), ('PG_1V0', 2)]
+  MIC_D18: joined, 55.3 mm, 0 vias, width 0.127, (114.00,115.43) -> (168.07,118.40)
+  MIC_D9: joined, 79.4 mm, 3 vias, width 0.127, (177.50,118.50) -> (116.73,151.87)
+  PG_1V0: joined, 9.1 mm, 0 vias, width 0.127, (194.45,175.64) -> (193.94,168.68)
+loose ends removed or shortened: 25
+joined: ['MIC_D18', 'MIC_D9', 'PG_1V0', '+1V0 (pour)', '+3V3 (pour)', '+3V3_MIC (pour)', 'GND (pour)'] failed: []
+DRC: {'track_dangling': 1}
+silkscreen: 155 designators shown, 121 hidden (no room); 9 function labels; 64 of 64 microphone numbers on the front; title placed
+final DRC: {'track_dangling': 1} | finisher reported no failures
+CHAIN EXIT 1

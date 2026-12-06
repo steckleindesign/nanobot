@@ -1,0 +1,15 @@
+stage_a.ses | completed in 245.66 seconds, final score: 984.32 (2 unrouted and 42 violations)
+08:58:22: Debug: Adding duplicate image handler for 'PNG file'
+08:58:22: Debug: Adding duplicate image handler for 'JPEG file'
+08:58:22: Debug: Adding duplicate image handler for 'TIFF file'
+08:58:22: Debug: Adding duplicate image handler for 'GIF file'
+08:58:22: Debug: Adding duplicate image handler for 'PNM file'
+08:58:22: Debug: Adding duplicate image handler for 'PCX file'
+08:58:22: Debug: Adding duplicate image handler for 'IFF file'
+08:58:22: Debug: Adding duplicate image handler for 'Windows icon file'
+08:58:22: Debug: Adding duplicate image handler for 'Windows cursor file'
+08:58:22: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+08:58:22: Debug: Adding duplicate image handler for 'TGA file'
+08:58:22: Debug: Adding duplicate image handler for 'XPM file'
+stage B input: 2636 locked tracks and vias
+acoustic.ses | completed in 563.26 seconds, final score: 746.94 (58 unrouted and 40 violations)

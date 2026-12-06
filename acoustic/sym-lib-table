@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "acoustic")(type "KiCad")(uri "${KIPRJMOD}/acoustic.kicad_sym")(options "")(descr ""))
+)

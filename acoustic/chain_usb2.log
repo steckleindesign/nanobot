@@ -1,0 +1,75 @@
+stage_a.ses | completed in 235.89 seconds, final score: 999.39 (0 unrouted and 65 violations)
+12:01:42: Debug: Adding duplicate image handler for 'PNG file'
+12:01:42: Debug: Adding duplicate image handler for 'JPEG file'
+12:01:42: Debug: Adding duplicate image handler for 'TIFF file'
+12:01:42: Debug: Adding duplicate image handler for 'GIF file'
+12:01:42: Debug: Adding duplicate image handler for 'PNM file'
+12:01:42: Debug: Adding duplicate image handler for 'PCX file'
+12:01:42: Debug: Adding duplicate image handler for 'IFF file'
+12:01:42: Debug: Adding duplicate image handler for 'Windows icon file'
+12:01:42: Debug: Adding duplicate image handler for 'Windows cursor file'
+12:01:42: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+12:01:42: Debug: Adding duplicate image handler for 'TGA file'
+12:01:42: Debug: Adding duplicate image handler for 'XPM file'
+stage B input: 2510 locked tracks and vias
+acoustic.ses | completed in 4197.50 seconds, final score: 738.22 (60 unrouted and 41 violations)
+13:11:44: Debug: Adding duplicate image handler for 'PNG file'
+13:11:44: Debug: Adding duplicate image handler for 'JPEG file'
+13:11:44: Debug: Adding duplicate image handler for 'TIFF file'
+13:11:44: Debug: Adding duplicate image handler for 'GIF file'
+13:11:44: Debug: Adding duplicate image handler for 'PNM file'
+13:11:44: Debug: Adding duplicate image handler for 'PCX file'
+13:11:44: Debug: Adding duplicate image handler for 'IFF file'
+13:11:44: Debug: Adding duplicate image handler for 'Windows icon file'
+13:11:44: Debug: Adding duplicate image handler for 'Windows cursor file'
+13:11:44: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+13:11:44: Debug: Adding duplicate image handler for 'TGA file'
+13:11:44: Debug: Adding duplicate image handler for 'XPM file'
+stage A items added back: 2363
+tracks+vias: 1400 before import, 4922 after (1400 plane stubs re-added)
+track length by layer, mm: {'B.Cu': 1829, 'F.Cu': 248, 'In2.Cu': 3511, 'In3.Cu': 3340}
+DRC: {'track_width': 199, 'unconnected_items': 1, 'via_dangling': 2}
+open connections by net: {'VBUS': 1}
+evicted from the +1V0 feed area: ['+1V8', 'CFG_CS_B', 'LED_DONE_A', 'MIC_D11', 'MIC_D20', 'MIC_D22', 'MIC_D29']
+split nets: [('VBUS', 2), ('+1V8', 2), ('CFG_CS_B', 2), ('LED_DONE_A', 2), ('MIC_D11', 2), ('MIC_D20', 2), ('MIC_D22', 2), ('MIC_D29', 2)]
+  VBUS: joined, 2.5 mm, 0 vias, width 0.3, (184.25,186.09) -> (185.97,187.09)
+  +1V8: joined, 24.7 mm, 3 vias, width 0.2, (167.48,125.50) -> (183.00,118.00)
+  CFG_CS_B: joined, 31.4 mm, 3 vias, width 0.127, (168.99,122.50) -> (173.09,109.59)
+  LED_DONE_A: joined, 10.8 mm, 2 vias, width 0.127, (161.00,113.99) -> (168.46,115.68)
+  MIC_D11: cutting 2 track piece(s) of ['CFG_D2']
+  MIC_D11: joined, 60.1 mm, 2 vias, (176.50,114.50) -> (135.94,144.72)
+    CFG_D2: joined, 29.3 mm, 4 vias, width 0.127, (177.34,115.34) -> (169.39,112.85)
+  MIC_D20: joined, 22.5 mm, 4 vias, width 0.127, (178.50,109.50) -> (165.05,113.76)
+  MIC_D22: joined, 44.5 mm, 4 vias, width 0.127, (178.50,108.50) -> (155.16,116.46)
+  MIC_D29: joined, 52.2 mm, 3 vias, width 0.127, (178.50,105.50) -> (170.65,130.47)
+loose ends removed or shortened: 346
+  +3V3_MIC: 2 pieces, smallest has 23 item(s) near (163.8,120.0)
+  +3V3_MIC: joined, 4.1 mm, 1 vias, width 0.4, (165.00,120.25) -> (162.30,123.15)
+joined: ['VBUS', '+1V8', 'CFG_CS_B', 'LED_DONE_A', 'MIC_D11', 'MIC_D20', 'MIC_D22', 'MIC_D29', '+1V0 (pour)', '+3V3 (pour)', '+3V3_MIC (pour)', 'GND (pour)'] failed: []
+tracks widened to 0.1 mm: 308
+evicted from the +1V0 feed area: []
+split nets: []
+loose ends removed or shortened: 0
+joined: ['+1V0 (pour)', '+3V3 (pour)', '+3V3_MIC (pour)', 'GND (pour)'] failed: []
+DRC: {'clearance': 8}
+  FT_VPLL: removed 2 track(s) at (181.2674,182.491), then 8 loose end(s)
+  MIC_D17: removed 2 track(s) at (111.6839,112.6049), then 6 loose end(s)
+  MIC_D18: removed 2 track(s) at (156.8343,162.0984), then 10 loose end(s)
+  MIC_D23: removed 2 track(s) at (111.3535,112.4743), then 15 loose end(s)
+  MIC_D23: removed 0 track(s) at (111.4441,110.3835), then 0 loose end(s)
+  MIC_D2: removed 2 track(s) at (170.48,122.7521), then 19 loose end(s)
+  MIC_D5: removed 2 track(s) at (170.061,122.976), then 27 loose end(s)
+evicted from the +1V0 feed area: []
+split nets: [('FT_VPLL', 2), ('MIC_D17', 2), ('MIC_D18', 2), ('MIC_D23', 2), ('MIC_D2', 2), ('MIC_D5', 2)]
+  FT_VPLL: joined, 9.6 mm, 0 vias, width 0.127, (183.50,183.39) -> (179.50,188.21)
+  MIC_D17: joined, 43.0 mm, 0 vias, width 0.127, (112.73,114.16) -> (142.53,106.76)
+  MIC_D18: joined, 57.0 mm, 2 vias, width 0.127, (152.39,178.55) -> (158.36,124.44)
+  MIC_D23: joined, 65.4 mm, 2 vias, width 0.127, (112.73,117.97) -> (158.45,144.95)
+  MIC_D2: joined, 27.4 mm, 1 vias, width 0.127, (178.50,122.50) -> (152.45,123.52)
+  MIC_D5: joined, 76.8 mm, 3 vias, width 0.127, (176.50,121.50) -> (117.45,121.44)
+loose ends removed or shortened: 50
+joined: ['FT_VPLL', 'MIC_D17', 'MIC_D18', 'MIC_D23', 'MIC_D2', 'MIC_D5', '+1V0 (pour)', '+3V3 (pour)', '+3V3_MIC (pour)', 'GND (pour)'] failed: []
+DRC: {'via_dangling': 1}
+unused vias removed: 1
+final DRC: {'track_dangling': 2, 'unconnected_items': 1} | finisher reported no failures
+CHAIN EXIT 1

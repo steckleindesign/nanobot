@@ -1,0 +1,2242 @@
+** Drc report for acoustic_routed.kicad_pcb **
+** Created on 2026-12-05T17:34:46-0500 **
+
+** Found 674 DRC violations **
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(139.1493 mm, 138.2884 mm): Track [+3V3_MIC] on B.Cu, length 0.6038 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(138.6643 mm, 137.9287 mm): Track [+3V3_MIC] on B.Cu, length 0.0001 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(138.6132 mm, 137.3124 mm): Track [+3V3_MIC] on B.Cu, length 0.0723 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(138.6643 mm, 137.3635 mm): Track [+3V3_MIC] on B.Cu, length 0.5652 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(193.6444 mm, 131.1056 mm): Track [BTN1] on B.Cu, length 0.7384 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(193.6444 mm, 131.6928 mm): Track [BTN1] on B.Cu, length 0.5872 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(193.5843 mm, 133.4966 mm): Track [BTN1] on B.Cu, length 0.2389 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(193.4154 mm, 133.3277 mm): Track [BTN1] on B.Cu, length 0.4066 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(193.9761 mm, 134.5315 mm): Track [BTN1] on B.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(194.0288 mm, 134.4788 mm): Track [BTN1] on B.Cu, length 0.5377 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(176.9122 mm, 116.5000 mm): Track [CFG_CS_B] on F.Cu, length 0.5254 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(176.5407 mm, 116.1285 mm): Track [CFG_CS_B] on F.Cu, length 0.0829 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(178.0648 mm, 121.4769 mm): Track [CLK50] on F.Cu, length 0.0327 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.9424 mm, 121.4769 mm): Track [CLK50] on F.Cu, length 0.1224 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(164.5134 mm, 111.3889 mm): Track [FPGA_DONE] on B.Cu, length 0.1317 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(164.6198 mm, 111.4953 mm): Track [FPGA_DONE] on B.Cu, length 0.1505 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(166.9239 mm, 106.9575 mm): Track [FPGA_DONE] on B.Cu, length 0.1799 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(165.0360 mm, 107.1263 mm): Track [FPGA_DONE] on B.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(164.9615 mm, 107.1263 mm): Track [FPGA_DONE] on B.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(175.1046 mm, 117.2033 mm): Track [FPGA_INIT_B] on In3.Cu, length 0.0752 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(175.1798 mm, 117.2033 mm): Track [FPGA_INIT_B] on In3.Cu, length 0.0214 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(184.9424 mm, 117.4769 mm): Track [FPGA_INIT_B] on In3.Cu, length 0.1487 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.0911 mm, 117.4769 mm): Track [FPGA_INIT_B] on In3.Cu, length 0.3241 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(166.5590 mm, 114.8335 mm): Track [FPGA_PROG_B] on B.Cu, length 0.3093 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(166.0042 mm, 114.8335 mm): Track [FPGA_PROG_B] on B.Cu, length 0.5548 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(168.3698 mm, 114.0843 mm): Track [FPGA_PROG_B] on B.Cu, length 0.7573 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(168.7466 mm, 114.0843 mm): Track [FPGA_PROG_B] on B.Cu, length 0.3768 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(183.4134 mm, 159.6634 mm): Track [FT_CLKOUT] on In2.Cu, length 0.4654 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(183.4134 mm, 159.9257 mm): Track [FT_CLKOUT] on In2.Cu, length 0.2623 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(189.0843 mm, 177.3791 mm): Track [FT_D0] on In2.Cu, length 1.2343 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(193.5843 mm, 132.6264 mm): Track [FT_D0] on In2.Cu, length 0.2090 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(189.0843 mm, 176.5022 mm): Track [FT_D0] on In2.Cu, length 0.8769 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(193.5843 mm, 130.5315 mm): Track [FT_D0] on In2.Cu, length 2.0949 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(181.1798 mm, 181.6390 mm): Track [FT_D1] on B.Cu, length 0.9333 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(180.2465 mm, 181.6390 mm): Track [FT_D1] on B.Cu, length 0.2249 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(195.2140 mm, 123.3737 mm): Track [FT_D1] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(195.2885 mm, 123.3737 mm): Track [FT_D1] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(196.4697 mm, 169.0034 mm): Track [FT_D2] on In2.Cu, length 1.2769 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(196.4697 mm, 170.2803 mm): Track [FT_D2] on In2.Cu, length 0.1915 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(180.0875 mm, 180.4800 mm): Track [FT_D3] on B.Cu, length 0.2249 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(180.2465 mm, 180.6390 mm): Track [FT_D3] on B.Cu, length 0.9333 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(181.1850 mm, 179.8210 mm): Track [FT_D4] on B.Cu, length 0.9385 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(180.2465 mm, 179.8210 mm): Track [FT_D4] on B.Cu, length 0.2249 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(192.1115 mm, 129.0508 mm): Track [FT_D4] on In2.Cu, length 0.0893 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(191.9695 mm, 129.1928 mm): Track [FT_D4] on In2.Cu, length 0.2008 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(180.0875 mm, 179.4800 mm): Track [FT_D5] on B.Cu, length 0.2233 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(180.2454 mm, 179.3221 mm): Track [FT_D5] on B.Cu, length 1.2758 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(181.1798 mm, 178.8210 mm): Track [FT_D6] on B.Cu, length 0.9333 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(180.2465 mm, 178.8210 mm): Track [FT_D6] on B.Cu, length 0.2249 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.5542 mm, 175.0335 mm): Track [FT_D6] on In2.Cu, length 1.2166 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(190.9497 mm, 129.1120 mm): Track [FT_D6] on In2.Cu, length 0.1437 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(186.4145 mm, 174.1732 mm): Track [FT_D6] on In2.Cu, length 0.4525 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(190.9157 mm, 129.2919 mm): Track [FT_D6] on In2.Cu, length 0.0240 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(190.9157 mm, 130.1083 mm): Track [FT_D6] on In2.Cu, length 0.8164 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(190.8481 mm, 129.0104 mm): Track [FT_D6] on In2.Cu, length 0.0489 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(186.6363 mm, 179.8353 mm): Track [FT_EECLK] on In3.Cu, length 0.2046 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(183.3136 mm, 179.8353 mm): Track [FT_EECLK] on In3.Cu, length 3.3227 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(169.3516 mm, 193.0807 mm): Track [FT_EEDO] on B.Cu, length 0.4455 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(167.9157 mm, 194.3854 mm): Track [FT_EEDO] on B.Cu, length 0.5902 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(167.9157 mm, 193.7952 mm): Track [FT_EEDO] on B.Cu, length 0.0785 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(175.1564 mm, 194.1263 mm): Track [FT_EEDO] on B.Cu, length 0.5399 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(169.0285 mm, 193.0807 mm): Track [FT_EEDO] on B.Cu, length 0.3231 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(175.6963 mm, 194.1263 mm): Track [FT_EEDO] on B.Cu, length 1.1012 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(184.5143 mm, 147.9266 mm): Track [FT_PWRSAV_B] on In2.Cu, length 0.1894 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(184.3804 mm, 147.7927 mm): Track [FT_PWRSAV_B] on In2.Cu, length 0.0812 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(184.4776 mm, 182.4363 mm): Track [FT_REF] on B.Cu, length 0.0576 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(183.2683 mm, 182.4633 mm): Track [FT_REF] on B.Cu, length 0.1797 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(184.5183 mm, 182.4770 mm): Track [FT_REF] on B.Cu, length 0.1955 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(183.4480 mm, 182.4633 mm): Track [FT_REF] on B.Cu, length 0.0772 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(178.9795 mm, 178.1390 mm): Track [FT_RXF_B] on B.Cu, length 0.9490 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(179.9285 mm, 178.1390 mm): Track [FT_RXF_B] on B.Cu, length 0.2249 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(186.5006 mm, 140.4129 mm): Track [FT_SIWU] on In2.Cu, length 0.1796 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(193.0878 mm, 121.4999 mm): Track [FT_SIWU] on In2.Cu, length 0.1301 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(186.4157 mm, 157.9550 mm): Track [FT_SIWU] on In2.Cu, length 17.3622 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(186.3736 mm, 140.2859 mm): Track [FT_SIWU] on In2.Cu, length 0.0744 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(186.4157 mm, 140.5928 mm): Track [FT_SIWU] on In2.Cu, length 0.0601 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(193.1798 mm, 121.4079 mm): Track [FT_SIWU] on In2.Cu, length 0.3202 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.9157 mm, 163.7071 mm): Track [FT_TXE_B] on In2.Cu, length 0.1798 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.9157 mm, 163.8869 mm): Track [FT_TXE_B] on In2.Cu, length 0.0744 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(188.3672 mm, 175.9117 mm): Track [FT_VCCA] on B.Cu, length 0.1265 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(188.2407 mm, 175.9117 mm): Track [FT_VCCA] on B.Cu, length 0.1192 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0762 mm)
+    Rule: netclass 'Default'; error
+    @(188.4926 mm, 175.9117 mm): Track [FT_VCCA] on B.Cu, length 0.1254 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.1263 mm, 184.2860 mm): Track [FT_VCORE] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.1263 mm, 184.2115 mm): Track [FT_VCORE] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(173.0703 mm, 186.5174 mm): Track [FT_VPHY] on B.Cu, length 0.9519 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(173.1074 mm, 185.2516 mm): Track [FT_VPHY] on B.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(173.2576 mm, 184.0488 mm): Track [FT_VPHY] on B.Cu, length 0.0293 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(172.3972 mm, 187.1905 mm): Track [FT_VPHY] on B.Cu, length 0.0980 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(173.1601 mm, 185.3043 mm): Track [FT_VPHY] on B.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.2115 mm, 184.8737 mm): Track [FT_VPHY] on In3.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.1657 mm, 183.9157 mm): Track [FT_VPHY] on In3.Cu, length 3.6691 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.2860 mm, 184.8737 mm): Track [FT_VPHY] on In3.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(180.8348 mm, 183.9157 mm): Track [FT_VPHY] on In3.Cu, length 0.2384 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(171.5567 mm, 196.2724 mm): Track [FT_VPLL] on B.Cu, length 0.3784 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(178.0843 mm, 189.2902 mm): Track [FT_VPLL] on B.Cu, length 0.3528 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(176.9396 mm, 195.4490 mm): Track [FT_VPLL] on B.Cu, length 0.1799 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(176.7597 mm, 195.4490 mm): Track [FT_VPLL] on B.Cu, length 0.4610 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(171.1783 mm, 196.2724 mm): Track [FT_VPLL] on B.Cu, length 0.1519 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.8348 mm, 189.5397 mm): Track [FT_VPLL] on B.Cu, length 0.1327 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(183.6058 mm, 173.2148 mm): Track [FT_WR_B] on B.Cu, length 0.6440 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(183.6058 mm, 172.9820 mm): Track [FT_WR_B] on B.Cu, length 0.2328 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.6888 mm, 182.4113 mm): Track [FT_XO] on B.Cu, length 0.3632 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(176.8743 mm, 185.9512 mm): Track [FT_XO] on B.Cu, length 0.7201 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(176.3651 mm, 186.4604 mm): Track [FT_XO] on B.Cu, length 0.1632 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.8684 mm, 182.4113 mm): Track [FT_XO] on B.Cu, length 0.1796 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(166.5447 mm, 191.8343 mm): Track [FT_XO] on B.Cu, length 1.4637 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(168.0084 mm, 191.8343 mm): Track [FT_XO] on B.Cu, length 0.3548 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(123.9822 mm, 176.7079 mm): Track [GND] on B.Cu, length 0.0209 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(123.6502 mm, 176.3759 mm): Track [GND] on B.Cu, length 0.4550 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(124.1351 mm, 176.8608 mm): Track [GND] on B.Cu, length 0.2162 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(126.9782 mm, 166.9768 mm): Track [GND] on B.Cu, length 0.4921 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(128.0730 mm, 167.4140 mm): Track [GND] on B.Cu, length 0.5872 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(124.5433 mm, 176.8608 mm): Track [GND] on B.Cu, length 0.4082 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Supply'; error
+    @(127.4858 mm, 167.4140 mm): Track [GND] on B.Cu, length 0.1785 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.1250 mm, 103.4769 mm): Track [JTAG_TDO] on In2.Cu, length 0.2793 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(176.9422 mm, 103.4769 mm): Track [JTAG_TDO] on In2.Cu, length 0.1828 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(160.9049 mm, 110.8172 mm): Track [JTAG_TMS] on In3.Cu, length 0.1317 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(160.9980 mm, 110.9103 mm): Track [JTAG_TMS] on In3.Cu, length 0.0405 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(188.1272 mm, 127.2851 mm): Track [LED1] on B.Cu, length 0.2502 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(187.6284 mm, 127.7839 mm): Track [LED1] on B.Cu, length 0.7054 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(187.5843 mm, 109.8867 mm): Track [LED1] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(188.6547 mm, 122.7576 mm): Track [LED1] on In2.Cu, length 1.5115 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.5843 mm, 104.8867 mm): Track [LED1] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(185.5316 mm, 104.9394 mm): Track [LED1] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(187.5316 mm, 109.9394 mm): Track [LED1] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(188.5316 mm, 117.9394 mm): Track [LED1] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(188.5843 mm, 117.8867 mm): Track [LED1] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(188.2115 mm, 123.2008 mm): Track [LED1] on In2.Cu, length 0.6268 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(178.2302 mm, 102.1820 mm): Track [LED2] on In3.Cu, length 0.6190 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(178.8867 mm, 102.5843 mm): Track [LED2] on In3.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(188.9123 mm, 108.5000 mm): Track [LED2] on In3.Cu, length 0.1459 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(188.8091 mm, 108.3968 mm): Track [LED2] on In3.Cu, length 0.1332 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(178.9394 mm, 102.5316 mm): Track [LED2] on In3.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.7925 mm, 102.6197 mm): Track [LED2] on In3.Cu, length 0.0810 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.9438 mm, 104.5316 mm): Track [LED3] on In3.Cu, length 0.1054 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.1086 mm, 104.5164 mm): Track [LED3] on In3.Cu, length 0.1799 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(176.9287 mm, 104.5164 mm): Track [LED3] on In3.Cu, length 0.0839 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(178.1237 mm, 104.5316 mm): Track [LED3] on In3.Cu, length 0.1799 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(112.1665 mm, 128.6178 mm): Track [MIC_CLK] on B.Cu, length 0.1799 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(112.2937 mm, 128.7450 mm): Track [MIC_CLK] on B.Cu, length 0.1054 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(196.4157 mm, 132.3619 mm): Track [MIC_CLK] on In2.Cu, length 3.5322 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(196.4157 mm, 128.8297 mm): Track [MIC_CLK] on In2.Cu, length 0.0508 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(161.9282 mm, 115.8405 mm): Track [MIC_CLK0] on B.Cu, length 0.0239 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(161.6907 mm, 115.8405 mm): Track [MIC_CLK0] on B.Cu, length 0.2375 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(151.4239 mm, 112.7625 mm): Track [MIC_CLK0] on B.Cu, length 0.0246 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(151.4239 mm, 110.1365 mm): Track [MIC_CLK0] on B.Cu, length 2.6260 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(131.4194 mm, 138.3296 mm): Track [MIC_CLK1] on B.Cu, length 0.6874 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(130.7320 mm, 138.3296 mm): Track [MIC_CLK1] on B.Cu, length 0.1228 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(139.6389 mm, 137.6281 mm): Track [MIC_CLK1] on B.Cu, length 0.6037 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(130.1876 mm, 138.7180 mm): Track [MIC_CLK1] on B.Cu, length 0.5481 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(140.1238 mm, 138.9781 mm): Track [MIC_CLK1] on B.Cu, length 0.9904 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(122.1900 mm, 117.9221 mm): Track [MIC_CLK1] on B.Cu, length 0.5812 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(122.6385 mm, 118.5321 mm): Track [MIC_CLK1] on B.Cu, length 0.2404 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(109.8478 mm, 129.3923 mm): Track [MIC_CLK1] on B.Cu, length 4.6516 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(122.6385 mm, 118.2917 mm): Track [MIC_CLK1] on B.Cu, length 0.0001 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(109.8478 mm, 124.7407 mm): Track [MIC_CLK1] on B.Cu, length 0.0998 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(131.4630 mm, 137.2807 mm): Track [MIC_CLK1] on In2.Cu, length 0.2053 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(131.4630 mm, 136.9690 mm): Track [MIC_CLK1] on In2.Cu, length 0.3117 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(137.2313 mm, 130.3609 mm): Track [MIC_CLK1] on In3.Cu, length 0.1799 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(137.0514 mm, 130.3609 mm): Track [MIC_CLK1] on In3.Cu, length 0.1054 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(127.7748 mm, 149.4371 mm): Track [MIC_CLK2] on B.Cu, length 0.3792 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(126.5730 mm, 147.9541 mm): Track [MIC_CLK2] on B.Cu, length 0.7122 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(137.4136 mm, 147.0694 mm): Track [MIC_CLK2] on B.Cu, length 0.1799 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(127.0917 mm, 148.4728 mm): Track [MIC_CLK2] on B.Cu, length 0.1051 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(137.4136 mm, 147.2493 mm): Track [MIC_CLK2] on B.Cu, length 0.1054 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(126.5730 mm, 147.4033 mm): Track [MIC_CLK2] on B.Cu, length 0.5508 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(128.0429 mm, 149.7052 mm): Track [MIC_CLK2] on B.Cu, length 0.3113 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(127.0917 mm, 148.5779 mm): Track [MIC_CLK2] on B.Cu, length 0.9660 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(108.2217 mm, 135.8094 mm): Track [MIC_CLK2] on In2.Cu, length 0.2015 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(108.3642 mm, 135.9519 mm): Track [MIC_CLK2] on In2.Cu, length 0.1767 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(119.9217 mm, 153.3343 mm): Track [MIC_CLK2] on In3.Cu, length 0.0498 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(119.5556 mm, 153.3343 mm): Track [MIC_CLK2] on In3.Cu, length 0.3661 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(122.7685 mm, 177.0800 mm): Track [MIC_CLK3] on B.Cu, length 0.0891 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(122.7685 mm, 176.6740 mm): Track [MIC_CLK3] on B.Cu, length 0.4060 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(122.4279 mm, 177.5212 mm): Track [MIC_CLK3] on B.Cu, length 0.5531 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(155.3559 mm, 188.9579 mm): Track [MIC_CLK4] on B.Cu, length 0.3621 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(147.1662 mm, 167.3791 mm): Track [MIC_CLK4] on B.Cu, length 0.0721 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(146.7952 mm, 192.5686 mm): Track [MIC_CLK4] on B.Cu, length 0.5618 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(146.2342 mm, 192.5980 mm): Track [MIC_CLK4] on B.Cu, length 0.0001 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(147.1662 mm, 166.8373 mm): Track [MIC_CLK4] on B.Cu, length 0.4934 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(145.6419 mm, 192.2181 mm): Track [MIC_CLK4] on B.Cu, length 0.2124 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(147.1662 mm, 167.5397 mm): Track [MIC_CLK4] on B.Cu, length 0.1606 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(145.8543 mm, 192.2181 mm): Track [MIC_CLK4] on B.Cu, length 0.5373 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(146.0238 mm, 168.6821 mm): Track [MIC_CLK4] on B.Cu, length 1.6156 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(145.5843 mm, 192.2181 mm): Track [MIC_CLK4] on In2.Cu, length 0.5671 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(144.0843 mm, 190.2782 mm): Track [MIC_CLK4] on In2.Cu, length 1.3834 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(145.5843 mm, 191.6510 mm): Track [MIC_CLK4] on In2.Cu, length 1.9414 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(144.0843 mm, 188.8948 mm): Track [MIC_CLK4] on In2.Cu, length 1.2343 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(108.6657 mm, 160.3633 mm): Track [MIC_CLK4] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(108.7184 mm, 160.3106 mm): Track [MIC_CLK4] on In2.Cu, length 0.0745 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(141.6059 mm, 174.1657 mm): Track [MIC_CLK4] on In3.Cu, length 0.4684 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(141.9371 mm, 174.4969 mm): Track [MIC_CLK4] on In3.Cu, length 0.7303 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(163.0341 mm, 180.3336 mm): Track [MIC_CLK5] on B.Cu, length 0.1921 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(176.4839 mm, 167.2759 mm): Track [MIC_CLK5] on B.Cu, length 0.5251 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.9433 mm, 166.8383 mm): Track [MIC_CLK5] on B.Cu, length 0.6251 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(175.9549 mm, 167.6855 mm): Track [MIC_CLK5] on B.Cu, length 0.1454 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(175.1723 mm, 176.3783 mm): Track [MIC_CLK5] on B.Cu, length 0.4670 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(177.5013 mm, 167.2803 mm): Track [MIC_CLK5] on B.Cu, length 0.1329 mm
+[track_width]: Track width (board setup constraints min width 0.1000 mm; actual 0.0952 mm)
+    Rule: netclass 'Default'; error
+    @(174.3132 mm, 176.8672 mm): Track [MIC_CLK5] on B.Cu, length 0.3702 mm
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.3600 mm, 111.6078 mm): Segment of C28 on F.Silkscreen
+    @(184.0900 mm, 111.2500 mm): Reference field of C18
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(182.5100 mm, 111.6406 mm): Segment of C27 on F.Silkscreen
+    @(182.8400 mm, 111.5000 mm): Reference field of C28
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(188.5900 mm, 107.7500 mm): Reference field of C31
+    @(188.6100 mm, 107.8578 mm): Segment of C19 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.0900 mm, 107.5000 mm): Reference field of C30
+    @(184.7500 mm, 108.0900 mm): Reference field of C29
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(176.5700 mm, 114.2500 mm): Reference field of C60
+    @(176.5100 mm, 113.6406 mm): Segment of C61 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(191.8594 mm, 118.7600 mm): Segment of C15 on F.Silkscreen
+    @(192.5000 mm, 118.5900 mm): Reference field of C63
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.6200 mm, 114.6536 mm): Segment of R17 on B.Silkscreen
+    @(163.6700 mm, 114.5000 mm): Reference field of R20
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(166.6700 mm, 111.0000 mm): Reference field of R16
+    @(166.6200 mm, 111.1536 mm): Segment of R14 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(166.6200 mm, 113.6536 mm): Segment of R13 on B.Silkscreen
+    @(166.6700 mm, 113.5000 mm): Reference field of R15
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(129.5000 mm, 140.1500 mm): Reference field of C99
+    @(127.9489 mm, 137.8250 mm): Segment of MK16 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(129.5000 mm, 140.1500 mm): Reference field of C99
+    @(129.3685 mm, 139.9794 mm): Segment of MK16 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.5856 mm, 138.9913 mm): Reference field of MK8
+    @(139.0000 mm, 139.1500 mm): Reference field of C91
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(127.7913 mm, 139.2942 mm): Reference field of MK16
+    @(129.5000 mm, 140.1500 mm): Reference field of C99
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.5068 mm, 130.9737 mm): Reference field of MK29
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+    @(128.1944 mm, 131.3043 mm): Segment of MK29 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.3453 mm, 129.5050 mm): Segment of MK29 on B.Silkscreen
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(120.0698 mm, 119.1787 mm): Reference field of MK63
+    @(121.5000 mm, 119.6500 mm): Reference field of C146
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(130.5000 mm, 122.6500 mm): Reference field of C125
+    @(129.2269 mm, 122.5869 mm): Reference field of MK42
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(136.5000 mm, 114.6500 mm): Reference field of C138
+    @(135.2648 mm, 114.9341 mm): Reference field of MK55
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(130.5000 mm, 122.6500 mm): Reference field of C125
+    @(130.9461 mm, 122.5474 mm): Segment of MK42 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(128.7538 mm, 121.1872 mm): Segment of MK42 on B.Silkscreen
+    @(130.5000 mm, 122.6500 mm): Reference field of C125
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(162.1200 mm, 114.6536 mm): Segment of R20 on B.Silkscreen
+    @(162.1600 mm, 114.5000 mm): Reference field of C13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(150.4638 mm, 115.7733 mm): Reference field of MK47
+    @(152.2113 mm, 115.5900 mm): Segment of C130 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(151.5000 mm, 114.6500 mm): Reference field of C130
+    @(149.3133 mm, 114.8462 mm): Segment of MK47 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(151.8931 mm, 114.8172 mm): Segment of MK47 on B.Silkscreen
+    @(151.5000 mm, 114.6500 mm): Reference field of C130
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.9062 mm, 129.5487 mm): Reference field of MK21
+    @(140.2113 mm, 130.0900 mm): Segment of C104 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(149.0000 mm, 131.6500 mm): Reference field of C96
+    @(147.1724 mm, 131.5407 mm): Segment of MK13 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(148.2424 mm, 132.5597 mm): Reference field of MK13
+    @(149.7113 mm, 132.5900 mm): Segment of C96 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(151.8650 mm, 129.4600 mm): Segment of Y1 on B.Silkscreen
+    @(151.9200 mm, 126.2500 mm): Reference field of R21
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(155.9500 mm, 127.5000 mm): Reference field of Y1
+    @(156.1400 mm, 129.2113 mm): Segment of C33 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(149.7459 mm, 131.7248 mm): Segment of MK13 on B.Silkscreen
+    @(149.0000 mm, 131.6500 mm): Reference field of C96
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.0000 mm, 139.1500 mm): Reference field of C91
+    @(139.3022 mm, 139.0939 mm): Segment of MK8 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.0000 mm, 139.1500 mm): Reference field of C91
+    @(137.2297 mm, 137.5573 mm): Segment of MK8 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(144.0000 mm, 121.1500 mm): Reference field of C117
+    @(144.2650 mm, 121.1144 mm): Segment of MK34 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(144.0000 mm, 121.1500 mm): Reference field of C117
+    @(141.7391 mm, 120.5887 mm): Segment of MK34 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(144.7113 mm, 122.0900 mm): Segment of C117 on B.Silkscreen
+    @(142.6637 mm, 121.7413 mm): Reference field of MK34
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.6048 mm, 129.2803 mm): Segment of MK21 on B.Silkscreen
+    @(139.5000 mm, 129.1500 mm): Reference field of C104
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(136.5000 mm, 114.6500 mm): Reference field of C138
+    @(134.5022 mm, 113.6686 mm): Segment of MK55 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(136.9354 mm, 114.5264 mm): Segment of MK55 on B.Silkscreen
+    @(136.5000 mm, 114.6500 mm): Reference field of C138
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.2113 mm, 115.5900 mm): Segment of C138 on B.Silkscreen
+    @(135.2648 mm, 114.9341 mm): Reference field of MK55
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.2507 mm, 128.2245 mm): Segment of MK21 on B.Silkscreen
+    @(139.5000 mm, 129.1500 mm): Reference field of C104
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(165.1200 mm, 111.1536 mm): Segment of R16 on B.Silkscreen
+    @(165.3500 mm, 110.5000 mm): Reference field of C143
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(166.6078 mm, 107.8600 mm): Segment of C12 on B.Silkscreen
+    @(166.5000 mm, 107.8300 mm): Reference field of R18
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(167.4150 mm, 106.2600 mm): Segment of C14 on B.Silkscreen
+    @(166.5000 mm, 106.3400 mm): Reference field of C12
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.7350 mm, 133.4850 mm): Segment of D4 on B.Silkscreen
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.7350 mm, 131.2000 mm): Segment of D4 on B.Silkscreen
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.7350 mm, 133.4850 mm): Segment of D4 on B.Silkscreen
+    @(194.3500 mm, 133.0000 mm): Reference field of C140
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(194.2650 mm, 133.4850 mm): Segment of D4 on B.Silkscreen
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(194.3500 mm, 133.0000 mm): Reference field of C140
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(188.7113 mm, 128.8600 mm): Segment of C34 on B.Silkscreen
+    @(186.5000 mm, 128.8300 mm): Reference field of R23
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(189.0000 mm, 128.8300 mm): Reference field of R22
+    @(188.7113 mm, 128.8600 mm): Segment of C34 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(194.2650 mm, 133.4850 mm): Segment of D4 on B.Silkscreen
+    @(194.3500 mm, 133.0000 mm): Reference field of C140
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(185.8500 mm, 128.5000 mm): Reference field of C127
+    @(186.5000 mm, 128.8300 mm): Reference field of R23
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(182.5000 mm, 130.7000 mm): Reference field of C35
+    @(182.1762 mm, 130.1803 mm): Reference field of MK44
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(176.0900 mm, 146.7113 mm): Segment of C98 on B.Silkscreen
+    @(175.6322 mm, 147.0206 mm): Reference field of MK15
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(183.1476 mm, 151.4958 mm): Reference field of MK28
+    @(183.0900 mm, 151.2113 mm): Segment of C111 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(159.7387 mm, 128.3839 mm): Segment of MK18 on B.Silkscreen
+    @(159.8000 mm, 128.5000 mm): Reference field of C33
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.0000 mm, 129.7000 mm): Reference field of C25
+    @(170.9116 mm, 129.4043 mm): Polygon of MK31 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.6161 mm, 129.1759 mm): Reference field of MK31
+    @(171.0000 mm, 129.7000 mm): Reference field of C25
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(177.5900 mm, 137.7113 mm): Segment of C106 on B.Silkscreen
+    @(176.7594 mm, 138.5425 mm): Reference field of MK23
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.2113 mm, 122.4100 mm): Segment of C135 on B.Silkscreen
+    @(171.0000 mm, 122.3300 mm): Reference field of R19
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.1474 mm, 119.5953 mm): Segment of MK52 on B.Silkscreen
+    @(171.5000 mm, 119.6500 mm): Reference field of C135
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(167.5000 mm, 114.0700 mm): Reference field of D1
+    @(168.1700 mm, 113.5000 mm): Reference field of R13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.1700 mm, 111.0000 mm): Reference field of R14
+    @(168.2400 mm, 106.7400 mm): Segment of U5 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(169.6700 mm, 117.5000 mm): Reference field of R12
+    @(169.8644 mm, 116.6430 mm): Segment of MK52 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.5000 mm, 119.6500 mm): Reference field of C135
+    @(169.8644 mm, 116.6430 mm): Segment of MK52 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.8961 mm, 119.7592 mm): Polygon of MK52 on B.Silkscreen
+    @(171.5000 mm, 119.6500 mm): Reference field of C135
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(109.5000 mm, 115.3400 mm): Reference field of C82
+    @(109.6536 mm, 115.3800 mm): Segment of R32 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.5500 mm, 103.2550 mm): Segment of J3 on B.Silkscreen
+    @(111.4500 mm, 110.0000 mm): Reference field of U9
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(116.5979 mm, 126.6933 mm): Segment of MK50 on B.Silkscreen
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(116.5621 mm, 128.1705 mm): Reference field of MK50
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(118.1905 mm, 128.7231 mm): Segment of MK50 on B.Silkscreen
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(119.7876 mm, 117.7283 mm): Segment of MK63 on B.Silkscreen
+    @(121.5000 mm, 119.6500 mm): Reference field of C146
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(121.5000 mm, 119.6500 mm): Reference field of C146
+    @(121.7789 mm, 119.3688 mm): Segment of MK63 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(105.1700 mm, 107.5000 mm): Reference field of R36
+    @(105.2650 mm, 107.6900 mm): Segment of U9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(109.6078 mm, 103.8600 mm): Segment of C81 on B.Silkscreen
+    @(109.5000 mm, 103.8300 mm): Reference field of R31
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(105.1700 mm, 112.5000 mm): Reference field of R38
+    @(105.2650 mm, 107.6900 mm): Segment of U9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(109.5000 mm, 113.8300 mm): Reference field of R32
+    @(110.2800 mm, 113.8600 mm): Polygon of U9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(105.1700 mm, 110.0000 mm): Reference field of R35
+    @(105.2650 mm, 107.6900 mm): Segment of U9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(117.8507 mm, 137.7928 mm): Segment of MK37 on B.Silkscreen
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+    @(116.7310 mm, 135.4684 mm): Segment of MK37 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+    @(116.3789 mm, 136.9034 mm): Reference field of MK37
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(107.4009 mm, 136.7738 mm): Segment of MK58 on B.Silkscreen
+    @(108.5000 mm, 139.1500 mm): Reference field of C141
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5000 mm, 139.1500 mm): Reference field of C141
+    @(108.2007 mm, 139.2267 mm): Segment of MK58 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(120.9084 mm, 145.6459 mm): Segment of MK24 on B.Silkscreen
+    @(121.5000 mm, 145.6500 mm): Reference field of C107
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(120.3139 mm, 143.1354 mm): Segment of MK24 on B.Silkscreen
+    @(121.5000 mm, 145.6500 mm): Reference field of C107
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.8027 mm, 149.7412 mm): Reference field of MK11
+    @(126.9100 mm, 151.2113 mm): Segment of C94 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(127.8500 mm, 150.5000 mm): Reference field of C94
+    @(127.7242 mm, 148.5862 mm): Segment of MK11 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(127.8500 mm, 150.5000 mm): Reference field of C94
+    @(127.7657 mm, 151.1659 mm): Segment of MK11 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(110.6814 mm, 148.0417 mm): Segment of MK45 on B.Silkscreen
+    @(111.0000 mm, 148.1500 mm): Reference field of C128
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(110.4270 mm, 145.4743 mm): Segment of MK45 on B.Silkscreen
+    @(111.0000 mm, 148.1500 mm): Reference field of C128
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(124.3500 mm, 168.0000 mm): Reference field of C110
+    @(124.6526 mm, 166.1608 mm): Reference field of MK27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.1016 mm, 165.8715 mm): Segment of MK27 on B.Silkscreen
+    @(124.3500 mm, 168.0000 mm): Reference field of C110
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(124.4709 mm, 167.8708 mm): Segment of MK27 on B.Silkscreen
+    @(124.3500 mm, 168.0000 mm): Reference field of C110
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(120.8500 mm, 177.0000 mm): Reference field of C131
+    @(121.4542 mm, 175.2570 mm): Reference field of MK48
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(121.0460 mm, 176.9275 mm): Segment of MK48 on B.Silkscreen
+    @(120.8500 mm, 177.0000 mm): Reference field of C131
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(122.9288 mm, 175.1635 mm): Segment of MK48 on B.Silkscreen
+    @(120.8500 mm, 177.0000 mm): Reference field of C131
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.7432 mm, 172.2184 mm): Reference field of MK61
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+    @(113.1633 mm, 171.8104 mm): Segment of MK61 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.7033 mm, 173.9376 mm): Segment of MK61 on B.Silkscreen
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.8500 mm, 165.5000 mm): Reference field of C123
+    @(115.5626 mm, 164.1785 mm): Reference field of MK40
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.5626 mm, 164.1785 mm): Reference field of MK40
+    @(114.9100 mm, 166.2113 mm): Segment of C123 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(116.9157 mm, 163.5849 mm): Segment of MK40 on B.Silkscreen
+    @(115.8500 mm, 165.5000 mm): Reference field of C123
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.8500 mm, 165.5000 mm): Reference field of C123
+    @(115.7523 mm, 165.8877 mm): Segment of MK40 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.8500 mm, 166.0000 mm): Reference field of C97
+    @(135.7617 mm, 164.2622 mm): Segment of MK14 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.7397 mm, 165.8647 mm): Segment of MK14 on B.Silkscreen
+    @(133.8500 mm, 166.0000 mm): Reference field of C97
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.8500 mm, 157.5000 mm): Reference field of C89
+    @(133.7903 mm, 157.9623 mm): Segment of MK6 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.8500 mm, 157.5000 mm): Reference field of C89
+    @(135.1399 mm, 155.7635 mm): Segment of MK6 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(123.5731 mm, 158.6438 mm): Segment of MK19 on B.Silkscreen
+    @(123.3500 mm, 158.5000 mm): Reference field of C102
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(123.1572 mm, 156.9752 mm): Reference field of MK19
+    @(123.3500 mm, 158.5000 mm): Reference field of C102
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(124.4190 mm, 156.2065 mm): Segment of MK19 on B.Silkscreen
+    @(123.3500 mm, 158.5000 mm): Reference field of C102
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.8500 mm, 157.5000 mm): Reference field of C89
+    @(133.7424 mm, 156.2433 mm): Reference field of MK6
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(116.2121 mm, 152.2594 mm): Segment of MK32 on B.Silkscreen
+    @(115.8500 mm, 154.5000 mm): Reference field of C115
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.8500 mm, 154.5000 mm): Reference field of C115
+    @(115.9094 mm, 154.8216 mm): Segment of MK32 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.1448 mm, 153.2812 mm): Reference field of MK32
+    @(114.9100 mm, 155.2113 mm): Segment of C115 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(130.3500 mm, 177.0000 mm): Reference field of C118
+    @(130.6142 mm, 176.7352 mm): Segment of MK35 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(130.3500 mm, 177.0000 mm): Reference field of C118
+    @(132.8318 mm, 175.4165 mm): Segment of MK35 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.3500 mm, 173.5000 mm): Reference field of C105
+    @(139.4579 mm, 173.1453 mm): Segment of MK22 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(139.3500 mm, 173.5000 mm): Reference field of C105
+    @(141.9069 mm, 172.3337 mm): Segment of MK22 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.9617 mm, 158.1997 mm): Segment of MK53 on B.Silkscreen
+    @(108.3500 mm, 160.5000 mm): Reference field of C136
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.3199 mm, 160.6986 mm): Segment of MK53 on B.Silkscreen
+    @(108.3500 mm, 160.5000 mm): Reference field of C136
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(107.4100 mm, 161.2113 mm): Segment of C136 on B.Silkscreen
+    @(107.7676 mm, 159.0701 mm): Reference field of MK53
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(147.5098 mm, 190.2098 mm): Reference field of MK64
+    @(147.7113 mm, 189.9100 mm): Segment of C147 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(141.3867 mm, 183.2889 mm): Segment of MK43 on B.Silkscreen
+    @(141.3500 mm, 183.5000 mm): Reference field of C126
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(141.3500 mm, 183.5000 mm): Reference field of C126
+    @(142.6277 mm, 182.0984 mm): Reference field of MK43
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(141.3500 mm, 183.5000 mm): Reference field of C126
+    @(143.9221 mm, 182.8110 mm): Segment of MK43 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.0000 mm, 188.5700 mm): Reference field of FB3
+    @(168.6600 mm, 188.0000 mm): Reference field of C73
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(174.0000 mm, 189.6000 mm): Reference field of U8
+    @(178.0600 mm, 189.7100 mm): Segment of Y2 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(177.1600 mm, 185.0000 mm): Reference field of C74
+    @(177.1400 mm, 185.1078 mm): Segment of C76 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(171.4417 mm, 188.3605 mm): Segment of MK59 on B.Silkscreen
+    @(172.5000 mm, 188.3400 mm): Reference field of C67
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(175.6600 mm, 185.0000 mm): Reference field of C70
+    @(175.6400 mm, 185.1078 mm): Segment of C74 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.0000 mm, 188.5700 mm): Reference field of FB3
+    @(167.1600 mm, 188.0000 mm): Reference field of C80
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(167.1400 mm, 188.1078 mm): Segment of C73 on B.Silkscreen
+    @(167.1600 mm, 188.0000 mm): Reference field of C80
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.4790 mm, 183.5946 mm): Reference field of MK59
+    @(171.7113 mm, 182.9100 mm): Segment of C142 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.2113 mm, 177.9100 mm): Segment of C121 on B.Silkscreen
+    @(164.0094 mm, 178.4192 mm): Reference field of MK38
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(166.6600 mm, 191.0000 mm): Reference field of C78
+    @(167.0000 mm, 191.8300 mm): Reference field of R30
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(156.7113 mm, 184.9100 mm): Segment of C134 on B.Silkscreen
+    @(156.9935 mm, 185.2547 mm): Reference field of MK51
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(150.7113 mm, 176.9100 mm): Segment of C113 on B.Silkscreen
+    @(151.0290 mm, 177.0126 mm): Reference field of MK30
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(132.4915 mm, 184.5330 mm): Reference field of MK56
+    @(131.3500 mm, 186.0000 mm): Reference field of C139
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.9087 mm, 184.9510 mm): Segment of MK56 on B.Silkscreen
+    @(131.3500 mm, 186.0000 mm): Reference field of C139
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(131.5351 mm, 185.9621 mm): Segment of MK56 on B.Silkscreen
+    @(131.3500 mm, 186.0000 mm): Reference field of C139
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(143.3500 mm, 157.5000 mm): Reference field of C84
+    @(145.5880 mm, 155.9194 mm): Segment of MK1 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(143.2691 mm, 157.0504 mm): Segment of MK1 on B.Silkscreen
+    @(143.3500 mm, 157.5000 mm): Reference field of C84
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.0000 mm, 148.1500 mm): Reference field of C86
+    @(136.4934 mm, 147.8498 mm): Segment of MK3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.0000 mm, 148.1500 mm): Reference field of C86
+    @(135.5694 mm, 145.4409 mm): Segment of MK3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(156.2113 mm, 168.9100 mm): Segment of C100 on B.Silkscreen
+    @(156.6417 mm, 169.4715 mm): Reference field of MK17
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(147.7595 mm, 164.4451 mm): Reference field of MK9
+    @(147.7113 mm, 164.4100 mm): Segment of C92 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.9000 mm, 174.5000 mm): Reference field of U3
+    @(196.0150 mm, 175.2613 mm): Segment of C7 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(196.5000 mm, 171.0800 mm): Reference field of R6
+    @(197.2613 mm, 170.7350 mm): Segment of C11 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(170.0900 mm, 152.7113 mm): Segment of C90 on B.Silkscreen
+    @(169.6197 mm, 152.4404 mm): Reference field of MK7
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(192.0053 mm, 147.3322 mm): Reference field of MK49
+    @(192.0900 mm, 147.2113 mm): Segment of C132 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(167.8099 mm, 170.3136 mm): Reference field of MK25
+    @(167.2113 mm, 169.4100 mm): Segment of C108 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(188.5800 mm, 167.0000 mm): Reference field of R3
+    @(188.7858 mm, 167.3379 mm): Reference field of MK54
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(191.0100 mm, 171.1628 mm): Segment of FB1 on B.Silkscreen
+    @(191.0800 mm, 171.0000 mm): Reference field of R8
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(191.8700 mm, 170.8464 mm): Segment of R8 on B.Silkscreen
+    @(191.9300 mm, 171.0000 mm): Reference field of FB1
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.5700 mm, 161.2500 mm): Reference field of C4
+    @(195.6100 mm, 162.8600 mm): Segment of L1 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(196.4500 mm, 160.7500 mm): Reference field of L1
+    @(196.5150 mm, 160.9887 mm): Segment of C4 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(178.6600 mm, 185.0000 mm): Reference field of C76
+    @(179.5000 mm, 185.3400 mm): Reference field of C75
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.7500 mm, 189.5700 mm): Reference field of C10
+    @(194.1400 mm, 189.6100 mm): Segment of L3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(196.2500 mm, 190.4500 mm): Reference field of L3
+    @(196.0113 mm, 190.5150 mm): Segment of C10 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(189.5500 mm, 179.2500 mm): Reference field of L2
+    @(190.1000 mm, 179.2300 mm): Reference field of U7
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(190.1000 mm, 179.2300 mm): Reference field of U7
+    @(190.3900 mm, 177.1400 mm): Segment of L2 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(191.5000 mm, 184.1000 mm): Reference field of U4
+    @(191.6536 mm, 184.1300 mm): Segment of R9 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(176.0000 mm, 185.5500 mm): Reference field of Y2
+    @(175.6600 mm, 185.0000 mm): Reference field of C70
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(174.0000 mm, 195.5700 mm): Reference field of C69
+    @(171.9400 mm, 195.5600 mm): Segment of U8 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(185.5900 mm, 140.7113 mm): Segment of C119 on B.Silkscreen
+    @(185.3168 mm, 141.4167 mm): Reference field of MK36
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.0000 mm, 134.3300 mm): Reference field of R26
+    @(183.2113 mm, 134.3600 mm): Segment of C35 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(190.9937 mm, 134.3279 mm): Reference field of MK57
+    @(191.5900 mm, 133.7113 mm): Segment of C140 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(192.9300 mm, 128.5000 mm): Reference field of D2
+    @(192.7650 mm, 129.9850 mm): Segment of D3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(162.2728 mm, 127.0155 mm): Segment of MK18 on B.Silkscreen
+    @(159.8000 mm, 128.5000 mm): Reference field of C33
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.5000 mm, 128.3300 mm): Reference field of R25
+    @(194.9300 mm, 128.5000 mm): Reference field of D3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(194.5900 mm, 110.5000 mm): Reference field of C56
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.2500 mm, 117.5700 mm): Reference field of C26
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.2500 mm, 111.0900 mm): Reference field of C21
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.0900 mm, 107.5000 mm): Reference field of C30
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.0000 mm, 116.8200 mm): Reference field of C15
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(176.5700 mm, 114.2500 mm): Reference field of C60
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.0900 mm, 111.2500 mm): Reference field of C18
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.7500 mm, 108.0900 mm): Reference field of C29
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(179.0900 mm, 112.5000 mm): Reference field of C38
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(182.8400 mm, 111.5000 mm): Reference field of C28
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.7500 mm, 119.5700 mm): Reference field of C37
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.5000 mm, 118.5900 mm): Reference field of C63
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(188.0000 mm, 120.3200 mm): Reference field of C36
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(180.5700 mm, 111.5000 mm): Reference field of C27
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.2500 mm, 112.5700 mm): Reference field of C17
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(176.5700 mm, 119.2500 mm): Reference field of C54
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(188.5900 mm, 107.7500 mm): Reference field of C31
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(109.5000 mm, 115.3400 mm): Reference field of C82
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(163.6700 mm, 114.5000 mm): Reference field of R20
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(107.0000 mm, 113.8300 mm): Reference field of R34
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(174.0000 mm, 189.6000 mm): Reference field of U8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.6600 mm, 191.0000 mm): Reference field of C78
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(188.0000 mm, 188.9200 mm): Reference field of R11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.7500 mm, 189.5700 mm): Reference field of C10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(109.5000 mm, 103.8300 mm): Reference field of R31
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(196.5000 mm, 171.0800 mm): Reference field of R6
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.6700 mm, 111.0000 mm): Reference field of R16
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.5000 mm, 121.7000 mm): Reference field of C23
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(121.5000 mm, 145.6500 mm): Reference field of C107
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(177.1600 mm, 185.0000 mm): Reference field of C74
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.8027 mm, 149.7412 mm): Reference field of MK11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(148.2424 mm, 132.5597 mm): Reference field of MK13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(186.5000 mm, 128.8300 mm): Reference field of R23
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(169.6197 mm, 152.4404 mm): Reference field of MK7
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.0000 mm, 188.5700 mm): Reference field of FB3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(196.5000 mm, 180.3300 mm): Reference field of R1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.1600 mm, 188.0000 mm): Reference field of C80
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(191.0800 mm, 171.0000 mm): Reference field of R8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(196.4500 mm, 160.7500 mm): Reference field of L1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.1600 mm, 193.5000 mm): Reference field of C79
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(142.6637 mm, 121.7413 mm): Reference field of MK34
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.5000 mm, 195.5700 mm): Reference field of C77
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(133.8500 mm, 166.0000 mm): Reference field of C97
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(127.8500 mm, 150.5000 mm): Reference field of C94
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(139.5000 mm, 129.1500 mm): Reference field of C104
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.5000 mm, 114.0700 mm): Reference field of D1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(171.0000 mm, 122.3300 mm): Reference field of R19
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(183.1476 mm, 151.4958 mm): Reference field of MK28
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.4638 mm, 115.7733 mm): Reference field of MK47
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(191.5000 mm, 184.1000 mm): Reference field of U4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(190.1700 mm, 189.5000 mm): Reference field of R2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(164.0094 mm, 178.4192 mm): Reference field of MK38
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.3500 mm, 110.5000 mm): Reference field of C143
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(147.5098 mm, 190.2098 mm): Reference field of MK64
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(151.0290 mm, 177.0126 mm): Reference field of MK30
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(151.5000 mm, 114.6500 mm): Reference field of C130
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.0000 mm, 134.3300 mm): Reference field of R26
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.1600 mm, 114.5000 mm): Reference field of C13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(189.0000 mm, 128.8300 mm): Reference field of R22
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.1700 mm, 114.5000 mm): Reference field of R17
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.7500 mm, 182.0700 mm): Reference field of C9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(151.9200 mm, 126.2500 mm): Reference field of R21
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(191.9300 mm, 171.0000 mm): Reference field of FB1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(149.0000 mm, 131.6500 mm): Reference field of C96
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(188.3500 mm, 140.0000 mm): Reference field of C119
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(155.9500 mm, 127.5000 mm): Reference field of Y1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.5000 mm, 196.8400 mm): Reference field of C72
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(167.6600 mm, 195.0000 mm): Reference field of C68
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(137.9062 mm, 129.5487 mm): Reference field of MK21
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(108.5000 mm, 139.1500 mm): Reference field of C141
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(115.1448 mm, 153.2812 mm): Reference field of MK32
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(147.7595 mm, 164.4451 mm): Reference field of MK9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(109.5000 mm, 113.8300 mm): Reference field of R32
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(175.6600 mm, 185.0000 mm): Reference field of C70
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(196.2500 mm, 190.4500 mm): Reference field of L3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(160.7500 mm, 116.0000 mm): Reference field of SW1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.5000 mm, 107.8300 mm): Reference field of R18
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.4300 mm, 193.0000 mm): Reference field of C71
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.0053 mm, 147.3322 mm): Reference field of MK49
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(107.7676 mm, 159.0701 mm): Reference field of MK53
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(173.6157 mm, 119.7601 mm): Reference field of MK52
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.9300 mm, 128.5000 mm): Reference field of D2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(182.5000 mm, 130.7000 mm): Reference field of C35
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.6700 mm, 113.5000 mm): Reference field of R15
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(192.0000 mm, 135.2500 mm): Reference field of SW2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.9000 mm, 174.5000 mm): Reference field of U3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(176.0000 mm, 185.5500 mm): Reference field of Y2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(115.8500 mm, 165.5000 mm): Reference field of C123
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(185.8500 mm, 128.5000 mm): Reference field of C127
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(185.3168 mm, 141.4167 mm): Reference field of MK36
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(169.1700 mm, 196.0000 mm): Reference field of R29
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(194.3500 mm, 133.0000 mm): Reference field of C140
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.5000 mm, 113.5900 mm): Reference field of C58
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(178.5000 mm, 110.5900 mm): Reference field of C39
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.5900 mm, 110.5000 mm): Reference field of C56
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(185.7500 mm, 104.5900 mm): Reference field of C51
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(175.0900 mm, 107.5000 mm): Reference field of C40
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.5000 mm, 104.5900 mm): Reference field of C45
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(181.2500 mm, 114.5700 mm): Reference field of C49
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(193.5000 mm, 108.5900 mm): Reference field of C53
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.2500 mm, 117.5700 mm): Reference field of C26
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(192.2500 mm, 111.0900 mm): Reference field of C21
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.0900 mm, 107.5000 mm): Reference field of C30
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(192.0000 mm, 116.8200 mm): Reference field of C15
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.8200 mm, 119.0000 mm): Reference field of C48
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(176.5700 mm, 114.2500 mm): Reference field of C60
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(185.7500 mm, 122.0700 mm): Reference field of C42
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.0900 mm, 111.2500 mm): Reference field of C18
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.5000 mm, 121.5900 mm): Reference field of C65
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(190.5900 mm, 110.5000 mm): Reference field of C20
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(181.8400 mm, 108.7500 mm): Reference field of C46
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(181.5000 mm, 121.5700 mm): Reference field of C43
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.5000 mm, 112.5900 mm): Reference field of C57
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(193.5000 mm, 115.5900 mm): Reference field of C59
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.0900 mm, 116.5000 mm): Reference field of C32
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.7500 mm, 108.0900 mm): Reference field of C29
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(175.0900 mm, 104.5000 mm): Reference field of C44
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(187.0900 mm, 107.7500 mm): Reference field of C19
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.5000 mm, 105.5900 mm): Reference field of C47
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.0900 mm, 112.5000 mm): Reference field of C38
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(182.8400 mm, 111.5000 mm): Reference field of C28
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.5000 mm, 103.5900 mm): Reference field of C52
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.7500 mm, 119.5700 mm): Reference field of C37
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(192.5000 mm, 118.5900 mm): Reference field of C63
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.5000 mm, 102.5900 mm): Reference field of C50
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(190.5900 mm, 116.2500 mm): Reference field of C24
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(186.5700 mm, 118.7500 mm): Reference field of C16
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(174.5700 mm, 117.5000 mm): Reference field of C55
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(174.5700 mm, 113.5000 mm): Reference field of C61
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.0000 mm, 120.3200 mm): Reference field of C36
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.5000 mm, 122.5900 mm): Reference field of C64
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.5700 mm, 111.5000 mm): Reference field of C27
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.2500 mm, 112.5700 mm): Reference field of C17
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(179.5000 mm, 107.5900 mm): Reference field of C41
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(176.5700 mm, 119.2500 mm): Reference field of C54
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.5000 mm, 119.5900 mm): Reference field of C62
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.5900 mm, 107.7500 mm): Reference field of C31
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.5900 mm, 114.0000 mm): Reference field of C22
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(130.3500 mm, 177.0000 mm): Reference field of C118
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(159.8000 mm, 128.5000 mm): Reference field of C33
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(109.5000 mm, 115.3400 mm): Reference field of C82
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.6700 mm, 114.5000 mm): Reference field of R20
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.5000 mm, 171.5700 mm): Reference field of FB2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(131.3500 mm, 186.0000 mm): Reference field of C139
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.0000 mm, 113.8300 mm): Reference field of R34
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(174.0000 mm, 189.6000 mm): Reference field of U8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(185.8500 mm, 150.5000 mm): Reference field of C111
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.8500 mm, 146.5000 mm): Reference field of C132
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.5700 mm, 161.2500 mm): Reference field of C4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(116.5621 mm, 128.1705 mm): Reference field of MK50
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.0000 mm, 133.3300 mm): Reference field of R27
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.5000 mm, 190.9300 mm): Reference field of C8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(147.0000 mm, 187.1500 mm): Reference field of C147
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(190.1000 mm, 179.2300 mm): Reference field of U7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(144.0000 mm, 121.1500 mm): Reference field of C117
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(117.6700 mm, 110.0000 mm): Reference field of R37
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.6600 mm, 191.0000 mm): Reference field of C78
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.0000 mm, 188.9200 mm): Reference field of R11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(198.4300 mm, 175.0000 mm): Reference field of C7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.7500 mm, 189.5700 mm): Reference field of C10
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(118.0000 mm, 137.6500 mm): Reference field of C120
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(105.1700 mm, 107.5000 mm): Reference field of R36
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(109.5000 mm, 103.8300 mm): Reference field of R31
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.7012 mm, 147.2182 mm): Reference field of MK2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(137.0000 mm, 148.1500 mm): Reference field of C86
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(159.8500 mm, 123.5000 mm): Reference field of C109
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.5000 mm, 157.1500 mm): Reference field of C95
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(127.7913 mm, 139.2942 mm): Reference field of MK16
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(155.5000 mm, 166.1500 mm): Reference field of C100
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(116.3789 mm, 136.9034 mm): Reference field of MK37
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.8500 mm, 154.5000 mm): Reference field of C115
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.0000 mm, 103.8300 mm): Reference field of R33
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(137.5856 mm, 138.9913 mm): Reference field of MK8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.6161 mm, 129.1759 mm): Reference field of MK31
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.0000 mm, 129.7000 mm): Reference field of C25
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.5000 mm, 171.0800 mm): Reference field of R6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.9300 mm, 178.7500 mm): Reference field of C6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(134.2844 mm, 164.2336 mm): Reference field of MK14
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(189.5500 mm, 179.2500 mm): Reference field of L2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(109.6039 mm, 146.7014 mm): Reference field of MK45
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(156.9935 mm, 185.2547 mm): Reference field of MK51
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.6700 mm, 111.0000 mm): Reference field of R16
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(168.6600 mm, 188.0000 mm): Reference field of C73
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.5000 mm, 121.7000 mm): Reference field of C23
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(186.6500 mm, 187.2300 mm): Reference field of U6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.8500 mm, 152.0000 mm): Reference field of C90
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.0000 mm, 191.8300 mm): Reference field of R30
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(159.8500 mm, 138.0000 mm): Reference field of C88
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(121.5000 mm, 145.6500 mm): Reference field of C107
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.4790 mm, 183.5946 mm): Reference field of MK59
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(124.3500 mm, 168.0000 mm): Reference field of C110
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(177.1600 mm, 185.0000 mm): Reference field of C74
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.8099 mm, 170.3136 mm): Reference field of MK25
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(120.0698 mm, 119.1787 mm): Reference field of MK63
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(162.5000 mm, 175.1500 mm): Reference field of C121
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(126.8027 mm, 149.7412 mm): Reference field of MK11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(178.8544 mm, 166.6013 mm): Reference field of MK33
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(178.8500 mm, 146.0000 mm): Reference field of C98
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(148.2424 mm, 132.5597 mm): Reference field of MK13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(186.5000 mm, 128.8300 mm): Reference field of R23
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(169.6197 mm, 152.4404 mm): Reference field of MK7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(129.5000 mm, 140.1500 mm): Reference field of C99
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.9200 mm, 169.0000 mm): Reference field of R5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(168.0000 mm, 188.5700 mm): Reference field of FB3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.5000 mm, 180.3300 mm): Reference field of R1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.1600 mm, 188.0000 mm): Reference field of C80
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(105.1700 mm, 112.5000 mm): Reference field of R38
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(175.0000 mm, 154.1500 mm): Reference field of C103
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.0000 mm, 125.2000 mm): Reference field of C34
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.8500 mm, 174.0000 mm): Reference field of C144
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.9300 mm, 189.0000 mm): Reference field of FB4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(176.7594 mm, 138.5425 mm): Reference field of MK23
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.0800 mm, 171.0000 mm): Reference field of R8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.4500 mm, 160.7500 mm): Reference field of L1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.2809 mm, 155.5291 mm): Reference field of MK62
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(120.8500 mm, 177.0000 mm): Reference field of C131
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.1600 mm, 193.5000 mm): Reference field of C79
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(142.6637 mm, 121.7413 mm): Reference field of MK34
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(170.5000 mm, 195.5700 mm): Reference field of C77
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(133.8500 mm, 166.0000 mm): Reference field of C97
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(127.8500 mm, 150.5000 mm): Reference field of C94
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.5800 mm, 167.0000 mm): Reference field of R3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(139.5000 mm, 129.1500 mm): Reference field of C104
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(187.0000 mm, 100.5000 mm): Reference field of U1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.5000 mm, 114.0700 mm): Reference field of D1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(156.0000 mm, 182.1500 mm): Reference field of C134
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.0000 mm, 122.3300 mm): Reference field of R19
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.0000 mm, 170.3300 mm): Reference field of R7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(183.1476 mm, 151.4958 mm): Reference field of MK28
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(174.0000 mm, 195.5700 mm): Reference field of C69
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(160.3949 mm, 112.0821 mm): Reference field of MK60
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(135.2648 mm, 114.9341 mm): Reference field of MK55
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(109.5000 mm, 102.3400 mm): Reference field of C81
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.0700 mm, 161.2500 mm): Reference field of C3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(192.0000 mm, 169.6700 mm): Reference field of R4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(172.5000 mm, 188.3400 mm): Reference field of C67
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(150.4638 mm, 115.7733 mm): Reference field of MK47
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(178.6600 mm, 185.0000 mm): Reference field of C76
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.5000 mm, 184.1000 mm): Reference field of U4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(156.6417 mm, 169.4715 mm): Reference field of MK17
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(133.7424 mm, 156.2433 mm): Reference field of MK6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(154.9821 mm, 139.4530 mm): Reference field of MK5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(167.3500 mm, 146.0000 mm): Reference field of C85
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(123.3500 mm, 158.5000 mm): Reference field of C102
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(166.5000 mm, 166.6500 mm): Reference field of C108
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(190.1700 mm, 189.5000 mm): Reference field of R2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(150.0000 mm, 174.1500 mm): Reference field of C113
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.4500 mm, 110.0000 mm): Reference field of U9
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(133.8500 mm, 157.5000 mm): Reference field of C89
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(196.4300 mm, 132.0000 mm): Reference field of D4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(157.6259 mm, 158.8909 mm): Reference field of MK4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(164.0094 mm, 178.4192 mm): Reference field of MK38
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.3500 mm, 110.5000 mm): Reference field of C143
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(147.5098 mm, 190.2098 mm): Reference field of MK64
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(131.3715 mm, 175.1912 mm): Reference field of MK35
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(176.6152 mm, 158.6613 mm): Reference field of MK20
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(182.1762 mm, 130.1803 mm): Reference field of MK44
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(168.1700 mm, 113.5000 mm): Reference field of R13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(130.5000 mm, 122.6500 mm): Reference field of C125
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(129.2269 mm, 122.5869 mm): Reference field of MK42
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(197.0000 mm, 168.3200 mm): Reference field of C11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.0000 mm, 148.1500 mm): Reference field of C128
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(151.0290 mm, 177.0126 mm): Reference field of MK30
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(113.3650 mm, 102.2550 mm): Reference field of J3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(151.5000 mm, 114.6500 mm): Reference field of C130
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.2199 mm, 131.8001 mm): Reference field of MK18
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.0000 mm, 102.8400 mm): Reference field of C66
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(184.0000 mm, 134.3300 mm): Reference field of R26
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(162.1600 mm, 114.5000 mm): Reference field of C13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(189.0000 mm, 128.8300 mm): Reference field of R22
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(118.5000 mm, 128.6500 mm): Reference field of C133
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(106.8606 mm, 138.1490 mm): Reference field of MK58
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(132.4915 mm, 184.5330 mm): Reference field of MK56
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(165.1700 mm, 114.5000 mm): Reference field of R17
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(175.5000 mm, 171.1500 mm): Reference field of C129
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.5626 mm, 164.1785 mm): Reference field of MK40
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(195.7500 mm, 182.0700 mm): Reference field of C9
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(189.0700 mm, 174.5000 mm): Reference field of C5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(151.9200 mm, 126.2500 mm): Reference field of R21
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(191.9300 mm, 171.0000 mm): Reference field of FB1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(163.4938 mm, 120.9772 mm): Reference field of MK39
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(147.0000 mm, 161.6500 mm): Reference field of C92
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.5000 mm, 119.6500 mm): Reference field of C135
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(149.0000 mm, 131.6500 mm): Reference field of C96
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(180.3500 mm, 137.0000 mm): Reference field of C106
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(128.0000 mm, 131.1500 mm): Reference field of C112
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(186.5000 mm, 135.3300 mm): Reference field of R24
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(194.5000 mm, 150.6500 mm): Reference field of C145
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(188.3500 mm, 140.0000 mm): Reference field of C119
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(171.0000 mm, 180.1500 mm): Reference field of C142
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(155.9500 mm, 127.5000 mm): Reference field of Y1
+[lib_footprint_mismatch]: Footprint 'Knowles_LGA-5_3.5x2.65mm' does not match copy in library 'Sensor_Audio'.
+    Local override; warning
+    @(159.7630 mm, 109.3543 mm): Footprint MK60
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(179.0500 mm, 198.1000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(188.4500 mm, 198.1000 mm): Segment of J1 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(188.4500 mm, 200.0000 mm): Segment of J1 on B.Silkscreen
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(181.0000 mm, 113.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(187.0000 mm, 116.0000 mm): Via [+1V8] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0707 mm, 197.0539 mm): Via [FT_REF] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(177.0000 mm, 112.0000 mm): Via [MIC_D14] on F.Cu - B.Cu
+
+** Found 9 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(183.5000 mm, 183.3925 mm): Pad 8 [FT_VPLL] of U7 on B.Cu
+    @(179.5000 mm, 188.2125 mm): Pad 2 [FT_VPLL] of FB4 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.0000 mm, 111.9900 mm): Pad 2 [MIC_CLK7] of R38 on B.Cu
+    @(162.8554 mm, 129.3625 mm): Pad 4 [MIC_CLK7] of MK18 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(162.8554 mm, 129.3625 mm): Pad 4 [MIC_CLK7] of MK18 on B.Cu
+    @(171.7367 mm, 126.8735 mm): Pad 4 [MIC_CLK7] of MK31 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.6155 mm, 136.8361 mm): Track [MIC_CLK7] on B.Cu, length 0.9591 mm
+    @(162.8554 mm, 129.3625 mm): Pad 4 [MIC_CLK7] of MK18 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(173.0513 mm, 117.3610 mm): Pad 4 [MIC_CLK7] of MK52 on B.Cu
+    @(171.7367 mm, 126.8735 mm): Pad 4 [MIC_CLK7] of MK31 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(175.1436 mm, 136.6814 mm): Pad 4 [MIC_CLK7] of MK23 on B.Cu
+    @(165.6155 mm, 137.6786 mm): Track [MIC_CLK7] on B.Cu, length 0.5819 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.8230 mm, 128.1203 mm): Pad 4 [MIC_CLK7] of MK44 on B.Cu
+    @(171.7367 mm, 126.8735 mm): Pad 4 [MIC_CLK7] of MK31 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.8230 mm, 128.1203 mm): Pad 4 [MIC_CLK7] of MK44 on B.Cu
+    @(189.2298 mm, 132.6065 mm): Pad 4 [MIC_CLK7] of MK57 on B.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(183.6399 mm, 185.3218 mm): Track [VBUS] on In2.Cu, length 0.8494 mm
+    @(184.2500 mm, 186.0925 mm): Pad 5 [VBUS] of U6 on B.Cu
+
+** Found 0 Footprint errors **
+
+** End of Report **

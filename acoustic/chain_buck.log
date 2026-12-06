@@ -1,0 +1,97 @@
+stage_a.ses | completed in 310.50 seconds, final score: 984.33 (2 unrouted and 41 violations)
+10:58:37: Debug: Adding duplicate image handler for 'PNG file'
+10:58:37: Debug: Adding duplicate image handler for 'JPEG file'
+10:58:37: Debug: Adding duplicate image handler for 'TIFF file'
+10:58:37: Debug: Adding duplicate image handler for 'GIF file'
+10:58:37: Debug: Adding duplicate image handler for 'PNM file'
+10:58:37: Debug: Adding duplicate image handler for 'PCX file'
+10:58:37: Debug: Adding duplicate image handler for 'IFF file'
+10:58:37: Debug: Adding duplicate image handler for 'Windows icon file'
+10:58:37: Debug: Adding duplicate image handler for 'Windows cursor file'
+10:58:37: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+10:58:37: Debug: Adding duplicate image handler for 'TGA file'
+10:58:37: Debug: Adding duplicate image handler for 'XPM file'
+stage B input: 2560 locked tracks and vias
+acoustic.ses | completed in 417.71 seconds, final score: 746.95 (58 unrouted and 39 violations)
+11:05:40: Debug: Adding duplicate image handler for 'PNG file'
+11:05:40: Debug: Adding duplicate image handler for 'JPEG file'
+11:05:40: Debug: Adding duplicate image handler for 'TIFF file'
+11:05:40: Debug: Adding duplicate image handler for 'GIF file'
+11:05:40: Debug: Adding duplicate image handler for 'PNM file'
+11:05:40: Debug: Adding duplicate image handler for 'PCX file'
+11:05:40: Debug: Adding duplicate image handler for 'IFF file'
+11:05:40: Debug: Adding duplicate image handler for 'Windows icon file'
+11:05:40: Debug: Adding duplicate image handler for 'Windows cursor file'
+11:05:40: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+11:05:40: Debug: Adding duplicate image handler for 'TGA file'
+11:05:40: Debug: Adding duplicate image handler for 'XPM file'
+stage A items added back: 2431
+tracks+vias: 1373 before import, 5008 after (1373 plane stubs re-added)
+track length by layer, mm: {'B.Cu': 1787, 'F.Cu': 360, 'In2.Cu': 3690, 'In3.Cu': 3174}
+DRC: {'copper_edge_clearance': 1, 'track_width': 199, 'unconnected_items': 8, 'via_dangling': 2}
+open connections by net: {'MIC_CLK7': 5, '+1V0': 1, '+1V8': 1, 'MIC_D11': 1}
+evicted from the +1V0 feed area: ['CFG_CS_B', 'CFG_D0', 'CFG_D2', 'CLK50', 'CLK50_R', 'FPGA_INIT_B', 'JTAG_TMS', 'MIC_D0', 'MIC_D1', 'MIC_D13', 'MIC_D18', 'MIC_D21']
+split nets: [('+1V8', 2), ('MIC_CLK7', 6), ('MIC_D11', 2), ('CFG_CS_B', 2), ('CFG_D0', 2), ('CFG_D2', 2), ('CLK50', 2), ('CLK50_R', 2), ('FPGA_INIT_B', 2), ('JTAG_TMS', 2), ('MIC_D0', 2), ('MIC_D1', 2), ('MIC_D13', 2), ('MIC_D18', 2), ('MIC_D21', 2)]
+  +1V8: joined, 1.7 mm, 0 vias, width 0.2, (186.00,109.00) -> (186.50,110.50)
+  MIC_D11: joined, 63.8 mm, 4 vias, width 0.127, (176.50,114.50) -> (135.94,144.73)
+  CFG_CS_B: joined, 18.1 mm, 2 vias, width 0.127, (179.50,117.50) -> (168.99,122.50)
+  CFG_D0: joined, 43.9 mm, 4 vias, width 0.127, (176.50,115.50) -> (165.91,113.41)
+  CFG_D2: joined, 41.3 mm, 4 vias, width 0.127, (162.50,113.99) -> (171.47,114.17)
+  CLK50: NO PATH even when cutting other tracks (2 pieces)
+  CLK50: FAILED, changes undone
+  CLK50_R: joined, 40.5 mm, 4 vias, width 0.127, (187.82,126.95) -> (164.15,108.14)
+  FPGA_INIT_B: cutting 7 track piece(s) of ['CFG_M0', 'MIC_D30', 'MIC_D31']
+  FPGA_INIT_B: joined, 21.7 mm, 4 vias, (167.49,119.00) -> (186.50,118.50)
+    CFG_M0: joined, 8.8 mm, 0 vias, width 0.127, (175.45,117.80) -> (166.81,117.78)
+    MIC_D30: joined, 23.9 mm, 4 vias, width 0.127, (171.65,110.26) -> (164.06,124.66)
+    MIC_D31: joined, 22.2 mm, 3 vias, width 0.127, (168.67,110.57) -> (163.51,122.82)
+  JTAG_TMS: joined, 50.4 mm, 2 vias, width 0.127, (185.50,117.50) -> (152.50,104.38)
+  MIC_D0: joined, 26.3 mm, 3 vias, width 0.127, (180.50,122.50) -> (160.95,119.60)
+  MIC_D1: joined, 45.6 mm, 1 vias, width 0.127, (179.50,122.50) -> (142.03,120.80)
+  MIC_D13: cutting 7 track piece(s) of ['CFG_CS_B', 'JTAG_TCK', 'MIC_D15', 'MIC_D16']
+  MIC_D13: joined, 67.5 mm, 3 vias, (176.50,113.50) -> (123.95,124.70)
+    CFG_CS_B: joined, 4.9 mm, 1 vias, width 0.127, (173.09,109.59) -> (171.36,111.73)
+    CFG_CS_B: joined, 12.1 mm, 3 vias, width 0.127, (171.15,112.55) -> (179.50,117.50)
+    JTAG_TCK: joined, 20.5 mm, 3 vias, width 0.127, (168.43,109.07) -> (178.94,110.05)
+    MIC_D15: joined, 26.9 mm, 2 vias, width 0.127, (177.00,111.00) -> (160.03,110.38)
+    MIC_D16: joined, 2.0 mm, 0 vias, width 0.127, (175.57,111.08) -> (174.54,109.66)
+  MIC_D18: joined, 39.6 mm, 2 vias, width 0.127, (177.00,110.00) -> (152.08,113.33)
+  MIC_D21: joined, 73.0 mm, 4 vias, width 0.127, (178.13,168.16) -> (165.20,104.59)
+  MIC_CLK7: joined, 10.2 mm, 2 vias, width 0.127, (161.85,145.59) -> (166.05,137.20)
+  MIC_CLK7: joined, 73.7 mm, 2 vias, width 0.127, (104.00,111.99) -> (162.86,129.36)
+  MIC_CLK7: joined, 6.9 mm, 1 vias, width 0.127, (181.87,127.36) -> (175.71,129.26)
+  MIC_CLK7: joined, 8.4 mm, 0 vias, width 0.127, (162.84,129.35) -> (168.22,135.07)
+  MIC_CLK7: cutting 6 track piece(s) of ['MIC_D22', 'MIC_D27', 'MIC_D29']
+  MIC_CLK7: joined, 9.9 mm, 2 vias, (173.05,117.36) -> (172.51,126.33)
+    MIC_D22: joined, 1.6 mm, 0 vias, width 0.127, (171.95,127.32) -> (173.00,126.29)
+    MIC_D27: cutting 3 track piece(s) of ['MIC_D19']
+    MIC_D27: joined, 6.6 mm, 0 vias, (176.26,114.36) -> (171.72,118.91)
+      MIC_D19: cutting 5 track piece(s) of ['CFG_D1', 'CFG_D2']
+      MIC_D19: joined, 13.2 mm, 2 vias, (175.46,112.00) -> (171.41,121.82)
+        CFG_D1: joined, 1.4 mm, 0 vias, width 0.127, (174.09,114.87) -> (174.16,113.50)
+        CFG_D2: joined, 13.3 mm, 1 vias, width 0.127, (177.00,115.00) -> (173.50,120.20)
+    MIC_D29: joined, 0.8 mm, 0 vias, width 0.127, (172.10,118.96) -> (172.81,119.12)
+    MIC_D29: joined, 43.3 mm, 4 vias, width 0.127, (170.56,128.97) -> (177.84,105.16)
+loose ends removed or shortened: 332
+  +3V3_MIC: 3 pieces, smallest has 17 item(s) near (163.8,120.0)
+  +3V3_MIC: joined, 3.2 mm, 0 vias, width 0.4, (163.75,120.00) -> (161.00,119.00)
+  +3V3_MIC: 2 pieces, smallest has 22 item(s) near (173.5,128.2)
+  +3V3_MIC: joined, 1.7 mm, 1 vias, width 0.4, (173.50,128.25) -> (172.25,129.30)
+joined: ['+1V8', 'MIC_D11', 'CFG_CS_B', 'CFG_D0', 'CFG_D2', 'CLK50_R', 'FPGA_INIT_B', 'JTAG_TMS', 'MIC_D0', 'MIC_D1', 'MIC_D13', 'MIC_D18', 'MIC_D21', 'MIC_CLK7', '+1V0 (pour)', '+3V3 (pour)', '+3V3_MIC (pour)', 'GND (pour)'] failed: ['CLK50']
+tracks widened to 0.1 mm: 298
+evicted from the +1V0 feed area: []
+split nets: []
+loose ends removed or shortened: 0
+joined: ['+1V0 (pour)', '+3V3 (pour)', '+3V3_MIC (pour)', 'GND (pour)'] failed: []
+DRC: {'copper_edge_clearance': 1, 'clearance': 1, 'unconnected_items': 1}
+  FT_WR_B: removed 2 track(s) at (197.061,157.7601), then 19 loose end(s)
+  MIC_CLK_EN: removed 2 track(s) at (150.4761,100.6705), then 8 loose end(s)
+evicted from the +1V0 feed area: []
+split nets: [('FT_WR_B', 2), ('MIC_CLK_EN', 2)]
+  FT_WR_B: joined, 73.3 mm, 2 vias, width 0.127, (197.50,122.50) -> (179.34,186.75)
+  MIC_CLK_EN: joined, 80.8 mm, 2 vias, width 0.127, (109.62,112.86) -> (176.44,101.81)
+loose ends removed or shortened: 14
+joined: ['FT_WR_B', 'MIC_CLK_EN', '+1V0 (pour)', '+3V3 (pour)', '+3V3_MIC (pour)', 'GND (pour)'] failed: []
+DRC: {'unconnected_items': 1}
+final DRC: {'unconnected_items': 1} | finisher reported FAILURES
+CHAIN EXIT 1
