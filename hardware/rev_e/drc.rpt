@@ -1,0 +1,331 @@
+** Drc report for pdb.kicad_pcb **
+** Created on 2026-11-29T23:08:51-0500 **
+
+** Found 91 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(186.3000 mm, 126.9000 mm): Reference field of C26
+    @(185.9000 mm, 137.3500 mm): Segment of L2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(182.0850 mm, 114.4300 mm): Reference field of C61
+    @(177.6900 mm, 114.1150 mm): Segment of U8 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(182.3100 mm, 120.8850 mm): Segment of U8 on F.Silkscreen
+    @(180.5000 mm, 121.1500 mm): Reference field of D22
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(182.6400 mm, 126.1887 mm): Segment of C26 on F.Silkscreen
+    @(183.0000 mm, 126.9000 mm): Reference field of C25
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(102.1000 mm, 113.6000 mm): PCB text 'F1' on F.Silkscreen
+    @(100.7200 mm, 113.1200 mm): Segment of J11 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(122.3100 mm, 145.8850 mm): Segment of U7 on F.Silkscreen
+    @(117.9150 mm, 145.5700 mm): Reference field of C60
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(119.5000 mm, 138.8500 mm): Reference field of D21
+    @(117.6900 mm, 139.1150 mm): Segment of U7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(138.6000 mm, 118.5700 mm): Reference field of R62
+    @(137.5500 mm, 118.4000 mm): Segment of SW2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(140.3500 mm, 150.4000 mm): Reference field of C15
+    @(140.0500 mm, 157.6000 mm): Segment of L1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(130.1100 mm, 129.7029 mm): Segment of R2 on F.Silkscreen
+    @(129.7500 mm, 131.0000 mm): Reference field of D2
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(134.8700 mm, 127.8000 mm): Reference field of C93
+    @(135.2000 mm, 128.7500 mm): Reference field of Y1
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(185.0000 mm, 150.0300 mm): Reference field of R22
+    @(183.5400 mm, 150.1200 mm): Segment of J111 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(180.8594 mm, 147.3100 mm): Segment of C24 on F.Silkscreen
+    @(181.0000 mm, 147.1700 mm): Reference field of R23
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(161.0000 mm, 144.6700 mm): Reference field of R12
+    @(160.1500 mm, 140.8000 mm): Segment of J17 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(161.0000 mm, 144.6700 mm): Reference field of R12
+    @(160.1500 mm, 144.3000 mm): Segment of J17 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(161.0000 mm, 144.6700 mm): Reference field of R12
+    @(159.5400 mm, 140.1900 mm): Rectangle of J17 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(169.5687 mm, 155.2500 mm): Segment of C10 on F.Silkscreen
+    @(170.2800 mm, 155.0700 mm): Reference field of C11
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(165.7350 mm, 151.1400 mm): Segment of U2 on F.Silkscreen
+    @(165.0000 mm, 151.1300 mm): Reference field of R11
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(180.7627 mm, 145.5225 mm): Segment of R21 on F.Silkscreen
+    @(181.0000 mm, 145.3700 mm): Reference field of C24
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(165.0000 mm, 149.3300 mm): Reference field of C14
+    @(165.2373 mm, 149.1775 mm): Segment of R11 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(165.1406 mm, 147.3900 mm): Segment of C14 on F.Silkscreen
+    @(165.0000 mm, 147.5300 mm): Reference field of R13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(174.1200 mm, 139.6300 mm): Reference field of C21
+    @(174.8313 mm, 139.4500 mm): Segment of C20 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(150.0000 mm, 120.6500 mm): Reference field of U9
+    @(149.2400 mm, 119.4000 mm): Reference field of C86
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(117.6000 mm, 122.4000 mm): PCB text '12V IN' on F.Silkscreen
+    @(117.6000 mm, 123.0000 mm): Reference field of F1
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(149.6300 mm, 141.0000 mm): Reference field of C89
+    @(149.9600 mm, 140.4922 mm): Segment of C82 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(149.2400 mm, 140.4922 mm): Segment of C82 on F.Silkscreen
+    @(149.6300 mm, 141.0000 mm): Reference field of C89
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.0000 mm, 118.5700 mm): Reference field of C94
+    @(131.9500 mm, 118.4000 mm): Segment of SW1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(147.4000 mm, 107.1500 mm): Reference field of C90
+    @(146.4900 mm, 107.5600 mm): Segment of U10 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(164.6775 mm, 132.2627 mm): Segment of R78 on B.Silkscreen
+    @(165.0300 mm, 132.5000 mm): Reference field of R73
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(161.6300 mm, 132.5000 mm): Reference field of R71
+    @(161.2775 mm, 132.2627 mm): Segment of R76 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(160.7225 mm, 132.7373 mm): Segment of R71 on B.Silkscreen
+    @(160.3700 mm, 132.5000 mm): Reference field of R76
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.7700 mm, 132.5000 mm): Reference field of R78
+    @(164.1225 mm, 132.7373 mm): Segment of R73 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(187.8000 mm, 132.0500 mm): Reference field of U14
+    @(187.8000 mm, 131.5700 mm): Reference field of C28
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(186.1900 mm, 131.2100 mm): Segment of U14 on B.Silkscreen
+    @(187.8000 mm, 131.5700 mm): Reference field of C28
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(162.0775 mm, 127.2373 mm): Segment of R66 on B.Silkscreen
+    @(162.4300 mm, 127.0000 mm): Reference field of R74
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(164.0300 mm, 127.0000 mm): Reference field of R66
+    @(163.6775 mm, 127.2373 mm): Segment of R67 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(136.7000 mm, 153.3200 mm): Reference field of C18
+    @(136.7000 mm, 153.8000 mm): Reference field of U13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(136.7000 mm, 153.3200 mm): Reference field of C18
+    @(135.0900 mm, 152.9600 mm): Segment of U13 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.1200 mm, 106.0000 mm): Reference field of C91
+    @(137.5350 mm, 105.7387 mm): Segment of C97 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(134.8300 mm, 138.0000 mm): Reference field of R70
+    @(134.4775 mm, 137.7627 mm): Segment of R75 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(125.2000 mm, 132.3700 mm): Reference field of R1
+    @(124.3000 mm, 131.8500 mm): Reference field of U1
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.8775 mm, 137.7627 mm): Segment of R77 on B.Silkscreen
+    @(138.2300 mm, 138.0000 mm): Reference field of R72
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(137.3225 mm, 138.2373 mm): Segment of R72 on B.Silkscreen
+    @(136.9700 mm, 138.0000 mm): Reference field of R77
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.9225 mm, 138.2373 mm): Segment of R70 on B.Silkscreen
+    @(133.5700 mm, 138.0000 mm): Reference field of R75
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(119.1627 mm, 128.3775 mm): Segment of R3 on B.Silkscreen
+    @(119.4000 mm, 128.7300 mm): Reference field of R4
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(119.1627 mm, 129.9775 mm): Segment of R5 on B.Silkscreen
+    @(119.4000 mm, 130.3300 mm): Reference field of R3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(182.0850 mm, 114.4300 mm): Reference field of C61
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.2800 mm, 155.0700 mm): Reference field of C11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(174.1200 mm, 139.6300 mm): Reference field of C21
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(117.9150 mm, 145.5700 mm): Reference field of C60
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.0000 mm, 151.1300 mm): Reference field of R11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(149.6300 mm, 141.0000 mm): Reference field of C89
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(181.0000 mm, 147.1700 mm): Reference field of R23
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(181.0000 mm, 145.3700 mm): Reference field of C24
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(111.4000 mm, 142.5000 mm): Reference field of C72
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(161.6000 mm, 151.1300 mm): Reference field of C13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.0000 mm, 147.5300 mm): Reference field of R13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(112.9000 mm, 142.7500 mm): Reference field of RN6
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(187.1000 mm, 117.2500 mm): Reference field of RN8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(148.2000 mm, 141.9700 mm): Reference field of FB1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.0000 mm, 149.3300 mm): Reference field of C14
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(183.0000 mm, 126.9000 mm): Reference field of C25
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(188.6000 mm, 117.5000 mm): Reference field of C71
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(131.0300 mm, 131.8800 mm): Reference field of R2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(139.2000 mm, 151.8500 mm): Reference field of L1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.4000 mm, 143.5700 mm): Reference field of C23
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(147.4000 mm, 107.1500 mm): Reference field of C90
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(139.2700 mm, 150.5000 mm): Reference field of R15
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.0300 mm, 132.5000 mm): Reference field of R73
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(161.6300 mm, 132.5000 mm): Reference field of R71
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(124.5500 mm, 104.6900 mm): Reference field of C74
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(160.3700 mm, 132.5000 mm): Reference field of R76
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(175.4500 mm, 155.3100 mm): Reference field of C77
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(120.8500 mm, 155.3100 mm): Reference field of C76
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(119.4000 mm, 128.7300 mm): Reference field of R4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(134.8300 mm, 138.0000 mm): Reference field of R70
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(138.2300 mm, 138.0000 mm): Reference field of R72
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(137.1200 mm, 106.0000 mm): Reference field of C91
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.9000 mm, 116.6000 mm): Reference field of RN4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(129.1000 mm, 143.4000 mm): Reference field of RN2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.4300 mm, 127.0000 mm): Reference field of R74
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(190.3700 mm, 128.7500 mm): Reference field of R25
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(164.0300 mm, 127.0000 mm): Reference field of R66
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(163.7700 mm, 132.5000 mm): Reference field of R78
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(136.9700 mm, 138.0000 mm): Reference field of R77
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(133.5700 mm, 138.0000 mm): Reference field of R75
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(179.1500 mm, 104.6900 mm): Reference field of C75
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(119.4000 mm, 130.3300 mm): Reference field of R3
+[lib_footprint_mismatch]: Footprint 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal' does not match copy in library 'Connector_USB'.
+    Local override; warning
+    @(103.6750 mm, 119.0000 mm): Footprint J6
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(99.8900 mm, 125.4400 mm): Segment of J1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
+    @(102.9500 mm, 135.6600 mm): Segment of J1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **
