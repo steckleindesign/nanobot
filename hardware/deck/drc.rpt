@@ -1,0 +1,77 @@
+** Drc report for deck.kicad_pcb **
+** Created on 2026-12-02T17:22:28-0500 **
+
+** Found 18 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(140.6200 mm, 156.7000 mm): PCB text 'LIDAR' on F.Silkscreen
+    @(147.8000 mm, 157.0000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(195.5000 mm, 130.5000 mm): PCB text 'FRONT' on F.Silkscreen
+    @(192.3500 mm, 130.2400 mm): Segment of J6 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.8800 mm, 150.5000 mm): Reference field of C2
+    @(185.0000 mm, 100.8000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(158.5000 mm, 104.3000 mm): PCB text 'PI' on F.Silkscreen
+    @(161.1500 mm, 104.4900 mm): Segment of J2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(158.5000 mm, 155.5100 mm): Segment of J2 on F.Silkscreen
+    @(158.5000 mm, 155.7000 mm): PCB text 'PI' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(158.5000 mm, 155.7000 mm): PCB text 'PI' on F.Silkscreen
+    @(158.5000 mm, 152.8600 mm): Segment of J2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 100.8000 mm): Segment on F.Silkscreen
+    @(155.0000 mm, 143.6700 mm): Segment of JP1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 100.8000 mm): Segment on F.Silkscreen
+    @(154.3000 mm, 143.6700 mm): Arc of JP1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 100.8000 mm): Segment on F.Silkscreen
+    @(154.3000 mm, 144.2700 mm): Arc of JP1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.8000 mm, 155.3000 mm): Reference field of C5
+    @(161.9400 mm, 150.1900 mm): Rectangle of J1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.8800 mm, 150.5000 mm): Reference field of C2
+    @(184.4650 mm, 150.2387 mm): Segment of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(172.9100 mm, 152.0600 mm): Segment of U1 on F.Silkscreen
+    @(172.0000 mm, 151.6500 mm): Reference field of C1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(185.0000 mm, 100.8000 mm): Segment on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(191.0000 mm, 155.0000 mm): PCB text 'MCU' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(195.5000 mm, 130.5000 mm): PCB text 'FRONT' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(184.8800 mm, 150.5000 mm): Reference field of C2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(172.0000 mm, 151.6500 mm): Reference field of C1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(200.0000 mm, 160.0000 mm): Segment on Edge.Cuts
+    @(190.0000 mm, 159.8000 mm): PCB text 'CAM' on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **
