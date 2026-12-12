@@ -169,10 +169,68 @@ static int16_t  ina_peak = 0;
 static int32_t  ina_sum = 0;
 static uint32_t ina_n = 0, ina_last = 0;
 
+/* Low input voltage cutoff (for battery packs and power banks). The input voltage is read
+ * every 100 ms and smoothed over about a second; if it stays below lv_mv for 2 s the servos
+ * are switched off (the robot goes limp and lies down) and stay off until the input is back
+ * above lv_mv + 0.5 V and ~on is sent. Also checked at power-on, so a power bank that cut out
+ * and came back does not make the robot stand up by itself on a low input.
+ * ~lv shows the setting, ~lv <mV> changes it, ~lv 0 turns it off. Wall supply and a 12 V PD
+ * power bank both sit near 12 V; a bank that drops back to 5 V or a flat pack trips it. */
+#define LV_DEFAULT_MV   10000
+static int32_t  lv_mv = LV_DEFAULT_MV;
+static int32_t  lv_filt_mv = -1;           /* smoothed input voltage, -1 = no reading yet */
+static uint32_t lv_last = 0, lv_low_since = 0;
+static uint8_t  lv_low = 0, lv_tripped = 0;
+
+static int input_mv(void)
+{
+  int16_t bus;
+  if (ina_read(0x02, &bus)) return -1;
+  return (int)((uint16_t)bus * 1.25f);       /* 1.25 mV per count */
+}
+
+static void lv_poll(void)
+{
+  uint32_t now = HAL_GetTick();
+  if ((now - lv_last) < 100U) return;
+  lv_last = now;
+  int mv = input_mv();
+  if (mv < 0) return;
+  lv_filt_mv = (lv_filt_mv < 0) ? mv : (lv_filt_mv * 7 + mv) / 8;   /* about 1 s time constant */
+  if (lv_mv <= 0) { lv_low = 0; return; }
+  if (lv_filt_mv < lv_mv)
+  {
+    if (!lv_low) { lv_low = 1; lv_low_since = now; }
+    else if (!lv_tripped && (now - lv_low_since) >= 2000U)
+    {
+      lv_tripped = 1;
+      app_servos_off();
+      for (uint8_t i = 12; i < SERVO_COUNT; i++) board_servo_write(i, 0);
+      con_printf("\r\nLOW INPUT %ld.%02ld V (cutoff %ld.%02ld V): servos off. Recharge or replug, then ~on\r\n",
+                 (long)(lv_filt_mv / 1000), (long)((lv_filt_mv % 1000) / 10), (long)(lv_mv / 1000), (long)((lv_mv % 1000) / 10));
+    }
+  }
+  else
+  {
+    lv_low = 0;
+    if (lv_tripped && lv_filt_mv >= lv_mv + 500) lv_tripped = 0;      /* ~on allowed again */
+  }
+}
+
+static void cmd_lv(const char *arg)
+{
+  while (*arg == ' ') arg++;
+  if (*arg) { long v = strtol(arg, NULL, 10); lv_mv = (v < 0) ? 0 : (int32_t)v; lv_tripped = 0; lv_low = 0; }
+  if (lv_mv <= 0) con_printf("low input cutoff off\r\n");
+  else con_printf("low input cutoff %ld.%02ld V (servos off after 2 s below it)%s\r\n",
+                  (long)(lv_mv / 1000), (long)((lv_mv % 1000) / 10), lv_tripped ? "  TRIPPED: waiting for the input to recover" : "");
+}
+
 static void ina_poll(void)
 {
   int16_t shunt;
   uint32_t now = HAL_GetTick();
+  lv_poll();
   if ((now - ina_last) < 2U) return;
   ina_last = now;
   if (ina_read(0x01, &shunt)) return;
@@ -200,11 +258,17 @@ static void cmd_board(const char *line)          /* line without the leading ~ *
   else if (!strcmp(line, "?") || line[0] == '\0')
     con_printf("firmware build: %s\r\n", app_build),
     con_printf("board commands:  ~on  servos on, one at a time   ~off  servos limp   ~v  input volts/amps (peak, average)\r\n"
+               "  ~lv  low input cutoff (~lv <mV> sets it, ~lv 0 off; default 10000)\r\n"
                "  ~s  raw output list   ~p<n> <us>  raw pulse on header n (1-16), bypasses the walking code's limits\r\n"
                "  ~t<hz>  stream the thermal camera on the Qwiic socket (use tools/thermal/thermal_stream.py on the laptop), ~t0 stop, ~t status\r\n"
                "  ~x  Dynamixel bus servos on the 4-pin serial header (~x alone for its help; untested)\r\n"
                "  ~dfu  reboot to the USB bootloader   ~id  which robot this firmware is for.   Everything without ~ goes to the walking code (? for its help)\r\n");
-  else if (!strcmp(line, "on"))   app_servos_on();
+  else if (!strcmp(line, "on"))
+  {
+    if (lv_tripped) con_printf("input is low (cutoff tripped): not switching on. ~v shows the input, ~lv 0 overrides\r\n");
+    else app_servos_on();
+  }
+  else if (line[0] == 'l' && line[1] == 'v') cmd_lv(line + 2);
   else if (!strcmp(line, "off"))  { app_servos_off(); for (uint8_t i = 12; i < SERVO_COUNT; i++) board_servo_write(i, 0); }
   else if (!strcmp(line, "v"))    cmd_power();
   else if (!strcmp(line, "s"))    cmd_servos();
@@ -245,7 +309,15 @@ int main(void)
   /* Stand up at power-on: after half a second for the rails to settle, switch the servos on
    * one at a time at the neutral pose (80 ms apart, so their start-up surges do not add up). */
   for (uint32_t t = HAL_GetTick(); HAL_GetTick() - t < 500U; ) usb_poll();
-  app_servos_on();
+  int boot_mv = input_mv();
+  if (boot_mv >= 0 && boot_mv < lv_mv)
+  {
+    lv_tripped = 1;          /* e.g. a power bank that fell back to 5 V: stay limp */
+    for (uint32_t t = HAL_GetTick(); HAL_GetTick() - t < 1500U; ) usb_poll();   /* give a console time to connect */
+    con_printf("input %d.%02d V is below the %ld.%02ld V cutoff: servos stay off (~lv 0 overrides, then ~on)\r\n",
+               boot_mv / 1000, (boot_mv % 1000) / 10, (long)(lv_mv / 1000), (long)((lv_mv % 1000) / 10));
+  }
+  else app_servos_on();
   for (;;)
   {
     usb_poll();

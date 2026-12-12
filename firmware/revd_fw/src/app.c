@@ -167,7 +167,7 @@ typedef struct
  * at boot it is set so each hip sits in the CENTRE of its calibrated swing
  * (front feet a little ahead of their hips, back feet behind: a mild X stance),
  * which is what leaves the most room to step. e<mm> overrides it. */
-#define STANCE_OUT_MM      75.0f   /* default; h <height> <out> changes it. Paul 2026-12-01: h30 75 (crouched, lower legs flared about 13 deg) walks best on this build */
+#define STANCE_OUT_MM      55.0f   /* default; h <height> <out> changes it. Paul 2026-12-11: h45 55 with e40 balances with the power bank on board (was 75 with h30, set 2026-12-01 without the bank) */
 
 #define DEG2RAD           (3.14159265f / 180.0f)
 #define RAD2DEG           (180.0f / 3.14159265f)
@@ -183,7 +183,7 @@ typedef struct
 
 /* ---- Action defaults --------------------------------------------------------- */
 #define ACT_MAX_KF         16
-#define ACT_HEIGHT_MM      30.0f   /* default body height for the walk and body actions; h<mm> changes it. 30 = crouched (Paul 2026-12-01); the neutral pose is 40 */
+#define ACT_HEIGHT_MM      45.0f   /* default body height for the walk and body actions; h<mm> changes it. 45 with the power bank on board (Paul 2026-12-11; was 30 = crouched, 2026-12-01); the neutral pose is 40 */
 #define ACT_PERIOD_MS      2000    /* one oscillation cycle */
 #define BOB_AMP_MM         12.0f
 #define SWAY_AMP_MM        15.0f
@@ -1907,7 +1907,7 @@ static void cmd_help(void)
             "Walk:  w list   w<n> [cycles]   d demo   z stop   q list cute moves   q<n> [cycles]\r\n"
             "       D drive mode (keys)   W <mm> [deg] path   y<deg> turn   Y<pct> ground gain (50)\r\n"
             "       v<ms> creep phase (600)   V<ms> trot phase (250)   U<mm> trot lift (18)   P<mm> trot press (5)   i <ext> [crouch] [hold] hop shape\r\n"
-            "       r<mm> stride (60)   u<mm> lift (30)   e[mm] X stance (0) / auto   b<mm> lean fwd (0)   o<L> lift test   S<mm> balance margin (12)   C<x> <y> weight offset\r\n"
+            "       r<mm> stride (60)   u<mm> lift (30)   e[mm] X stance (40) / auto   b<mm> lean fwd (0)   o<L> lift test   S<mm> balance margin (12)   C<x> <y> weight offset\r\n"
             "       m<deg> hip swing toward body middle (10): widen to probe the mechanical limit\r\n"
             "Level: L [gain 1..20] hold the body level from the IMU (z or L0 stops)   I print IMU tilt\r\n"
             "Lines end with Enter; + - < > act at once.   ? help\r\n\r\n");
@@ -2273,7 +2273,7 @@ static void cmd_feed_char(char c)
  * (pose 8, the default from 2026-11-30 while the hip brackets folded inward) is no longer needed.
  * The sprawl-walk version of this file is kept as app.c.bak-2026-12-01-sprawl-walk. */
 #define POWER_ON_POSE 0
-#define WALK_SPREAD_MM 0.0f
+#define WALK_SPREAD_MM 40.0f   /* X stance like pose x3 "spread": a longer support rectangle. Paul 2026-12-11, with the power bank on board (was 0) */
 
 void app_init(void)
 {
