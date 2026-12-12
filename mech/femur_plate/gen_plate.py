@@ -20,7 +20,7 @@ TIP_W = 3.5          # arm width at the tip (tip assumed round)
 ARM_ROOT_W = 6.0     # arm width where it leaves the hub circle; straight taper to the tip
 HORN_LEN = 16.5      # hub centre -> end of tip. Paul re-measured 2026-12-02: 20 mm overall (was taken as 19),
                      # same horn on MG90S and MG92B; minus the 3.5 mm hub radius. Explains the short rev A pockets.
-ARM_T = 1.5          # arm thickness
+ARM_T = 2.0          # arm thickness. Was 1.5 until rev D; Paul measured the arm 2 mm thick on 2026-12-09 (scoop notes)
 HUB_T = 5.0          # hub height
 HUB_PROUD = 0.5      # hub's outer (screw) face stands this far above the arm
 # Rev B (2026-11-29): the rev A arm pockets were slightly too short for the horns in all three
@@ -31,8 +31,14 @@ HUB_PROUD = 0.5      # hub's outer (screw) face stands this far above the arm
 # other). The two tips are then 4 mm apart, so the tip runs are lengthened until the two pockets join
 # into one channel (no thin sliver between them). The screws move out to y = +-4.75 and the plate
 # widens to 16.5 mm so the nut pockets stay clear of that channel.
-TIP_EXTRA = 1.0      # extra pocket length beyond the nominal horn tip
-REV = "revC"
+# Rev D (2026-12-11, Paul's fit check of the rev C print in PLA, 0.30 fit): the arm slot's WIDTH is fine, but it is
+# too shallow, so the arm is only "almost fully in": pocket 0.5 mm deeper (ARM_T 1.5 -> 2.0, pocket 2.15). The cover
+# stays 3.2 mm thick so the M2 x 5 screws still reach their nuts; 1.05 mm is left above the arm (was 1.55). The
+# pocket was also 1 mm longer than the real arm: TIP_EXTRA back to 0, so it ends one clearance past the nominal tip
+# and the two pockets no longer join (1.4 mm wall at the 0.30 fit). Only the cover changes; the base is as rev C.
+TIP_EXTRA = 0.0      # extra pocket length beyond the nominal horn tip (rev B and C: 1.0)
+ARM_EXTRA = 0.0      # extra arm pocket clearance per side on top of the hub clearance (not needed: width fits)
+REV = "revD"
 # ---- link ----
 AXIS_DIST = 35.0     # knee axis -> foot axis (rev B was 40)
 SKEW_DEG = 0.0       # arms point straight at each other along the centre line
@@ -67,10 +73,11 @@ def hull(points):
 
 def keyhole(c, at, ang_deg):
     """Arm outline grown by clearance c (the hub is a separate round hole), hub at `at`, arm along ang_deg."""
-    r2 = TIP_W / 2 + c
-    d = HORN_LEN - TIP_W / 2
+    cs = c + ARM_EXTRA
+    r2 = TIP_W / 2 + cs
+    d = HORN_LEN + c - r2            # the pocket ends c past the nominal tip, whatever the side clearance
     x0 = math.sqrt((HUB_D / 2) ** 2 - (ARM_ROOT_W / 2) ** 2) - 0.8   # start inside the hub circle
-    pts = [(round(x0, 4), ARM_ROOT_W / 2 + c), (round(x0, 4), -ARM_ROOT_W / 2 - c)]
+    pts = [(round(x0, 4), ARM_ROOT_W / 2 + cs), (round(x0, 4), -ARM_ROOT_W / 2 - cs)]
     for i in range(180):
         a = 2 * math.pi * i / 180
         pts.append((round(d + r2 * math.cos(a), 4), round(r2 * math.sin(a), 4)))
@@ -81,8 +88,8 @@ def keyhole(c, at, ang_deg):
 def tip_run(c, at, ang_deg):
     """Rev B: a straight slot of the tip's own width running TIP_EXTRA past the nominal tip. Cut as a
     separate shape so the arm's taper, which sets the rotational fit, is exactly as in rev A."""
-    r2 = TIP_W / 2 + c
-    d = HORN_LEN - TIP_W / 2
+    r2 = TIP_W / 2 + c + ARM_EXTRA
+    d = HORN_LEN + c - r2
     pts = []
     for i in range(180):
         a = 2 * math.pi * i / 180
@@ -169,8 +176,12 @@ if __name__ == "__main__":
     polys = horn_outlines(c)
     edge = PLATE_W / 2 - max(abs(p[1]) for poly in polys for p in poly)
     between = AXIS_DIST - 2 * (HORN_LEN + TIP_EXTRA + c)   # negative: the two pockets join
-    nut = SCREWS[1][1] - NUT_POCKET_AF / 2 - (TIP_W / 2 + c)
-    print("nut pocket to channel %.2f mm, nut pocket to plate edge %.2f mm" % (nut, PLATE_W / 2 - SCREWS[1][1] - NUT_POCKET_AF / 2))
+    hx = NUT_POCKET_AF / 2 / math.cos(math.pi / 6)          # nut pocket: flats face the plate edges, corners along x
+    nut = min(math.hypot(max(abs(p[0] - SCREWS[1][0]) - hx / 2, 0.0), max(SCREWS[1][1] - NUT_POCKET_AF / 2 - p[1], 0.0))
+              for poly in polys for p in poly)              # to the nut pocket's inner flat (conservative)
+    print("arm pocket: %.2f mm wide at the root, %.2f at the tip, %.2f deep, ends %.2f mm from the hub centre; hub hole %.2f mm; %.2f mm of cover left above the arm"
+          % (ARM_ROOT_W + 2 * (c + ARM_EXTRA), TIP_W + 2 * (c + ARM_EXTRA), POCKET_D, HORN_LEN + TIP_EXTRA + c, HUB_D + 2 * c, COVER_T - POCKET_D))
+    print("nut pocket to arm pocket %.2f mm, nut pocket to plate edge %.2f mm" % (nut, PLATE_W / 2 - SCREWS[1][1] - NUT_POCKET_AF / 2))
     screw = min(math.dist(p, s) for poly in polys for p in poly for s in SCREWS) - M2_CLEAR / 2
     print("thinnest walls at c=%.2f: pocket to plate edge %.2f, pocket to pocket %.2f, pocket to screw hole %.2f mm" % (c, edge, between, screw))
     drawing(CLEARANCES[1])

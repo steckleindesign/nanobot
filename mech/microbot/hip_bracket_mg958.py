@@ -1,8 +1,12 @@
-"""Microbot (MG958 quadruped) hip-to-knee bracket, rev A (2026-12-05). Same layout as Nanobot's rev C bracket
+"""Microbot (MG958 quadruped) hip-to-knee bracket, rev B (2026-12-11; rev A 2026-12-05). Same layout as Nanobot's rev C bracket
 (mech/hip_bracket/hip_bracket.py), scaled to a standard-size servo with FOUR ear holes (two per ear) and M3 screws + nuts.
 
 Servo dimensions measured by Paul on an MG958, 2026-12-06. Ear holes are 4.5 mm; the screws are M3 with a washer
 under the head on the ear side (an M3 head alone barely covers a 4.5 mm hole).
+
+Rev B (Paul's fit check of the rev A PLA print, 2026-12-11): the ear holes line up, but the servo body would not
+slide in between the tabs: the pocket along the servo's length is 0.5 mm longer now (0.25 mm at each end). Hole
+positions are unchanged.
 
 Layout: hip shaft vertical, knee servo standing on end beside the hip servo with its shaft at the upper end, both
 shafts in the same top corner, knee body centred front-to-back on the hip body. Two hands: A and its mirror B.
@@ -30,6 +34,7 @@ CASING_H, SPLINE_H = 1.0, 5.0      # round casing and spline tip above the case 
 COXA = 28.0                        # hip axis -> knee axis
 HIP_LONG = -1                      # +1: the hip servo's long end points the way the knee shaft points; -1: the other way
 T, c = 5.0, 0.3                    # tab thickness; clearance to the servo bodies
+CL = c + 0.25                      # clearance at each END of a servo body (rev B: pocket 0.5 mm longer in total)
 M2_CLEAR = 3.4                     # M3 clearance (name kept from the Nanobot script)
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -56,9 +61,9 @@ ya, yb = hy0 - eo - MARGIN, hy1 + eo + MARGIN
 za, zb = kz0 - eo - MARGIN, kz1 + eo + MARGIN
 xs0, xs1 = W/2 + c, COXA - W/2 - c                # the spine lives in the gap between the two servo bodies
 hip_rail  = box(xs0, xs1, ya, yb, ez - T, ez)
-hip_tabs  = box(-W/2, xs1, ya, hy0 - c, ez - T, ez).union(box(-W/2, xs1, hy1 + c, yb, ez - T, ez))
+hip_tabs  = box(-W/2, xs1, ya, hy0 - CL, ez - T, ez).union(box(-W/2, xs1, hy1 + CL, yb, ez - T, ez))
 knee_rail = box(xs0, xs1, ey - T, ey, za, zb)
-knee_tabs = box(xs0, COXA + W/2, ey - T, ey, kz1 + c, zb).union(box(xs0, COXA + W/2, ey - T, ey, za, kz0 - c))
+knee_tabs = box(xs0, COXA + W/2, ey - T, ey, kz1 + CL, zb).union(box(xs0, COXA + W/2, ey - T, ey, za, kz0 - CL))
 def gusset(y_far):                 # triangle in the y-z plane under the hip rail, as thick as the spine
     y_near = ey - T if y_far < ey else ey
     pts = [(y_near, ez - T), (y_far, ez - T), (y_near, ez - T - 24.0)]
@@ -79,13 +84,15 @@ assert hip.intersect(knee).val().Volume() < 1e-6, "servos overlap"
 
 mirror = bracket.mirror("XZ")
 for name, part in (("A", bracket), ("B_mirror", mirror)):
-    cq.exporters.export(part, "microbot_hip_bracket_revA_%s.step" % name)
-    cq.exporters.export(part, "microbot_hip_bracket_revA_%s.stl" % name, tolerance=0.01, angularTolerance=0.1)
+    cq.exporters.export(part, "microbot_hip_bracket_revB_%s.step" % name)
+    cq.exporters.export(part, "microbot_hip_bracket_revB_%s.stl" % name, tolerance=0.01, angularTolerance=0.1)
 bb = bracket.val().BoundingBox()
 print("bracket %.1f x %.1f x %.1f mm (x out, y fore-aft, z up), volume %.0f mm3 = about %.1f g in PLA" % (bb.xlen, bb.ylen, bb.zlen, bracket.val().Volume(), bracket.val().Volume() * 1.24e-3))
 print("spine %.1f mm thick in the %.1f mm gap; tabs %.1f mm thick" % (xs1 - xs0, COXA - W, T))
 print("hip axis -> knee axis: %.1f mm out, knee axis %.1f mm below the hip case top, knee shaft face at y = %.2f (hip axis at y = 0)" % (COXA, -KZ, KY))
-print("web around the upper knee hole: %.2f mm above, %.2f mm below" % (zb - KNEE_HOLES[-1][1] - M2_CLEAR/2, KNEE_HOLES[-1][1] - M2_CLEAR/2 - (kz1 + c)))
+print("web around the upper knee hole: %.2f mm above, %.2f mm below" % (zb - KNEE_HOLES[-1][1] - M2_CLEAR/2, KNEE_HOLES[-1][1] - M2_CLEAR/2 - (kz1 + CL)))
+print("servo pocket: %.2f mm long for a %.1f mm body (rev A: %.2f)" % (L + 2 * CL, L, L + 2 * c))
+print("hip holes (x, y):", [(round(x, 2), round(y, 2)) for x, y in HIP_HOLES], " knee holes (x, z):", [(round(x, 2), round(z, 2)) for x, z in KNEE_HOLES])
 print("top of the bracket is %.2f mm above the hip case top (round casing top %.1f, spline tip %.1f)" % (bb.zmax, CASING_H, SPLINE_H))
 
 def tris(shape, colour, tol=0.15):
@@ -111,6 +118,6 @@ views = (("with servos, from the knee-shaft side and outside", 22, 55, True), ("
 for k, (title, elev, azim, with_servos) in enumerate(views):
     ax = fig.add_subplot(3, 2, k + 1, projection="3d")
     draw(ax, tris(bracket, ORANGE) + ((tris(hip, BLUE) + tris(knee, RED)) if with_servos else []), elev, azim, title)
-fig.suptitle("Microbot hip-to-knee bracket rev A, MG958 (hand A; hand B is its mirror image). Orange = printed piece, blue = hip servo (shaft up), "
+fig.suptitle("Microbot hip-to-knee bracket rev B, MG958 (hand A; hand B is its mirror image). Orange = printed piece, blue = hip servo (shaft up), "
              "red = knee servo (on end, shaft at its upper end).\nFrom Paul's MG958 measurements of 2026-12-06. Eight M3 x 12 screws + washers + nuts.", fontsize=12)
-fig.tight_layout(); fig.savefig("microbot_hip_bracket_revA.png", dpi=80)
+fig.tight_layout(); fig.savefig("microbot_hip_bracket_revB.png", dpi=80)

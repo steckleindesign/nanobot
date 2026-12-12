@@ -1,10 +1,13 @@
-"""Microbot (MG958 quadruped) printed foot, rev A (2026-12-05). Same idea as Nanobot's foot (mech/foot/foot.py):
+"""Microbot (MG958 quadruped) printed foot, rev B (2026-12-11; rev A 2026-12-05). Same idea as Nanobot's foot (mech/foot/foot.py):
 a fork that swallows the foot servo's lower ear and butts against the end of the case, with a round leg below.
 Here the ear has TWO holes, so two M3 screws + nuts hold it. A slot in the front cheek clears the stiffening rib
 that standard-size servos usually have on the shaft side of the ear, between the two holes.
 
 Servo dimensions measured by Paul on an MG958, 2026-12-06 (the rib is a 1 mm ramp between the two holes, assumed to
 be on the shaft side of the ear). M3 x 16 screws with a washer under the head. TIP_DROP = 50 mm (Paul, 2026-12-05).
+
+Rev B (Paul's fit check of the rev A PLA print, 2026-12-11): fits, the notch and the screw holes are right, but the
+ear is snug in its slot: slot 0.1 mm wider (4.0 mm for the 3.5 mm ear), added on the back side. Nothing else moved.
 
 Run: uv run --with cadquery --with matplotlib --with numpy python foot_mg958.py
 Axes: z = up, z = 0 = the end face of the servo case that the lower ear sticks out past. x = through the ear
@@ -24,6 +27,7 @@ CASE_FRONT, CASE_BACK = 7.5, 33.5            # case extends this far on the -x a
 # ---- foot ----
 TIP_DROP = 50.0                              # screw centre to the tip (Paul 2026-12-05: 50 mm)
 c = 0.2                                     # clearance around the ear
+SLOT_EXTRA = 0.1                            # rev B: ear slot this much wider, on the back (+x) side
 FRONT_T, BACK_X = 3.5, 11.5                  # front cheek thickness; back face of the fork
 FORK_Z = -13.0                                # bottom of the fork block
 LEG_D, LEG_X = 12.0, 3.5                      # round leg and where its axis sits (x)
@@ -34,7 +38,7 @@ def box(x0, x1, y0, y1, z0, z1):
 
 x0, x1 = -c - FRONT_T, BACK_X
 fork = box(x0, x1, -W / 2, W / 2, FORK_Z, -0.2).edges("|Z").fillet(2.0)
-fork = fork.cut(box(-c, EAR_T + c, -W / 2 - 1, W / 2 + 1, -EAR_OUT - 0.4, 1))            # slot for the ear, open at both sides
+fork = fork.cut(box(-c, EAR_T + c + SLOT_EXTRA, -W / 2 - 1, W / 2 + 1, -EAR_OUT - 0.4, 1))            # slot for the ear, open at both sides
 zs = -HOLE_BELOW
 fork = fork.cut(box(x0 - 1, 0, -RIB_W / 2, RIB_W / 2, -EAR_OUT - 0.4, 1))                # rib slot in the front cheek
 for hy in (-HOLE_AX / 2, HOLE_AX / 2):
@@ -59,10 +63,11 @@ for hy in (-HOLE_AX / 2, HOLE_AX / 2):
     servo = servo.cut(cq.Workplane("YZ").circle(2.2).extrude(EAR_T + 2).translate((-1, hy, zs)))
 assert foot.intersect(servo).val().Volume() < 1e-3, "foot overlaps the servo"
 
-cq.exporters.export(foot, "microbot_foot_revA.step")
-cq.exporters.export(foot, "microbot_foot_revA.stl", tolerance=0.01, angularTolerance=0.1)
+cq.exporters.export(foot, "microbot_foot_revB.step")
+cq.exporters.export(foot, "microbot_foot_revB.stl", tolerance=0.01, angularTolerance=0.1)
 bb = foot.val().BoundingBox()
 print("foot %.1f x %.1f x %.1f mm, volume %.0f mm3 = about %.1f g in PLA" % (bb.xlen, bb.ylen, bb.zlen, foot.val().Volume(), foot.val().Volume() * 1.24e-3))
+print("ear slot %.2f mm wide for a %.1f mm ear" % (EAR_T + 2 * c + SLOT_EXTRA, EAR_T))
 print("tip %.1f mm below the screw, %.2f mm below the end of the servo case; leg %.0f mm round; 2 x M3 screw + nut" % (zs - bb.zmin, -bb.zmin, LEG_D))
 
 def tris(shape, colour, tol=0.1):
@@ -88,6 +93,6 @@ views = (("on the servo, from the side (ear edge-on)", 8, -90, True), ("on the s
 for k, (title, elev, azim, s) in enumerate(views):
     ax = fig.add_subplot(2, 3, k + 1, projection="3d")
     draw(ax, tris(foot, ORANGE) + (tris(servo, BLUE) if s else []), elev, azim, title)
-fig.suptitle("Microbot foot rev A (MG958), from Paul's measurements of 2026-12-06. Orange = printed foot, blue = lower end of the foot servo with its lower ear.\n"
+fig.suptitle("Microbot foot rev B (MG958), from Paul's measurements of 2026-12-06. Orange = printed foot, blue = lower end of the foot servo with its lower ear.\n"
              "The fork swallows the ear and butts against the case, two M3 screws + nuts hold it. Tip %.0f mm below the screw." % TIP_DROP, fontsize=12)
-fig.tight_layout(); fig.savefig("microbot_foot_revA.png", dpi=80)
+fig.tight_layout(); fig.savefig("microbot_foot_revB.png", dpi=80)
