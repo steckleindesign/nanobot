@@ -407,7 +407,7 @@ static float   drive_cmd_sx, drive_cmd_sy, drive_cmd_sth;   /* requested; picked
 static float   drive_off[LEG_COUNT][2];      /* each foot's offset from the nominal stance, leg frame: out, fwd */
 static uint8_t drive_phase = 0;              /* index into the creep order of the next swing leg */
 static float   drive_shift[2] = { 0.0f, 0.0f };   /* body shift in effect, body frame: x fwd, y left (mm) */
-static float   body_shift_mm  = 12.0f;        /* S<mm>: balance margin kept inside the three planted feet while a leg is up */
+static float   body_shift_mm  = 25.0f;        /* S<mm>: balance margin kept inside the three planted feet while a leg is up. 25 with the power bank on board (Paul 2026-12-12; was 12) */
 static float   com_x_mm = 0.0f, com_y_mm = 0.0f;   /* C<x> <y>: where the weight really is, from the body centre (x fwd, y left) */
 static uint8_t drive_div      = 1;            /* 2 = fast walk: half the phase time */
 static float   drive_goal  = 0.0f;           /* body motion to cover, in cycles of the command; 0 = until stopped */
@@ -1907,7 +1907,7 @@ static void cmd_help(void)
             "Walk:  w list   w<n> [cycles]   d demo   z stop   q list cute moves   q<n> [cycles]\r\n"
             "       D drive mode (keys)   W <mm> [deg] path   y<deg> turn   Y<pct> ground gain (50)\r\n"
             "       v<ms> creep phase (600)   V<ms> trot phase (250)   U<mm> trot lift (18)   P<mm> trot press (5)   i <ext> [crouch] [hold] hop shape\r\n"
-            "       r<mm> stride (60)   u<mm> lift (30)   e[mm] X stance (40) / auto   b<mm> lean fwd (0)   o<L> lift test   S<mm> balance margin (12)   C<x> <y> weight offset\r\n"
+            "       r<mm> stride (60)   u<mm> lift (30)   e[mm] X stance (40) / auto   b<mm> lean fwd (0)   o<L> lift test   S<mm> balance margin (25)   C<x> <y> weight offset\r\n"
             "       m<deg> hip swing toward body middle (10): widen to probe the mechanical limit\r\n"
             "Level: L [gain 1..20] hold the body level from the IMU (z or L0 stops)   I print IMU tilt\r\n"
             "Lines end with Enter; + - < > act at once.   ? help\r\n\r\n");
@@ -2176,8 +2176,8 @@ static void cmd_execute(const char *line)
       break;
     }
     case 'S':   /* S<mm>: balance margin kept while a leg is up; S alone prints */
-      if (line[1] != '\0' && arg >= 0 && arg <= 25) body_shift_mm = (float)arg;
-      uart_printf("balance margin %d mm (S<mm>, 0..25; 0 = off)\r\n", round_i(body_shift_mm));
+      if (line[1] != '\0' && arg >= 0 && arg <= 40) body_shift_mm = (float)arg;
+      uart_printf("balance margin %d mm (S<mm>, 0..40; 0 = off)\r\n", round_i(body_shift_mm));
       break;
     case 'q':   /* q<n> [cycles]: cute moves */
     {

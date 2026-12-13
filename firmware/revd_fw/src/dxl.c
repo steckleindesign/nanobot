@@ -51,6 +51,7 @@ static void say(const char *fmt, ...)
 
 static void bus_init(void)
 {
+  link_stop();                                         /* the Pi's serial link uses the same pins */
   __HAL_RCC_GPIOC_CLK_ENABLE();
   __HAL_RCC_USART3_CLK_ENABLE();
   GPIO_InitTypeDef g = {0};

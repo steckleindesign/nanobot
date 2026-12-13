@@ -9,6 +9,12 @@ void     usb_write(const char *s, uint32_t n);   /* queued; never blocks */
 void     usb_poll(void);                         /* call often from the main loop */
 void     usb_stop(void);
 uint32_t usb_tx_free(void);                      /* bytes that usb_write() will take right now without waiting */
+void     link_init(void);                        /* serial link to the Pi on the 4-pin header J8 (link.c) */
+void     link_stop(void);
+int      link_getc(void);                        /* next char received over the link, or -1 */
+void     link_write(const char *s, uint32_t n);  /* copy of the console output; dropped unless the link is open */
+void     link_hold(uint8_t on);
+uint8_t  link_state(uint32_t *rx, uint32_t *err, uint32_t *lost);   /* 0 off, 1 waiting for "@nanobot", 2 open */
 void     thermal_cmd(const char *arg);           /* ~t...: MLX90640 thermal camera on the Qwiic socket (thermal.c) */
 void     thermal_poll(void);
 void     dxl_cmd(const char *arg);               /* ~x...: Dynamixel bus servos on the serial header J8 (dxl.c) */

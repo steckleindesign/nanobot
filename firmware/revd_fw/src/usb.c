@@ -98,6 +98,7 @@ uint32_t usb_tx_free(void) { return (uint32_t)((tx_r + TX_N - tx_w - 1U) % TX_N)
 void usb_write(const char *s, uint32_t n)
 {
   static uint8_t stuck = 0;                 /* the queue filled and did not drain: nobody is reading */
+  link_write(s, n);                         /* the Pi's serial link gets a copy of everything printed */
   while (n--)
   {
     uint16_t nx = (uint16_t)((tx_w + 1U) % TX_N);

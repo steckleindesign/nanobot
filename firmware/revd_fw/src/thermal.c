@@ -75,7 +75,9 @@ static int packet(char type, const uint8_t *p, uint16_t n, uint32_t wait_ms)
   }
   for (uint16_t i = 0; i < n; i++) sum = (uint16_t)(sum + p[i]);
   t[0] = (uint8_t)sum; t[1] = (uint8_t)(sum >> 8);
+  link_hold(1);                                  /* binary frames go to USB only, not to the Pi's serial link */
   usb_write((const char *)h, 6); usb_write((const char *)p, n); usb_write((const char *)t, 2);
+  link_hold(0);
   return 0;
 }
 

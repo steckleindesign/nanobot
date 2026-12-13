@@ -262,6 +262,7 @@ static void cmd_board(const char *line)          /* line without the leading ~ *
                "  ~s  raw output list   ~p<n> <us>  raw pulse on header n (1-16), bypasses the walking code's limits\r\n"
                "  ~t<hz>  stream the thermal camera on the Qwiic socket (use tools/thermal/thermal_stream.py on the laptop), ~t0 stop, ~t status\r\n"
                "  ~x  Dynamixel bus servos on the 4-pin serial header (~x alone for its help; untested)\r\n"
+               "  ~link  state of the Pi's serial link on the 4-pin header (opens when the Pi sends the line @nanobot)\r\n"
                "  ~dfu  reboot to the USB bootloader   ~id  which robot this firmware is for.   Everything without ~ goes to the walking code (? for its help)\r\n");
   else if (!strcmp(line, "on"))
   {
@@ -271,6 +272,14 @@ static void cmd_board(const char *line)          /* line without the leading ~ *
   else if (line[0] == 'l' && line[1] == 'v') cmd_lv(line + 2);
   else if (!strcmp(line, "off"))  { app_servos_off(); for (uint8_t i = 12; i < SERVO_COUNT; i++) board_servo_write(i, 0); }
   else if (!strcmp(line, "v"))    cmd_power();
+  else if (!strcmp(line, "link"))
+  {
+    uint32_t rx, err, lost;
+    uint8_t st = link_state(&rx, &err, &lost);
+    con_printf("serial link on the 4-pin header (115200 baud): %s; %lu bytes received, %lu line errors, %lu dropped\r\n",
+               st == 2 ? "open" : st == 1 ? "waiting for the line @nanobot" : "off (pins in use by ~x)",
+               (unsigned long)rx, (unsigned long)err, (unsigned long)lost);
+  }
   else if (!strcmp(line, "s"))    cmd_servos();
   else if (line[0] == 't')       thermal_cmd(line + 1);
   else if (line[0] == 'x' && (line[1] == '\0' || line[1] == ' '))  dxl_cmd(line + 1);
@@ -305,6 +314,7 @@ int main(void)
   i2c4_init();
   servo_init();
   usb_init();
+  link_init();
   app_init();
   /* Stand up at power-on: after half a second for the rails to settle, switch the servos on
    * one at a time at the neutral pose (80 ms apart, so their start-up surges do not add up). */
@@ -322,6 +332,7 @@ int main(void)
   {
     usb_poll();
     int c = usb_getc();
+    if (c < 0) c = link_getc();          /* the Pi's serial link is a second console */
     if (c >= 0)
     {
       if (board_line)
