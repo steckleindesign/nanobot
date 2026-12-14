@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "pdb")(type "KiCad")(uri "${KIPRJMOD}/pdb.kicad_sym")(options "")(descr "nanobot main board parts"))
+)

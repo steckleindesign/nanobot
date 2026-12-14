@@ -1,0 +1,140 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "50b29f92-ef24-498a-afac-a413ed5b8476")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 10.16 506.73)
+		(size 287.02 210.82)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "314bb973-51b1-4d60-bff5-7de8d824c194")
+		(property "Sheetname" "sensors"
+			(at 10.16 506.0184 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sensors.kicad_sch"
+			(at 10.16 718.1346 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nanobot"
+				(path "/50b29f92-ef24-498a-afac-a413ed5b8476"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 5.08 240.03)
+		(size 293.37 223.52)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "33c487b6-556c-4738-90b5-7fd3fdb1c721")
+		(property "Sheetname" "fpga"
+			(at 5.08 239.3184 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "untitled.kicad_sch"
+			(at 5.08 464.1346 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nanobot"
+				(path "/50b29f92-ef24-498a-afac-a413ed5b8476"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 340.36 241.3)
+		(size 261.62 214.63)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a2efc9f6-10eb-48b3-8084-2cbcf371d103")
+		(property "Sheetname" "mcu"
+			(at 340.36 240.5884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 340.36 456.5146 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "nanobot"
+				(path "/50b29f92-ef24-498a-afac-a413ed5b8476"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

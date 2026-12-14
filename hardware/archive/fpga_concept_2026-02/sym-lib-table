@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "nanobot")(type "KiCad")(uri "${KIPRJMOD}/nanobot.kicad_sym")(options "")(descr ""))
+)
