@@ -183,7 +183,7 @@ typedef struct
 
 /* ---- Action defaults --------------------------------------------------------- */
 #define ACT_MAX_KF         16
-#define ACT_HEIGHT_MM      45.0f   /* default body height for the walk and body actions; h<mm> changes it. 45 with the power bank on board (Paul 2026-12-11; was 30 = crouched, 2026-12-01); the neutral pose is 40 */
+#define ACT_HEIGHT_MM      35.0f   /* Paul's working values 2026-12-14 (h35 55 e40 r40 u40 v300 S18 Y100); was 45. default body height for the walk and body actions; h<mm> changes it. 45 with the power bank on board (Paul 2026-12-11; was 30 = crouched, 2026-12-01); the neutral pose is 40 */
 #define ACT_PERIOD_MS      2000    /* one oscillation cycle */
 #define BOB_AMP_MM         12.0f
 #define SWAY_AMP_MM        15.0f
@@ -192,9 +192,9 @@ typedef struct
 #define ROLL_AMP_DEG       10.0f
 #define PITCH_AMP_DEG      10.0f
 #define CIRCLE_RAD_MM      12.0f
-#define GAIT_STEP_MM       60.0f   /* default foot swing distance per step; r<mm> changes it */
-#define GAIT_LIFT_MM       30.0f   /* default foot clearance during swing; u<mm> changes it */
-#define GAIT_PHASE_MS      600     /* time for one leg's step (one of four phases) */
+#define GAIT_STEP_MM       40.0f   /* Paul's working values 2026-12-14 (h35 55 e40 r40 u40 v300 S18 Y100); was 60. default foot swing distance per step; r<mm> changes it */
+#define GAIT_LIFT_MM       40.0f   /* Paul's working values 2026-12-14 (h35 55 e40 r40 u40 v300 S18 Y100); was 30. default foot clearance during swing; u<mm> changes it */
+#define GAIT_PHASE_MS      300     /* Paul's working values 2026-12-14 (h35 55 e40 r40 u40 v300 S18 Y100); was 600. time for one leg's step (one of four phases) */
 /* Standing body lean (mm): all four feet sit this far behind their nominal
  * stance, so the body and its mass sit this far AHEAD of the feet. The creep
  * lifts one leg at a time and the robot tipped back whenever a back leg lifted
@@ -347,7 +347,7 @@ static const char *const action_name[ACT_COUNT] = {
 static uint32_t gait_phase_ms = GAIT_PHASE_MS;
 /* Stride length at runtime. r<mm> changes it. */
 static float    gait_step_mm  = GAIT_STEP_MM;
-static uint8_t  drive_eff_pct = 50;     /* measured ground gain: mm moved per mm commanded (feet slip), for W and y */
+static uint8_t  drive_eff_pct = 100;    /* Paul's working values 2026-12-14 (h35 55 e40 r40 u40 v300 S18 Y100); was 50. measured ground gain: mm moved per mm commanded (feet slip), for W and y */
 /* Body height and how far out the feet sit, at runtime. h <height> [out]
  * sets both; the walk and the body actions use them. */
 static float    act_height_mm = ACT_HEIGHT_MM;
@@ -400,18 +400,30 @@ static uint32_t hop_hold_ms   = HOP_HOLD_MS;
  * within a cycle instead of dragging a foot. A zero command re-places each foot
  * at the nominal stance and then ends. */
 #define DRIVE_SIDESTEP_FRAC  0.5f    /* sidestep swing as a fraction of the stride */
-#define DRIVE_ARC_TURN_FRAC  0.5f    /* arc keys: this much of the max turn rate, plus forward */
+#define DRIVE_STEER_STEP     0.2f    /* q / e: each press adds this much of the max turn rate to the forward walk */
+#define DRIVE_STEER_MAX      5       /* presses either way (5 x 0.2 = the full turn rate mixed in) */
 static int   (*act_next)(void) = NULL;        /* refills act_kf when the list is exhausted; 0 = finished */
 static float   drive_sx, drive_sy, drive_sth;               /* command in effect this phase */
 static float   drive_cmd_sx, drive_cmd_sy, drive_cmd_sth;   /* requested; picked up at the next phase */
 static float   drive_off[LEG_COUNT][2];      /* each foot's offset from the nominal stance, leg frame: out, fwd */
 static uint8_t drive_phase = 0;              /* index into the creep order of the next swing leg */
 static float   drive_shift[2] = { 0.0f, 0.0f };   /* body shift in effect, body frame: x fwd, y left (mm) */
-static float   body_shift_mm  = 25.0f;        /* S<mm>: balance margin kept inside the three planted feet while a leg is up. 25 with the power bank on board (Paul 2026-12-12; was 12) */
+static float   body_shift_mm  = 18.0f;        /* Paul's working values 2026-12-14 (h35 55 e40 r40 u40 v300 S18 Y100); was 25. S<mm>: balance margin kept inside the three planted feet while a leg is up. 25 with the power bank on board (Paul 2026-12-12; was 12) */
 static float   com_x_mm = 0.0f, com_y_mm = 0.0f;   /* C<x> <y>: where the weight really is, from the body centre (x fwd, y left) */
 static uint8_t drive_div      = 1;            /* 2 = fast walk: half the phase time */
 static float   drive_goal  = 0.0f;           /* body motion to cover, in cycles of the command; 0 = until stopped */
 static float   drive_done  = 0.0f;           /* covered so far */
+static uint8_t drive_homing = 0;             /* 1 = on a zero command step every foot back to the stance (n after a walk); 0 = stop with the feet where they are */
+#define STOP_SLOW_PCT        150             /* squaring-up phases (n after a walk) take this much of the normal phase time */
+#define RECENTRE_MS_PER_MM   40.0f           /* final move of the body back over the stance: time per mm of shift */
+static uint8_t  track_on   = 0;              /* 1 = the walk is being steered by T commands (camera tracking on the Pi) */
+static uint32_t track_tick = 0;              /* when the last T arrived */
+#define TRACK_TIMEOUT_MS     1500            /* no T for this long: stop walking (the Pi program died or the link dropped) */
+/* A T that arrives during a walk waits here until the next cycle starts (FL about to step). Taking it in the middle
+ * of a cycle, three times a second, made the engine re-place the feet all the time: the robot shuffled at 8-20 mm/s
+ * and Paul's verdict was "it just cannot walk when you control it" (2026-12-14). Whole cycles walk like w7. */
+static uint8_t  track_pend = 0;
+static float    track_pend_sx = 0.0f, track_pend_sth = 0.0f;
 static uint8_t drive_mode  = 0;              /* single-key piloting: every received char is a drive key */
 static uint32_t rx_last    = 0, rx_gap = 0;  /* tick of the previous received char, and the gap before the current one */
 #define BT_BAUD 9600                         /* HM-10 factory default; AT+BAUD2 on the module = 38400 */
@@ -493,7 +505,7 @@ static void uart_puts(const char *s)
 
 static void uart_printf(const char *fmt, ...)
 {
-  char    buf[96];
+  char    buf[192];   /* was 96: G's second line and the stance summary were cut short (Paul 2026-12-14) */
   va_list ap;
   va_start(ap, fmt);
   int n = vsnprintf(buf, sizeof buf, fmt, ap);
@@ -642,6 +654,12 @@ static void robot_move_pose(const pose_t *pose)
 static void robot_motion_tick(void)
 {
   act_tick();
+  if (track_on && (HAL_GetTick() - track_tick) > TRACK_TIMEOUT_MS)
+  {
+    track_on = 0;
+    track_pend_sx = track_pend_sth = 0.0f; track_pend = 1;      /* stop at the end of this cycle */
+    uart_puts("track: no T for 1.5 s, stopping\r\n");
+  }
   level_tick();
   if (demo_active && !act_active)
   {
@@ -820,6 +838,8 @@ static void motion_stop(void)
   act_active  = 0;
   act_next    = NULL;
   demo_active = 0;
+  track_on    = 0;
+  track_pend  = 0;
 }
 
 /* Feet positions (leg frames) that keep all four feet planted at the nominal
@@ -1131,22 +1151,37 @@ static int drive_next(void)
   /* back leg then the front leg on the same side, seen from the direction of travel */
   static const uint8_t order_f[LEG_COUNT] = { LEG_FL, LEG_BR, LEG_FR, LEG_BL };
   static const uint8_t order_r[LEG_COUNT] = { LEG_BL, LEG_FR, LEG_BR, LEG_FL };
+  if (track_pend && drive_phase == 0)
+  {
+    drive_cmd_sx = track_pend_sx; drive_cmd_sy = 0.0f; drive_cmd_sth = track_pend_sth;
+    track_pend = 0;
+  }
   const uint8_t *order = (drive_cmd_sx < -0.01f) ? order_r : order_f;
   drive_sx = drive_cmd_sx; drive_sy = drive_cmd_sy; drive_sth = drive_cmd_sth;
   int moving = fabsf(drive_sx) > 0.01f || fabsf(drive_sy) > 0.01f || fabsf(drive_sth) > 0.001f;
   vec3_t feet[LEG_COUNT];
+  if (moving) drive_homing = 0;
   if (!moving)
   {
+    /* Stopping (Paul 2026-12-14: stepping each foot back to the stance after a
+     * walk looks unnatural). The feet stay where the last step put them and the
+     * body just eases back over the stance; drive_off keeps the stagger and the
+     * next walk carries on from it. Only n (drive_homing) steps the feet home. */
     int home = 1;
     for (uint8_t l = 0; l < LEG_COUNT; l++)
       if (fabsf(drive_off[l][0]) > 1.0f || fabsf(drive_off[l][1]) > 1.0f) home = 0;
-    if (home)
+    if (home || !drive_homing)
     {
-      if (fabsf(drive_shift[0]) < 0.5f && fabsf(drive_shift[1]) < 0.5f) return 0;
-      drive_shift[0] = drive_shift[1] = 0.0f;          /* centre the body, then finish */
+      if (fabsf(drive_shift[0]) < 0.5f && fabsf(drive_shift[1]) < 0.5f) { drive_homing = 0; return 0; }
+      /* centre the body, then finish: slowly, the time set by how far it has to go
+       * (was a fixed 300 ms, which threw the weight across; Paul 2026-12-14) */
+      float back_ms = sqrtf(drive_shift[0] * drive_shift[0] + drive_shift[1] * drive_shift[1]) * RECENTRE_MS_PER_MM;
+      if (back_ms < 400.0f)  back_ms = 400.0f;
+      if (back_ms > 1500.0f) back_ms = 1500.0f;
+      drive_shift[0] = drive_shift[1] = 0.0f;
       act_count = 0;
       for (uint8_t l = 0; l < LEG_COUNT; l++) drive_foot(l, 0.0f, &feet[l]);
-      act_add(feet, 300, 1);
+      act_add(feet, (uint16_t)back_ms, 1);
       return 1;
     }
   }
@@ -1173,7 +1208,7 @@ static int drive_next(void)
     }
   }
   if (f < 0.0f) f = 0.0f;
-  if (drive_goal > 0.0f)
+  if (moving && drive_goal > 0.0f)
   {
     float left = (drive_goal - drive_done) * 4.0f;
     if (left < 0.0f) left = 0.0f;
@@ -1183,6 +1218,7 @@ static int drive_next(void)
 
   float    lift     = gait_lift_allowed();
   uint32_t phase_ms = gait_phase_ms / drive_div;
+  if (!moving) phase_ms = phase_ms * STOP_SLOW_PCT / 100;
   if (phase_ms < 8 * MOVE_TICK_MS) phase_ms = 8 * MOVE_TICK_MS;
   float from[2] = { drive_off[sw][0], drive_off[sw][1] };
   float tgt[2]  = { S[sw][0] / 2.0f,  S[sw][1] / 2.0f };      /* ahead of the drift it will see before its next swing */
@@ -1197,8 +1233,14 @@ static int drive_next(void)
     drive_balance(sw);
     if (fabsf(ox - drive_shift[0]) > 0.5f || fabsf(oy - drive_shift[1]) > 0.5f)
     {
+      uint32_t lean_ms = phase_ms * 2 / 5;
+      if (!moving)                                    /* squaring up: never lean faster than 15 ms per mm */
+      {
+        float far = sqrtf((ox - drive_shift[0]) * (ox - drive_shift[0]) + (oy - drive_shift[1]) * (oy - drive_shift[1]));
+        if ((uint32_t)(far * 15.0f) > lean_ms) lean_ms = (uint32_t)(far * 15.0f);
+      }
       for (uint8_t l = 0; l < LEG_COUNT; l++) drive_foot(l, 0.0f, &feet[l]);
-      act_add(feet, (uint16_t)(phase_ms * 2 / 5), 1);
+      act_add(feet, (uint16_t)lean_ms, 1);
     }
   }
   /* 1-3. swing foot: straight up, across, straight down (a quarter, a half, a
@@ -1227,8 +1269,51 @@ static int drive_next(void)
   drive_phase = (uint8_t)((drive_phase + 1) & 3);
 
   if (moving && drive_goal > 0.0f && drive_done >= drive_goal - 0.001f)
-    drive_cmd_sx = drive_cmd_sy = drive_cmd_sth = 0.0f;   /* goal covered: square up, then stop */
+    drive_cmd_sx = drive_cmd_sy = drive_cmd_sth = 0.0f;   /* goal covered: centre the body, then stop */
   return 1;
+}
+
+/* Press (B): lower the body straight down to low_mm with every foot left where
+ * it stands, hold, and come back up. For the sticky pad under the body: the
+ * walk stops with the feet staggered and they must not slide. */
+static void press_run(float low_mm, uint32_t hold_ms)
+{
+  vec3_t now[LEG_COUNT], down[LEG_COUNT];
+  float  drop = 0.0f;
+  for (uint8_t l = 0; l < LEG_COUNT; l++)
+  {
+    now[l] = down[l] = leg_foot_pos(l);
+    down[l].z = -low_mm;
+    drop = fmaxf(drop, fabsf(now[l].z - down[l].z));
+  }
+  float ms = drop * 30.0f;                         /* 30 ms per mm each way */
+  if (ms < 400.0f)  ms = 400.0f;
+  if (ms > 2000.0f) ms = 2000.0f;
+  act_begin("press", 1);
+  for (uint8_t l = 0; l < LEG_COUNT; l++) act_pre.feet[l] = now[l];
+  act_pre.ms = MOVE_TICK_MS;
+  act_add(down, (uint16_t)ms, 1);
+  if (hold_ms) act_add(down, (uint16_t)hold_ms, 0);
+  act_add(now, (uint16_t)ms, 1);
+  act_start();
+}
+
+/* 1 when every foot is where drive_off says a walk left it (body centred) and
+ * at least one is off the stance: the stance is staggered, not square. */
+static int drive_parked(void)
+{
+  float sx = drive_shift[0], sy = drive_shift[1];
+  int   off = 0, there = 1;
+  drive_shift[0] = drive_shift[1] = 0.0f;
+  for (uint8_t l = 0; l < LEG_COUNT; l++)
+  {
+    vec3_t want, p = leg_foot_pos(l);
+    drive_foot(l, 0.0f, &want);
+    if (fabsf(p.x - want.x) > 2.0f || fabsf(p.y - want.y) > 2.0f || fabsf(p.z - want.z) > 2.0f) there = 0;
+    if (fabsf(drive_off[l][0]) > 1.0f || fabsf(drive_off[l][1]) > 1.0f) off = 1;
+  }
+  drive_shift[0] = sx; drive_shift[1] = sy;
+  return there && off;
 }
 
 /* Start the drive from the nominal stance. goal_cycles 0 = run until the
@@ -1237,11 +1322,19 @@ static int drive_next(void)
 static void drive_start(float goal_cycles)
 {
   act_begin("drive", 1);
-  for (uint8_t l = 0; l < LEG_COUNT; l++) drive_off[l][0] = drive_off[l][1] = 0.0f;
-  drive_phase = 0;
+  drive_shift[0] = drive_shift[1] = 0.0f;
+  if (drive_parked())
+  {
+    /* the feet are still where the last walk left them: carry on from there */
+    for (uint8_t l = 0; l < LEG_COUNT; l++) drive_foot(l, 0.0f, &act_pre.feet[l]);
+  }
+  else
+  {
+    for (uint8_t l = 0; l < LEG_COUNT; l++) drive_off[l][0] = drive_off[l][1] = 0.0f;
+    drive_phase = 0;
+  }
   drive_goal  = goal_cycles;
   drive_done  = 0.0f;
-  drive_shift[0] = drive_shift[1] = 0.0f;
   /* transition to the stance: a single frame when the feet are already there */
   float far = 0.0f;
   for (uint8_t l = 0; l < LEG_COUNT; l++)
@@ -1250,7 +1343,7 @@ static void drive_start(float goal_cycles)
     far = fmaxf(far, fmaxf(fabsf(p.x - act_pre.feet[l].x), fmaxf(fabsf(p.y - act_pre.feet[l].y), fabsf(p.z - act_pre.feet[l].z))));
   }
   if (far < 2.0f) act_pre.ms = MOVE_TICK_MS;
-  if (!drive_next()) return;
+  if (!drive_next()) { drive_homing = 0; return; }
   act_next = drive_next;
   act_start();
 }
@@ -1291,27 +1384,39 @@ static void drive_help(void)
 {
   uart_puts("drive mode: single keys, no Enter\r\n"
             "  w / s   forward / back          a / d   turn left / right in place\r\n"
-            "  q / e   arc forward-left / -right   z / c   sidestep left / right\r\n"
-            "  x or space  stop (feet square up)   - / +   slower / faster\r\n"
+            "  q / e   steer left / right while walking forward: each press bends the path more (5 steps), w straightens\r\n"
+            "  z / c   sidestep left / right\r\n"
+            "  x or space  stop (feet stay put; n squares up)   - / +   slower / faster\r\n"
             "  ?  this list      Enter or Esc  leave drive mode\r\n");
 }
 
 static void drive_key(char c)
 {
+  /* Steering while walking (Paul 2026-12-14: manoeuvre inside the gait, not walk-stop-turn): q and e work like a
+   * steering wheel. Each press bends the forward walk one notch more to that side; w straightens it. */
+  static int8_t steer = 0;                               /* + = left */
+  static char   label[40];
   float D = gait_step_mm;
   float T = D / drive_max_swing(0.0f, 0.0f, 1.0f);      /* deg per swing unit that uses the whole stride */
   switch (c)
   {
-    case 'w': drive_set( D, 0.0f, 0.0f, "forward");   break;
-    case 's': drive_set(-D, 0.0f, 0.0f, "back");      break;
-    case 'a': drive_set(0.0f, 0.0f,  T, "turn left"); break;
-    case 'd': drive_set(0.0f, 0.0f, -T, "turn right"); break;
-    case 'q': drive_set( D, 0.0f,  DRIVE_ARC_TURN_FRAC * T, "arc left");  break;
-    case 'e': drive_set( D, 0.0f, -DRIVE_ARC_TURN_FRAC * T, "arc right"); break;
-    case 'z': drive_set(0.0f,  DRIVE_SIDESTEP_FRAC * D, 0.0f, "sidestep left");  break;
-    case 'c': drive_set(0.0f, -DRIVE_SIDESTEP_FRAC * D, 0.0f, "sidestep right"); break;
+    case 'w': steer = 0; drive_set( D, 0.0f, 0.0f, "forward");   break;
+    case 's': steer = 0; drive_set(-D, 0.0f, 0.0f, "back");      break;
+    case 'a': steer = 0; drive_set(0.0f, 0.0f,  T, "turn left"); break;
+    case 'd': steer = 0; drive_set(0.0f, 0.0f, -T, "turn right"); break;
+    case 'q':
+    case 'e':
+      steer += (c == 'q') ? 1 : -1;
+      if (steer >  DRIVE_STEER_MAX) steer =  DRIVE_STEER_MAX;
+      if (steer < -DRIVE_STEER_MAX) steer = -DRIVE_STEER_MAX;
+      if (steer == 0) snprintf(label, sizeof label, "forward, straight");
+      else            snprintf(label, sizeof label, "forward, steering %s %d of %d", steer > 0 ? "left" : "right", steer > 0 ? steer : -steer, DRIVE_STEER_MAX);
+      drive_set(D, 0.0f, (float)steer * DRIVE_STEER_STEP * T, label);
+      break;
+    case 'z': steer = 0; drive_set(0.0f,  DRIVE_SIDESTEP_FRAC * D, 0.0f, "sidestep left");  break;
+    case 'c': steer = 0; drive_set(0.0f, -DRIVE_SIDESTEP_FRAC * D, 0.0f, "sidestep right"); break;
     case 'x':
-    case ' ': drive_set(0.0f, 0.0f, 0.0f, "stop"); break;
+    case ' ': steer = 0; drive_set(0.0f, 0.0f, 0.0f, "stop"); break;
     case '-':
       gait_phase_ms = gait_phase_ms * 5 / 4;
       if (gait_phase_ms > 2000) gait_phase_ms = 2000;
@@ -1329,6 +1434,7 @@ static void drive_key(char c)
       if (rx_gap < 200) break;    /* CR/LF glued to a key or to the D command: terminals and phone apps send them */
       /* fall through */
     case 0x1B:
+      steer = 0;
       drive_cmd_sx = drive_cmd_sy = drive_cmd_sth = 0.0f;
       drive_mode = 0;
       uart_puts("drive mode off: line commands again (D to return)\r\n");
@@ -1905,10 +2011,12 @@ static void cmd_help(void)
             "Pose:  x list   x<n> go   n stand (stance)   c calibration neutral   t<ms> move time\r\n"
             "IK (leg frame mm: x out, y fwd, z up): f<L> x y z   F x y z all   h<mm> [out] height   k print feet\r\n"
             "Walk:  w list   w<n> [cycles]   d demo   z stop   q list cute moves   q<n> [cycles]\r\n"
-            "       D drive mode (keys)   W <mm> [deg] path   y<deg> turn   Y<pct> ground gain (50)\r\n"
-            "       v<ms> creep phase (600)   V<ms> trot phase (250)   U<mm> trot lift (18)   P<mm> trot press (5)   i <ext> [crouch] [hold] hop shape\r\n"
-            "       r<mm> stride (60)   u<mm> lift (30)   e[mm] X stance (40) / auto   b<mm> lean fwd (0)   o<L> lift test   S<mm> balance margin (25)   C<x> <y> weight offset\r\n"
-            "       m<deg> hip swing toward body middle (10): widen to probe the mechanical limit\r\n"
+            "       D drive mode (keys)   W <mm> [deg] path   y<deg> turn   Y<pct> ground gain (100)\r\n"
+            "       v<ms> creep phase (300)   V<ms> trot phase (250)   U<mm> trot lift (18)   P<mm> trot press (5)   i <ext> [crouch] [hold] hop shape\r\n"
+            "       r<mm> stride (40)   u<mm> lift (40)   e[mm] X stance (40) / auto   b<mm> lean fwd (0)   o<L> lift test   S<mm> balance margin (18)   C<x> <y> weight offset   G show all walk settings\r\n"
+            "       B <height> [hold ms] press: body down with the feet where they stand, hold, back up\r\n"
+            "       T <fwd %> <turn %> steer the walk (camera tracking): repeat every second or it stops; T 0 0 stops\r\n"
+            "       m<deg> hip swing toward body middle (40): widen to probe the mechanical limit\r\n"
             "Level: L [gain 1..20] hold the body level from the IMU (z or L0 stops)   I print IMU tilt\r\n"
             "Lines end with Enter; + - < > act at once.   ? help\r\n\r\n");
 }
@@ -1938,6 +2046,15 @@ static void cmd_execute(const char *line)
       break;
     case 'n':   /* n: stand at the walking stance (height, out, lean, centred hips) */
     {
+      if (!act_active && drive_parked())
+      {
+        /* staggered after a walk: step each foot home instead of sliding all four */
+        drive_cmd_sx = drive_cmd_sy = drive_cmd_sth = 0.0f;
+        drive_homing = 1;
+        drive_start(0.0f);
+        uart_puts("squaring up: stepping each foot back to the stance\r\n");
+        break;
+      }
       vec3_t tgt[LEG_COUNT];
       for (uint8_t l = 0; l < LEG_COUNT; l++) { tgt[l].x = stance_out_mm; tgt[l].y = stance_fwd[l]; tgt[l].z = -act_height_mm; }
       robot_move_feet(tgt);
@@ -2004,7 +2121,7 @@ static void cmd_execute(const char *line)
       break;
     case 'm':   /* m<deg>: hip swing toward the body middle (front hips back, back hips fwd); m alone prints */
       if (line[1] == '\0') { uart_printf("hip swing toward middle %d deg (toward own end %d)\r\n", round_i(hip_mid_deg), round_i(HIP_SWING_END_DEG)); break; }
-      if (arg < 5 || arg > 45) { uart_puts("usage: m<deg>  (5..45, default 10) hip swing toward the body middle\r\n"); break; }
+      if (arg < 5 || arg > 45) { uart_puts("usage: m<deg>  (5..45, default 40) hip swing toward the body middle\r\n"); break; }
       hip_mid_deg = (float)arg;
       stance_apply();     /* the auto stance re-centres on the new range */
       uart_printf("hip swing toward middle %ld deg. Probe: s10 then - (FL back), s1 then + (FR back), s5 then + (BL fwd), s7 then - (BR fwd)\r\n", (long)arg);
@@ -2027,8 +2144,8 @@ static void cmd_execute(const char *line)
       lift_test((uint8_t)(line[1] - '0'));
       break;
     case 'u':   /* u<mm>: swing-leg lift */
-      if (arg >= 5 && arg <= 40) { gait_lift_mm = (float)arg; uart_printf("lift %ld mm\r\n", (long)arg); }
-      else uart_puts("usage: u<mm>  (5..40)\r\n");
+      if (arg >= 5 && arg <= 45) { gait_lift_mm = (float)arg; uart_printf("lift %ld mm (%d available at this stance)\r\n", (long)arg, round_i(gait_lift_allowed())); }
+      else uart_puts("usage: u<mm>  (5..45)\r\n");
       break;
     case 'r':   /* r<mm>: stride length per step */
       if (arg >= 5 && arg <= 80) { gait_step_mm = (float)arg; uart_printf("stride %ld mm\r\n", (long)arg); }
@@ -2175,6 +2292,66 @@ static void cmd_execute(const char *line)
       uart_printf("centre of mass assumed %d mm forward, %d mm left of the body centre (C<x> <y>, -30..30)\r\n", round_i(com_x_mm), round_i(com_y_mm));
       break;
     }
+    case 'T':   /* T <fwd %> <turn %>: steer the walk, for camera tracking. Repeat at least once a second; T 0 0 stops */
+    {
+      const char *s = &line[1];
+      char *end;
+      long fwd = strtol(s, &end, 10);
+      if (end == s) { uart_puts("usage: T <fwd %> <turn %>   -100..100 each, turn + = left; T 0 0 stops; walking stops by itself 1.5 s after the last T\r\n"); break; }
+      s = end;
+      long turn = strtol(s, &end, 10);
+      if (end == s) turn = 0;
+      if (fwd  >  100) fwd  =  100;
+      if (fwd  < -100) fwd  = -100;
+      if (turn >  100) turn =  100;
+      if (turn < -100) turn = -100;
+      float D  = gait_step_mm;
+      float Tt = D / drive_max_swing(0.0f, 0.0f, 1.0f);       /* deg per swing unit that uses the whole stride */
+      float sx = D * (float)fwd / 100.0f, sth = Tt * (float)turn / 100.0f;
+      int walking = act_active && act_next == drive_next;
+      if (fwd == 0 && turn == 0)
+      {
+        track_on = 0;
+        if (walking) { track_pend_sx = track_pend_sth = 0.0f; track_pend = 1; }   /* finish the cycle, then stop */
+        else uart_puts("action 'drive' done\r\n");               /* already standing: answer as a finished walk does */
+        break;
+      }
+      float m = drive_max_swing(sx, 0.0f, sth);
+      if (m > D) { float k = D / m; sx *= k; sth *= k; }
+      track_on = 1; track_tick = HAL_GetTick();
+      if (walking) { track_pend_sx = sx; track_pend_sth = sth; track_pend = 1; }   /* taken up when the next cycle starts */
+      else
+      {
+        drive_div = 1; track_pend = 0;
+        drive_cmd_sx = sx; drive_cmd_sy = 0.0f; drive_cmd_sth = sth;
+        uart_printf("track: walking, steered by T (fwd %ld%%, turn %ld%%), new commands taken at each cycle start\r\n", fwd, turn);
+        drive_start(0.0f);
+      }
+      break;
+    }
+    case 'B':   /* B <height> [hold ms]: press the body down to height mm, feet where they stand, then back up */
+    {
+      const char *s = &line[1];
+      char *end;
+      long low = strtol(s, &end, 10);
+      if (end == s || low < 5 || low > 70) { uart_puts("usage: B <height> [hold ms]   height 5..70 mm, hold 0..10000 ms (default 1000)\r\n"); break; }
+      s = end;
+      long hold = strtol(s, &end, 10);
+      if (end == s) hold = 1000;
+      if (hold < 0) hold = 0;
+      if (hold > 10000) hold = 10000;
+      uart_printf("press: body down to %ld mm, hold %ld ms, back up\r\n", low, hold);
+      press_run((float)low, (uint32_t)hold);
+      break;
+    }
+    case 'G':   /* G: every walk setting on two lines, changing nothing */
+      uart_printf("h%d %d (height, feet out)   e%s%d (spread)   b%d (lean)   m%d (hip swing to middle)\r\n",
+                  round_i(act_height_mm), round_i(stance_out_mm), stance_is_auto ? " auto, was " : "", round_i(stance_spread_mm),
+                  round_i(body_lean_mm), round_i(hip_mid_deg));
+      uart_printf("r%d (stride)   u%d (lift, %d available)   v%lu (step time ms)   S%d (balance margin)   C%d %d (weight offset)   Y%u (ground gain %%)\r\n",
+                  round_i(gait_step_mm), round_i(gait_lift_mm), round_i(gait_lift_allowed()), (unsigned long)gait_phase_ms,
+                  round_i(body_shift_mm), round_i(com_x_mm), round_i(com_y_mm), drive_eff_pct);
+      break;
     case 'S':   /* S<mm>: balance margin kept while a leg is up; S alone prints */
       if (line[1] != '\0' && arg >= 0 && arg <= 40) body_shift_mm = (float)arg;
       uart_printf("balance margin %d mm (S<mm>, 0..40; 0 = off)\r\n", round_i(body_shift_mm));
