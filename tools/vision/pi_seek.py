@@ -179,6 +179,9 @@ def main():
     ap.add_argument("--blind", type=float, default=2.0, help="seconds to keep walking with the item not seen before stopping to look")
     ap.add_argument("--press", default="", help="on arrival press the body down: '<height mm> [hold ms]', e.g. '18 1500'")
     ap.add_argument("--explore", action="store_true", help="when a whole search sweep finds nothing, walk --far-step forward and sweep again (off: the search only steps back and turns)")
+    ap.add_argument("--go", type=int, default=0, help="a hint about where the item is ('under the couch'): first walk this many mm straight ahead, "
+                    "whatever the camera shows, and only then look and search. The robot must start facing the place.")
+    ap.add_argument("--search-step", type=int, default=80, help="mm to walk forward after each search sweep that found nothing (the first sweep steps back 50 instead)")
     ap.add_argument("--search", action="store_true", help="when nothing is in view: turn left and right, then walk on")
     ap.add_argument("--max-moves", type=int, default=40)
     ap.add_argument("--then", default="", help="board commands to send after arriving (and pressing), separated by ';'")
@@ -335,6 +338,15 @@ def main():
                  "slide": args.slide, "tgain": 1.0, "turned": None, "row": 0, "frow": 0, "final": None}   # drift: degrees the walk turns left by itself per mm                       # learned drift correction, degrees; kept for the whole run
         moves, misses, sweep = 0, 0, 0
 
+        if args.go > 0:
+            # Paul 2026-12-15: "by default nanobot could go under the couch regardless of what it sees, and then
+            # from there actually search". One open-loop walk; the looking starts where it ends.
+            say(f"told where to look: walking {args.go} mm straight there first, not looking on the way")
+            if not board.move(f"W {args.go}", 30 + args.go / 8.0):
+                say("the walk there did not finish: stopping")
+                return
+            sweep = 1                                                 # already past the start: the search does not begin with a step back
+
         def finish(label, cover, miss):
             say(f"{label}: last seen {steer['seen_d']:.0f} mm ahead of the lens; walking {cover} mm straight to stand over it" + (f" (item {abs(miss):.0f} mm {'right' if miss > 0 else 'left'} of the aim)" if miss is not None else ""))
             board.move(f"W {cover}", 40)
@@ -384,8 +396,12 @@ def main():
                         # 30 left, across to 30 right, back to the middle, one look after every turn.
                         seq = ("W -50", "y15", "y15", "y-15", "y-15", "y-15", "y-15", "y15", "y15")
                         step = seq[sweep % len(seq)]
-                        if step.startswith("W") and sweep and args.explore and ago >= 90:
-                            step = f"W {args.far_step}"                # only with --explore: on, to look further away
+                        if step.startswith("W") and sweep:
+                            # Only the first sweep steps back. 2026-12-15 23:20: an AirPod 40 cm ahead, too small
+                            # for the detector at that range, and three sweeps each stepped 50 mm further away.
+                            # Later sweeps go forward instead: 80 mm is less than the 110..300 mm band the
+                            # detector covers, so an item cannot be stepped past unseen.
+                            step = f"W {args.far_step if args.explore and ago >= 90 else args.search_step}"
                         sweep += 1
                         board.move(step, 30)
                     moves += 1
@@ -393,6 +409,10 @@ def main():
                     steer["patience"] = 1                             # while searching: one look between small turns
                 continue
             misses = 0
+            if sweep:
+                # Found after a search: the move limit is for the walk to the item, so the search's moves do not
+                # count against it (2026-12-15 23:31: 35 search moves left 5 for the approach; it stopped 12 cm short).
+                moves, sweep = 0, 0
             label, xc, yb, box, n = got
             with lock:
                 shared["target"] = box

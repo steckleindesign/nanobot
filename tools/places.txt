@@ -1,0 +1,6 @@
+# Named places for fetch hints ("my airpod is under the couch"): name, then mm to walk straight ahead from the
+# robot's starting spot before it starts looking. The robot must start FACING the place.
+# Short walks cover roughly 50 mm for every 60 asked, so set these by trying: put the robot on its spot, run
+# `fetch earbud --go 600 --dry` to read the plan, then for real, and adjust until it ends where the search should start.
+couch 600
+bed 600
