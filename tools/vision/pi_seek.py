@@ -135,7 +135,15 @@ def main():
     ap.add_argument("--side-trim", type=float, default=65.0, help="mm the pad ends to the right of where the blind walk aimed; the walk aims this far further left. "
                     "Measured 2026-12-14 on the rug: pad 50 mm right of the AirPod, with the 14.5 mm camera offset not yet counted")
     ap.add_argument("--hop-to", type=float, default=120.0, help="the short walks bring the item to this many mm ahead of the lens (just above the bottom of the picture)")
-    ap.add_argument("--hop-learn", type=float, default=0.7, help="how much of each short walk's bearing error goes into the drift correction")
+    ap.add_argument("--finish-trim", type=float, default=60.0, help="mm taken off the last, unseen walk (80 left it 2 cm short, Paul 2026-12-14 23:30). Measured 2026-12-14 night on the rug after the "
+                    "bank was recharged: a straight 240 mm finish went 8 cm past the AirPod (a curved 257 mm one, 10 cm). Cause not known: "
+                    "the distance reading close in, the 100 mm lens-to-centre figure, or a long walk covering more than short ones")
+    ap.add_argument("--centre-tol", type=float, default=6.0, help="degrees off the middle (seen from the body centre) that are left alone before a short walk")
+    ap.add_argument("--final-tol", type=float, default=3.0, help="degrees of aim error left alone before the last, unseen walk "
+                    "(at 5 a run left 11 mm of aim error uncorrected and the pad ended 1 cm to the left of the AirPod)")
+    ap.add_argument("--slide", type=float, default=0.25, help="starting guess: mm the robot goes to its right for each mm it walks forward "
+                    "(2026-12-14, rug: a 222 mm finish ended about 65 mm right of its aim, and 60 mm walks moved the item about 4 deg left at 250-300 mm)")
+    ap.add_argument("--hop-learn", type=float, default=0.5, help="how much of each short walk's bearing error goes into the drift correction")
     ap.add_argument("--exposure-ms", type=float, default=0.0, help="fix the exposure time (0 = automatic). Short = sharp pictures while walking: "
                     "on 2026-12-14 the automatic exposure blurred most frames of a walk and the item was found in 1 of 7")
     ap.add_argument("--look", type=float, default=1.0, help="seconds to watch before each move")
@@ -170,6 +178,7 @@ def main():
     ap.add_argument("--step-ms", type=float, default=300.0, help="the board's step time v, ms")
     ap.add_argument("--blind", type=float, default=2.0, help="seconds to keep walking with the item not seen before stopping to look")
     ap.add_argument("--press", default="", help="on arrival press the body down: '<height mm> [hold ms]', e.g. '18 1500'")
+    ap.add_argument("--explore", action="store_true", help="when a whole search sweep finds nothing, walk --far-step forward and sweep again (off: the search only steps back and turns)")
     ap.add_argument("--search", action="store_true", help="when nothing is in view: turn left and right, then walk on")
     ap.add_argument("--max-moves", type=int, default=40)
     ap.add_argument("--then", default="", help="board commands to send after arriving (and pressing), separated by ';'")
@@ -322,8 +331,22 @@ def main():
             """mm a second the body really moves at T <fwd> 0: 4/3 of the stride per cycle of four steps, times the ground gain."""
             return (4.0 / 3.0) * args.stride * (fwd / 100.0) * (ground / 100.0) / (4.0 * args.step_ms / 1000.0)
 
-        steer = {"bias": 0.0, "t": time.time(), "drift": 0.0, "pred": None, "seen_t": 0.0, "seen_d": None, "backs": 0, "patience": 2}   # drift: degrees the walk turns left by itself per mm                       # learned drift correction, degrees; kept for the whole run
+        steer = {"bias": 0.0, "t": time.time(), "drift": 0.0, "pred": None, "seen_t": 0.0, "seen_d": None, "backs": 0, "patience": 2,
+                 "slide": args.slide, "tgain": 1.0, "turned": None, "row": 0, "frow": 0, "final": None}   # drift: degrees the walk turns left by itself per mm                       # learned drift correction, degrees; kept for the whole run
         moves, misses, sweep = 0, 0, 0
+
+        def finish(label, cover, miss):
+            say(f"{label}: last seen {steer['seen_d']:.0f} mm ahead of the lens; walking {cover} mm straight to stand over it" + (f" (item {abs(miss):.0f} mm {'right' if miss > 0 else 'left'} of the aim)" if miss is not None else ""))
+            board.move(f"W {cover}", 40)
+            with lock:
+                shared["target"] = None
+            if args.press:
+                say(f"over the {label}: pressing down")
+                board.move(f"B {args.press}", 25)
+            for cmd in [c.strip() for c in args.then.split(";") if c.strip()]:
+                board.move(cmd, 40)
+            say(f"DONE: stood over the {label}" + (" and pressed" if args.press else ""))
+
         while moves < args.max_moves:
             # ---- 1. standing still: find the item, face it roughly -------------------------------
             time.sleep(args.settle)
@@ -332,27 +355,42 @@ def main():
                 misses += 1
                 with lock:
                     shared["target"] = None
-                steer["pred"] = None
+                steer["pred"] = steer["turned"] = None
                 say(f"looking for {', '.join(sorted(want)) or 'any item'} ({misses})")
+                if steer["final"] is not None and misses >= 2:
+                    # Out of sight after the last small turn (by then the item is low in the picture and off to
+                    # one side): finish on the last reading.
+                    lab, cover = steer["final"]
+                    say("not in view after the last turn: finishing on the last reading")
+                    finish(lab, cover, None)
+                    if not args.dry:
+                        return
+                    time.sleep(4.0)
+                    moves, misses = 0, 0
+                    steer["final"], steer["frow"] = None, 0
+                    continue
                 if args.search and misses >= steer["patience"]:
-                    # Runs of 2026-12-14 evening: having lost an item it had just seen close by, it swept left and
-                    # right and walked 150 mm forward, past the item. An item seen in the last 45 s and within
-                    # 220 mm is still there, most likely under the bottom of the picture: back up and look.
+                    # An item seen in the last 45 s and within 220 mm is still there, most likely under the bottom
+                    # of the picture: back up and look.
                     ago = time.time() - steer["seen_t"]
                     if steer["seen_d"] is not None and ago < 45 and steer["seen_d"] < 220 and steer["backs"] < 2:
                         steer["backs"] += 1
                         say(f"lost it close in (about {steer['seen_d']:.0f} mm, {ago:.0f} s ago): backing up 50 mm to look again")
                         board.move("W -50", 30)
                     else:
-                        # left, back across to the right, back to the middle, then forward and again
-                        step = ("y30", "y-60", "y30", f"W {args.far_step}")[sweep % 4]
-                        if step.startswith("W") and ago < 90:
-                            step = "W -50"                            # seen not long ago: it is near, not further on
+                        # Paul 2026-12-14 after watching y30 / y-60 sweeps: "you turned way too far each way ...
+                        # turn little by little, and make sure to recheck for the airpod each time you turn a little".
+                        # So: a step back (an item at the feet is under the picture), then 15 degrees at a time,
+                        # 30 left, across to 30 right, back to the middle, one look after every turn.
+                        seq = ("W -50", "y15", "y15", "y-15", "y-15", "y-15", "y-15", "y15", "y15")
+                        step = seq[sweep % len(seq)]
+                        if step.startswith("W") and sweep and args.explore and ago >= 90:
+                            step = f"W {args.far_step}"                # only with --explore: on, to look further away
                         sweep += 1
                         board.move(step, 30)
                     moves += 1
                     misses = 0
-                    steer["patience"] = 2
+                    steer["patience"] = 1                             # while searching: one look between small turns
                 continue
             misses = 0
             label, xc, yb, box, n = got
@@ -361,65 +399,47 @@ def main():
             dist, off, centre = angles(xc, yb)
             steer["seen_t"], steer["seen_d"], steer["backs"], steer["patience"] = time.time(), dist, 0, 2
             low = yb / args.height
-            where = f"{label} {dist:.0f} mm ahead (bottom at {low:.0%} of the picture), {abs(off):.0f} deg {'right' if off > 0 else 'left'}"
+            side = dist * math.sin(math.radians(off)) + args.cam_side     # mm to the right of the body's centre line
+            where = f"{label} {dist:.0f} mm ahead (bottom at {low:.0%} of the picture), {abs(centre):.0f} deg {'right' if centre > 0 else 'left'} of the middle"
+            # What did the last move really do? Learned from each look, used in the next command.
+            if steer["turned"] is not None:
+                c0, asked = steer["turned"]
+                steer["turned"] = None
+                did = centre - c0                                     # a left turn of a degrees moves the item a degrees right
+                if not args.dry and abs(asked) >= 5 and abs(did) < 60:
+                    r = did / asked
+                    steer["tgain"] = max(0.4, min(3.0, steer["tgain"] * max(0.6, min(1.7, 1.0 / r if r > 0.25 else 1.7))))
+                    say(f"  the turn: asked {asked:+d} deg, got {did:+.0f}; asking {steer['tgain']:.2f} x from now on")
+            if steer["pred"] is not None:
+                side0, hop0 = steer["pred"]
+                steer["pred"] = None
+                went = side0 - side                                   # + = the robot went to the right
+                if not args.dry and abs(went) < 90:
+                    steer["slide"] = max(-0.5, min(0.6, steer["slide"] + args.hop_learn * (went / hop0 - steer["slide"])))
+                    say(f"  the walk: {went:+.0f} mm sideways in {hop0} mm (+ = right); expecting {steer['slide']:+.2f} mm per mm from now on")
             if yb >= args.height - 3:
                 say(f"{label} runs off the bottom of the picture: backing up to see all of it")
-                steer["pred"] = None
                 board.move("W -50", 30)
                 moves += 1
                 continue
             reason = "near"
-            if low < args.stop_line:
-                if abs(centre) > args.aim or abs(off) > 18.0:   # face it before walking: the detector only sees 26 deg either side of the lens
-                    say(where + ": turning to face it")
-                    steer["pred"] = None
-                    steer["patience"] = 4                             # after a turn: look twice as long before calling it lost
-                    board.move(f"y{round(-max(-args.max_turn, min(args.max_turn, centre if abs(centre) >= 12 else math.copysign(12, off))))}", 20)   # under 12 deg a turn in place does nothing
-                    moves += 1
-                    continue
-                if not measured and dist >= args.measure_from:
-                    # How far does a walk of a known length really carry it on this floor? Look, walk, look.
-                    measured = True
-                    say(where + f": walking {args.measure_step} mm to measure the floor grip")
-                    board.move(f"W {args.measure_step}", 30)
-                    moves += 1
-                    time.sleep(args.settle)
-                    again = look()
-                    if again:
-                        d2 = angles(again[1], again[2])[0]
-                        moved = dist - d2
-                        if 0.25 * args.measure_step <= moved <= 3.0 * args.measure_step:
-                            new = int(max(30, min(130, round(ground * moved / args.measure_step))))
-                            say(f"asked for {args.measure_step} mm, moved {moved:.0f} mm ({dist:.0f} -> {d2:.0f}): ground gain {ground}% -> {new}%")
-                            ground = new
-                            board.send(f"Y{ground}")
-                            board.read(0.3)
-                        else:
-                            say(f"floor grip reading not believable (moved {moved:.0f} mm): keeping ground gain {ground}%")
-                    else:
-                        say(f"lost the item after the measuring walk: keeping ground gain {ground}%")
-                    continue
+            if low < args.stop_line and steer["frow"] == 0:
+                # ---- 2a. step, look, step (Paul 2026-12-14): keep the item in the middle with small turns,
+                # walk a short way straight, stand still, look again.
+                if (abs(centre) > args.centre_tol and steer["row"] < 2) or abs(off) > 18.0:
+                    t = round(max(-args.max_turn, min(args.max_turn, -centre * steer["tgain"])))
+                    if t:
+                        say(where + f": turning {abs(t)} deg {'left' if t > 0 else 'right'} to put it in the middle")
+                        steer["turned"], steer["row"], steer["patience"] = (centre, t), steer["row"] + 1, 3
+                        board.move(f"y{t}", 20)
+                        moves += 1
+                        continue
+                steer["row"] = 0
                 if args.hop > 0:
-                    # ---- 2a. one short walk along the arc to the item, then stand still and look again ----
-                    ahead = dist * math.cos(math.radians(off)) + args.cam_fwd
-                    side = dist * math.sin(math.radians(off)) + args.cam_side   # + = right, from the body's centre line
-                    if steer["pred"] is not None:                         # did the last short walk do what was asked?
-                        pred, h_prev = steer["pred"]
-                        err = centre - pred                               # + = the robot turned further left than asked
-                        if abs(err) < 30:
-                            steer["drift"] = max(-0.3, min(0.3, steer["drift"] + args.hop_learn * err / h_prev))
-                        say(f"  item now {centre:+.0f} deg, expected {pred:+.0f}: correcting {steer['drift'] * 60:+.0f} deg per 60 mm for the walk's own turn (+ = it turns left)")
-                    half = math.atan2(side, ahead)
-                    chord = math.hypot(ahead, side)
-                    arc_len = chord * (half / math.sin(half)) if abs(half) > 1e-3 else chord
                     hop = int(max(25, min(args.hop, dist - args.hop_to)))
-                    want_c = -2.0 * math.degrees(half) * hop / arc_len    # this walk's share of the arc; board: + = left
-                    c = math.radians(want_c)
-                    a2, s2 = ahead - hop * math.cos(c / 2), side + hop * math.sin(c / 2)
-                    steer["pred"] = (math.degrees(math.atan2(s2, a2)) + want_c, hop)
-                    cmd_c = round(max(-40, min(40, want_c - steer["drift"] * hop)))
-                    say(where + f": walking {hop} mm" + (f", curving {abs(cmd_c)} deg {'left' if cmd_c > 0 else 'right'}" if cmd_c else ", straight"))
-                    board.move(f"W {hop} {cmd_c}" if cmd_c else f"W {hop}", 30)
+                    steer["pred"] = (side, hop)
+                    say(where + f": walking {hop} mm")
+                    board.move(f"W {hop}", 30)
                     steer["seen_d"] = dist - hop                      # where it should be now
                     moves += 1
                     continue
@@ -515,47 +535,30 @@ def main():
                     say(f"speed seen on the approach {seen_speed:.0f} mm/s (nominal {speed(args.speed):.0f})")
                 say(f"{label} was {ref_d:.0f} mm ahead {t_stop - ref_t:.1f} s before the stop, walked about {walked:.0f} mm since: now about {ref_d - walked:.0f} mm")
                 dist, centre = max(30.0, ref_d - walked), 0.0
-            # ---- 3. last look standing still, last small turn ------------------------------------
-            for _ in range(3):
-                time.sleep(args.settle)
-                got = look()
-                if not got:
-                    break                                             # not in view: keep the worked-out distance
-                label, xc, yb, box, n = got
-                with lock:
-                    shared["target"] = box
-                dist, off, centre = angles(xc, yb)
-                if abs(centre) <= args.arc_max:
-                    break                                             # small enough to take out in the blind walk's curve
-                say(f"{label} {dist:.0f} mm ahead, {abs(centre):.0f} deg {'right' if centre > 0 else 'left'}: turning to face it")
-                board.move(f"y{round(-centre)}", 20)
-                moves += 1
-            # ---- 4. walk blind until the pad is over it, press -----------------------------------
-            # Small turns in place do next to nothing (run of 2026-12-14: three 9-11 deg turns left it 9 deg off and
-            # the robot ended beside the item), so the leftover bearing is taken out by curving the blind walk:
-            # a circular arc from the pad to the item turns through twice the bearing of the item from the pad.
-            ahead = dist * math.cos(math.radians(off)) + args.item_depth / 2 + args.cam_fwd - args.pad_fwd
-            side = dist * math.sin(math.radians(off)) + args.cam_side  # + = right, from the body's centre line
-            aim = side - args.side_trim                               # where to steer for, so that the pad ends on the item
-            half = math.atan2(aim, ahead)
-            chord = math.hypot(ahead, aim)
-            cover = round(chord * (half / math.sin(half)) if abs(half) > 1e-3 else chord)
-            curve = round(max(-60, min(60, -2.0 * math.degrees(half) * args.arc_gain - steer["drift"] * cover)))   # board: + = left; less the walk's own turn
-            say(f"{label} {dist:.0f} mm ahead, {abs(side):.0f} mm to the {'right' if side > 0 else 'left'}: walking {cover} mm blind"
-                + (f", curving {abs(curve)} deg {'left' if curve > 0 else 'right'}" if curve else "") + " to stand over it")
-            board.move(f"W {cover} {curve}" if curve else f"W {cover}", 40)
-            with lock:
-                shared["target"] = None
-            if args.press:
-                say(f"over the {label}: pressing down")
-                board.move(f"B {args.press}", 25)
-            for cmd in [c.strip() for c in args.then.split(";") if c.strip()]:
-                board.move(cmd, 40)
-            say(f"DONE: stood over the {label}" + (" and pressed" if args.press else ""))
+            # ---- 3. close: the item is about to leave the bottom of the picture. The rest is walked without
+            # seeing it, and the walk slides sideways as it goes (learned above from the short walks; on
+            # 2026-12-14 two straight finishes ended 5 cm to the right). So first turn until the item sits where
+            # a straight walk that slides will end on it, checking with a look after each small turn.
+            side = dist * math.sin(math.radians(off)) + args.cam_side
+            ahead = dist * math.cos(math.radians(off)) + args.item_depth / 2 + args.cam_fwd - args.pad_fwd - args.finish_trim
+            want_side = steer["slide"] * ahead                        # + = right
+            err = math.degrees(math.atan2(side, ahead) - math.atan2(want_side, ahead))   # + = item too far right: turn right
+            steer["final"] = (label, round(ahead))
+            if abs(err) > args.final_tol and steer["frow"] < 3:
+                t = round(max(-args.max_turn, min(args.max_turn, -err * steer["tgain"])))
+                if t:
+                    say(f"{label} {dist:.0f} mm ahead, {side:+.0f} mm sideways; for the last walk it should be at {want_side:+.0f}: turning {abs(t)} deg {'left' if t > 0 else 'right'}")
+                    steer["turned"], steer["frow"], steer["patience"] = (centre, t), steer["frow"] + 1, 2
+                    board.move(f"y{t}", 20)
+                    moves += 1
+                    continue
+            # ---- 4. walk straight until the pad is over it, press -----------------------------------
+            finish(label, round(ahead), side - want_side)
             if not args.dry:
                 return
             time.sleep(4.0)                                           # dry run: show the result, then start over
             moves = 0
+            steer["final"], steer["frow"] = None, 0
         say("stopped: move limit reached")
 
     worker = threading.Thread(target=behave, daemon=True)
