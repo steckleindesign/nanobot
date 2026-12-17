@@ -1,0 +1,41 @@
+screen /dev/ttyACM0 38400
+
+A 2S1P pack (two high-drain 18650 cells in series) easily meets your 15-minute runtime goal while keeping your robot lightweight, and pairing it with a separate 3.3V regulator will protect your STM32G4 from motor-induced brownouts.
+
+Runtime & Capacity Check
+
+• Total energy available: Two quality 18650 cells (such as Samsung 25R at 2,500mAh or Molicel P28A at 2,800mAh) in a 2S1P setup provide roughly 18.5 to 20.7 Watt-hours (Wh) of energy.
+• Estimated runtime: Even if all 12 motors ran at 50% load continuously (6A at 6V = 36W), a 2S1P pack will run for 25 to 30 minutes. Under normal walking or driving loads, you will likely see 45+ minutes of runtime, giving you plenty of safety margin above your 15-minute target.
+
+Preventing STM32G4 Brownouts & Resets
+
+When 12 motors start up or reverse simultaneously, they create sudden voltage dips and electrical noise that can reset an STM32 microcontroller.
+• Separate the power rails: Never power your STM32G4 from the same 5V–6V buck converter feeding your motors. Run a second, tiny 3.3V linear regulator (LDO) or small 3.3V buck converter directly from the 2S battery output (after the BMS and fuse) exclusively for the STM32G4.
+• Add bulk capacitance: Solder a 470µF to 1000µF (16V or 25V) electrolytic capacitor across the input and output of your motor buck converter to absorb sudden motor current spikes.
+• Use the STM32G4's built-in ADC for active protection: Wire a simple two-resistor voltage divider from the battery positive lead to an analog pin on your STM32G4. Program the STM32 to monitor the voltage and put the motors to sleep if the pack drops below 6.6V (3.3V per cell), giving you a clean software shutoff well before the hardware BMS trips.
+
+Complete Safe Shopping & Wiring Checklist
+
+• Cells: 2x Molicel P28A or Samsung 25R (unprotected flat-top).
+• Holder: 1x 2-cell high-current leaf-spring holder (such as Keystone 1048) wired with 16AWG silicone wire and secured with a Velcro strap.
+• Protection: 1x 2S 15A or 20A BMS + 1x 15A inline blade fuse.
+• Motor Power: 1x 15A–20A DC-DC Buck Converter set to 5.5V or 6V (plus a 1000µF capacitor).
+• Logic Power: 1x dedicated 3.3V Buck Converter (or 3.3V LDO like an MCP1703) feeding the STM32G4.
+• Charger: 1x 2-bay smart bay charger (such as XTAR VC2SL or Nitecore UMS2) + a LiPo fireproof charging bag.
+
+
+Claude geometry recommendation
+Aluminum flat bar for shin -> where to but aluminum strip, or do we need to print?
+
+
+
+Boards:
+MG90 w/ wall power
+MG90 w/ 2S1P 18650
+N20 w/ wall power + 6x DRV8833
+N20 w/ 2S1P 18650 + 6x DRV8833
+
+
+
+
+
