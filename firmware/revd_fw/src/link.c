@@ -13,6 +13,14 @@
  * The Dynamixel bench driver (dxl.c, ~x) uses the same pins; its first use calls link_stop().
  *
  * Written 2026-12-12; NOT YET RUN AGAINST HARDWARE.
+ *
+ * Rev E with the sensor deck (builds with -DLINK_REPLY_ON_LIDAR_PIN, i.e. make ROBOT=reve), added 2026-12-17:
+ * the deck wires the Pi's TXD to PC11 as above, but the Pi's RXD is wired to the lidar's data line (deck JP1),
+ * not to PC10. That same line also reaches the MCU on PA10 (USART1_RX, ribbon pin 1). So in this build the
+ * board receives on USART3 as before and SENDS on PA10, using USART1 with its two pins swapped. PA10 is left
+ * as an input until "@nanobot" opens the link and goes back to an input on "@bye".
+ * THIS ONLY WORKS WITH NO LIDAR PLUGGED INTO DECK J3: a lidar drives the same line. Before a lidar goes on, the
+ * replies have to move (deck J6 pin 15 = PC10, or SPI) and this build option has to go.
  */
 #include "board.h"
 #include <string.h>
@@ -27,6 +35,33 @@ static volatile uint8_t  up, is_open, greet, hold;
 static volatile uint32_t n_rx, n_err, n_lost;
 static char    word[10];          /* the line being received while shut, or a possible "@bye" while open */
 static uint8_t word_n, word_bad;
+
+#ifdef LINK_REPLY_ON_LIDAR_PIN
+#define TXU USART1                /* the USART that sends: USART1 with TX and RX swapped, on PA10 */
+static void reply_pin(uint8_t on)
+{
+  GPIO_InitTypeDef g = { 0 };
+  g.Pin = GPIO_PIN_10; g.Pull = GPIO_PULLUP; g.Speed = GPIO_SPEED_FREQ_LOW;
+  if (on)
+  {
+    USART1->CR1 = 0;
+    USART1->CR2 = USART_CR2_SWAP;                 /* must be set while the USART is off */
+    USART1->CR3 = 0;
+    USART1->BRR = (HAL_RCC_GetPCLK2Freq() + LINK_BAUD / 2U) / LINK_BAUD;
+    USART1->CR1 = USART_CR1_UE | USART_CR1_TE;
+    g.Mode = GPIO_MODE_AF_PP; g.Alternate = GPIO_AF7_USART1;
+  }
+  else
+  {
+    USART1->CR1 = 0;
+    g.Mode = GPIO_MODE_INPUT;
+  }
+  HAL_GPIO_Init(GPIOA, &g);
+}
+#else
+#define TXU USART3
+static void reply_pin(uint8_t on) { (void)on; }
+#endif
 
 void link_init(void)
 {
@@ -44,6 +79,13 @@ void link_init(void)
   USART3->CR1 = USART_CR1_UE | USART_CR1_TE | USART_CR1_RE | USART_CR1_RXNEIE;
   rx_w = rx_r = tx_w = tx_r = 0;
   is_open = greet = hold = 0; word_n = word_bad = 0;
+#ifdef LINK_REPLY_ON_LIDAR_PIN
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+  __HAL_RCC_USART1_CLK_ENABLE();
+  reply_pin(0);
+  HAL_NVIC_SetPriority(USART1_IRQn, 3, 0);        /* same priority as USART3: the two handlers never interrupt each other */
+  HAL_NVIC_EnableIRQ(USART1_IRQn);
+#endif
   HAL_NVIC_SetPriority(USART3_IRQn, 3, 0);
   HAL_NVIC_EnableIRQ(USART3_IRQn);
   up = 1;
@@ -55,6 +97,7 @@ void link_stop(void)
   HAL_NVIC_DisableIRQ(USART3_IRQn);
   USART3->CR1 = 0;
   up = is_open = 0;
+  reply_pin(0);
 }
 
 static void rx_push(uint8_t b)
@@ -73,7 +116,7 @@ static void rx_byte(uint8_t b)
   {
     if (eol)
     {
-      if (!word_bad && word_n == 8 && !memcmp(word, "@nanobot", 8)) { is_open = 1; greet = 1; }
+      if (!word_bad && word_n == 8 && !memcmp(word, "@nanobot", 8)) { reply_pin(1); is_open = 1; greet = 1; }
       word_n = word_bad = 0;
     }
     else if (word_n < sizeof word) word[word_n++] = (char)b;
@@ -85,7 +128,11 @@ static void rx_byte(uint8_t b)
   /* inside a line that began with '@' */
   if (eol)
   {
+#ifdef LINK_REPLY_ON_LIDAR_PIN
+    if (word_n == 4 && !memcmp(word, "@bye", 4)) { is_open = 0; tx_r = tx_w; reply_pin(0); }   /* drop what is queued: the pin stops sending now */
+#else
     if (word_n == 4 && !memcmp(word, "@bye", 4)) is_open = 0;
+#endif
     else { for (uint8_t i = 0; i < word_n; i++) rx_push((uint8_t)word[i]); rx_push(b); }
     word_n = 0;
     return;
@@ -108,12 +155,25 @@ void USART3_IRQHandler(void)
     if (isr & (USART_ISR_FE | USART_ISR_NE)) { if (isr & USART_ISR_RXNE) (void)USART3->RDR; isr &= ~USART_ISR_RXNE; }
   }
   if (isr & USART_ISR_RXNE) { uint8_t b = (uint8_t)USART3->RDR; n_rx++; rx_byte(b); }
+#ifndef LINK_REPLY_ON_LIDAR_PIN
   if ((USART3->CR1 & USART_CR1_TXEIE) && (isr & USART_ISR_TXE))
   {
     if (tx_r != tx_w) { USART3->TDR = tx_ring[tx_r]; tx_r = (uint16_t)((tx_r + 1U) % TX_N); }
     else USART3->CR1 &= ~USART_CR1_TXEIE;
   }
+#endif
 }
+
+#ifdef LINK_REPLY_ON_LIDAR_PIN
+void USART1_IRQHandler(void)
+{
+  if ((USART1->CR1 & USART_CR1_TXEIE) && (USART1->ISR & USART_ISR_TXE))
+  {
+    if (tx_r != tx_w) { USART1->TDR = tx_ring[tx_r]; tx_r = (uint16_t)((tx_r + 1U) % TX_N); }
+    else USART1->CR1 &= ~USART_CR1_TXEIE;
+  }
+}
+#endif
 
 /* Queue text for the link. Never blocks: what does not fit is dropped and counted. */
 void link_write(const char *s, uint32_t n)
@@ -126,7 +186,7 @@ void link_write(const char *s, uint32_t n)
     tx_ring[tx_w] = (uint8_t)*s++;
     tx_w = nx;
   }
-  USART3->CR1 |= USART_CR1_TXEIE;
+  TXU->CR1 |= USART_CR1_TXEIE;
 }
 
 /* Next character received over the link, or -1. */
