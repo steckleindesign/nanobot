@@ -38,6 +38,7 @@ case $said in
     ;;
 esac
 M=/home/pstecklein/models/v2b
+FLIP=""                # "--flip" if the camera is mounted upside down. Upright since the new camera frame (2026-12-16).
 # keep the Pi's copy of the program the same as the repo's (a second: the file is small)
 scp -q -i ~/.ssh/aicamera_ed25519 -o HostKeyAlias=aicamera.local "$here/vision/pi_seek.py" pstecklein@192.168.69.50:seek.py || { echo "cannot reach the Pi: is the robot on?"; exit 1; }
 exec ssh -t -i ~/.ssh/aicamera_ed25519 -o HostKeyAlias=aicamera.local pstecklein@192.168.69.50 "
@@ -48,9 +49,9 @@ for p in \$(pgrep -x python3); do
   if tr '\\0' ' ' < /proc/\$p/cmdline | grep -q -e 'stream_v1[.]py' -e 'seek[.]py' -e 'board[.]py'; then kill \$p; fi
 done
 sleep 2
-python3 -u seek.py --flip --crop --model $M/network.rpk --labels $M/labels.txt --want '$item' --search --press '10 250' --max-moves 40 $go $* 2>&1 | tee seek.log
+python3 -u seek.py $FLIP --crop --model $M/network.rpk --labels $M/labels.txt --want '$item' --search --press '10 250' --max-moves 40 $go $* 2>&1 | tee seek.log
 sleep 1
-setsid nohup python3 stream_v1.py --flip --crop --model $M/network.rpk --labels $M/labels.txt --threshold 0.25 > stream.log 2>&1 < /dev/null &
+setsid nohup python3 stream_v1.py $FLIP --crop --model $M/network.rpk --labels $M/labels.txt --threshold 0.25 > stream.log 2>&1 < /dev/null &
 sleep 1
 echo 'run ended; live stream restarted'
 "

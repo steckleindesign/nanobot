@@ -1,6 +1,7 @@
 # nanobot rev D firmware. Two robots share this board and everything here except the walking code:
 #   ROBOT=mg90s  the original robot: MG90S servos, horn-to-horn legs      (src/app_mg90s.c)
 #   ROBOT=mg92b  the new robot: MG92B servos, printed femur plates        (src/app.c)
+#   ROBOT=center assembly aid for any board: every servo header at 1500 us (src/app_center.c)
 # make ROBOT=mg90s         build
 # make ROBOT=mg90s update  build and upload over USB, no buttons (running firmware reboots itself)
 # make ROBOT=mg90s flash   build and upload over USB after BOOT + RST
@@ -8,6 +9,7 @@
 ROBOT ?=
 APP_mg90s := src/app_mg90s.c
 APP_mg92b := src/app.c
+APP_center := src/app_center.c
 ifeq ($(APP_$(ROBOT)),)
 $(error say which robot: make ROBOT=mg90s (original, MG90S) or make ROBOT=mg92b (new, MG92B))
 endif
@@ -21,7 +23,7 @@ USBD := vendor/stm32_mw_usb_device
 HALSRC := $(addprefix $(HAL)/Src/stm32g4xx_, hal.c hal_cortex.c hal_rcc.c hal_rcc_ex.c hal_gpio.c hal_pwr.c hal_pwr_ex.c \
           hal_flash.c hal_flash_ex.c hal_pcd.c hal_pcd_ex.c ll_usb.c hal_tim.c hal_tim_ex.c hal_i2c.c hal_i2c_ex.c \
           hal_uart.c hal_uart_ex.c hal_dma.c hal_exti.c)
-SRC := $(filter-out $(APP_mg90s) $(APP_mg92b),$(wildcard src/*.c)) $(APP_$(ROBOT)) src/startup_stm32g474xx.s $(HALSRC) \
+SRC := $(filter-out $(APP_mg90s) $(APP_mg92b) $(APP_center),$(wildcard src/*.c)) $(APP_$(ROBOT)) src/startup_stm32g474xx.s $(HALSRC) \
        $(USBD)/Core/Src/usbd_core.c $(USBD)/Core/Src/usbd_ctlreq.c $(USBD)/Core/Src/usbd_ioreq.c $(USBD)/Class/CDC/Src/usbd_cdc.c
 INC := -Iinc -I$(HAL)/Inc -Ivendor/cmsis_device_g4/Include -I../nbfirmware/Drivers/CMSIS/Include \
        -I$(USBD)/Core/Inc -I$(USBD)/Class/CDC/Inc
