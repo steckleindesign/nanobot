@@ -53,6 +53,10 @@ class Board:
 
     def __init__(self, port, dry):
         self.dry, self.fd = dry, None
+        # Where the robot is, reckoned from the moves sent (no sensor): mm ahead and to the left of where the run
+        # started, and degrees turned left since then. Only W and y moves are counted; a walk steered by T is not
+        # measured, so it marks the reckoning as unknown.
+        self.x, self.y, self.th, self.known = 0.0, 0.0, 0.0, True
         if dry:
             return
         self.fd = os.open(port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
@@ -99,16 +103,43 @@ class Board:
                 return True
         return False
 
+    def reckon(self, line):
+        """Add a finished move to the position: 'W <mm> [deg]' (walk, turning deg left on the way) or 'y<deg>'."""
+        try:
+            if line.startswith("W "):
+                p = line.split()
+                d, turn = float(p[1]), float(p[2]) if len(p) > 2 else 0.0
+                mid = math.radians(self.th + turn / 2)
+                self.x, self.y, self.th = self.x + d * math.cos(mid), self.y + d * math.sin(mid), self.th + turn
+            elif line.startswith("y"):
+                self.th += float(line[1:])
+            elif line.startswith("T "):
+                self.known = False
+        except (ValueError, IndexError):
+            pass
+
+    def way_back(self, extra=0.0):
+        """(turn, mm) that bring the robot back to where the run started, walking BACKWARDS in one straight line:
+        first turn `turn` degrees left on the spot so its tail points at the start, then walk `mm` back."""
+        far = math.hypot(self.x, self.y)
+        if far < 1.0:
+            return 0, 0
+        turn = math.degrees(math.atan2(-self.y, -self.x)) - (self.th + 180.0)      # travel direction walking backwards = heading + 180
+        turn = (turn + 180.0) % 360.0 - 180.0
+        return round(turn), round(far + extra)
+
     def move(self, line, timeout):
         """Send a move and wait until the board says it is done (or the time runs out)."""
         self.send(line)
         if self.dry:
             time.sleep(1.0)
+            self.reckon(line)
             return True
         end, text = time.time() + timeout, ""
         while time.time() < end:
             text += self.read(0.2)
             if "done" in text:
+                self.reckon(line)
                 return True
         print(f"  no 'done' from the board within {timeout:.0f} s; stopping the walk", flush=True)
         self.send("z")
@@ -144,6 +175,8 @@ def main():
     ap.add_argument("--slide", type=float, default=0.25, help="starting guess: mm the robot goes to its right for each mm it walks forward "
                     "(2026-12-14, rug: a 222 mm finish ended about 65 mm right of its aim, and 60 mm walks moved the item about 4 deg left at 250-300 mm)")
     ap.add_argument("--hop-learn", type=float, default=0.5, help="how much of each short walk's bearing error goes into the drift correction")
+    ap.add_argument("--fps", type=float, default=0.0, help="pictures a second (0 = the model's own rate, 30). Fewer lets the automatic exposure run longer: "
+                    "10 gives up to 100 ms, three times the light of 30, for dark places such as under a couch after sunset")
     ap.add_argument("--exposure-ms", type=float, default=0.0, help="fix the exposure time (0 = automatic). Short = sharp pictures while walking: "
                     "on 2026-12-14 the automatic exposure blurred most frames of a walk and the item was found in 1 of 7")
     ap.add_argument("--look", type=float, default=1.0, help="seconds to watch before each move")
@@ -151,6 +184,10 @@ def main():
     ap.add_argument("--min-seen", type=int, default=3, help="pictures the item must show in during one look")
     ap.add_argument("--aim", type=float, default=7.0, help="degrees off-centre that is close enough to walk when far")
     ap.add_argument("--aim-near", type=float, default=3.0, help="degrees off-centre allowed at the last look")
+    ap.add_argument("--turn-lost-right", type=float, default=0.0, help="degrees a right turn comes out short, whatever its size (0 = use the learned gain)")
+    ap.add_argument("--turn-lost-left", type=float, default=0.0, help="the same for a left turn")
+    ap.add_argument("--max-range", type=float, default=0.0, help="ignore sightings further than this many mm ahead by the floor model (0 = no limit). "
+                    "Run of 2026-12-18 19:40: boxes at 50-59%% of the picture height (1.2 m to 'beyond the horizon') were chased across the room")
     ap.add_argument("--max-turn", type=float, default=35.0, help="largest single turn, degrees")
     ap.add_argument("--cam-height", type=float, default=70.0, help="lens above the floor at the walking stance, mm (Paul measured about 80 at h45; 70 at the h35 default; tune with --dry and a ruler)")
     ap.add_argument("--cam-tilt", type=float, default=26.7, help="camera's downward tilt, degrees (fitted to Paul's ruler readings 2026-12-14)")
@@ -184,7 +221,15 @@ def main():
     ap.add_argument("--search-step", type=int, default=80, help="mm to walk forward after each search sweep that found nothing (the first sweep steps back 50 instead)")
     ap.add_argument("--search", action="store_true", help="when nothing is in view: turn left and right, then walk on")
     ap.add_argument("--max-moves", type=int, default=40)
-    ap.add_argument("--then", default="", help="board commands to send after arriving (and pressing), separated by ';'")
+    ap.add_argument("--look-h", type=int, default=0, help="body height (the board's h, mm) to set after --start, before the first look; 0 = leave it. "
+                    "Use with --finish-h, which leaves the robot higher at the end of a run")
+    ap.add_argument("--finish-h", type=int, default=0, help="body height (the board's h, mm) for the last, unseen walk, the press and the way back; "
+                    "0 = no change. Give --look-h too, so the next run starts at the normal height again")
+    ap.add_argument("--back", action="store_true", help="after the press walk BACKWARDS in one straight line to where the run started (reckoned from the moves sent, "
+                    "not measured), then do --then")
+    ap.add_argument("--back-extra", type=float, default=0.0, help="mm added to the walk back, e.g. to come clear of the couch edge")
+    ap.add_argument("--back-tol", type=float, default=4.0, help="degrees the tail may point off the start before the walk back; more than this is turned out first")
+    ap.add_argument("--then", default="", help="board commands to send after arriving, pressing and walking back, separated by ';'")
     args = ap.parse_args()
     want = {w for w in args.want.split(",") if w}
     focal = FOCAL_PX_AT_1280 * args.width / 1280.0
@@ -213,12 +258,12 @@ def main():
     picam2 = Picamera2(imx500.camera_num)
     config = picam2.create_video_configuration(
         main={"size": (args.width, args.height)},
-        controls={"FrameRate": intrinsics.inference_rate},
+        controls={"FrameRate": args.fps or intrinsics.inference_rate},
         transform=transform,
     )
 
     lock = threading.Lock()
-    shared = {"last": [], "sightings": [], "target": None, "status": "starting", "rec": None, "saved": 0.0, "n": 0}
+    shared = {"last": [], "sightings": [], "scores": [], "target": None, "status": "starting", "rec": None, "saved": 0.0, "n": 0}
     frames_dir = os.path.expanduser("~/seek_frames")
     os.makedirs(frames_dir, exist_ok=True)
     for f in os.listdir(frames_dir):
@@ -233,9 +278,14 @@ def main():
             if found_all is not None and shared["rec"] is not None:
                 best = max((d for d in found_all if not want or d[0] in want), key=lambda d: d[1], default=None)
                 shared["rec"].append((time.time(), best))
+            if found_all is not None:                                 # every answer from the camera, for the "looking" line
+                shared["scores"].append((time.time(), max((d[1] for d in found_all if not want or d[0] in want), default=0.0)))
+                del shared["scores"][:-200]
             if found is not None:
                 shared["last"] = found
                 mine = [d for d in found if not want or d[0] in want]
+                if args.max_range:                                    # a box whose bottom is near or above the horizon is not on the floor nearby
+                    mine = [d for d in mine if ahead_mm(d[2][1] + d[2][3]) <= args.max_range]
                 if mine:
                     shared["sightings"].append((time.time(),) + tuple(max(mine, key=lambda d: d[1])))
                     del shared["sightings"][:-200]
@@ -303,6 +353,17 @@ def main():
         time.sleep(args.look)
         return recent(args.look)
 
+    def turn_cmd(wanted, gain):
+        """Degrees to send for a turn of `wanted` degrees (+ = left). With --turn-lost the robot's turns are modelled
+        as 'what is asked, less a fixed loss' (rev E, 2026-12-18: right turns of 8..32 asked came out 4..26, about
+        5.5 short whatever the size; left turns came out as asked), and the learned gain is not used."""
+        if args.turn_lost_right or args.turn_lost_left:
+            lost = args.turn_lost_left if wanted > 0 else args.turn_lost_right
+            t = wanted + math.copysign(lost, wanted) if abs(wanted) >= 1.0 else 0.0
+        else:
+            t = wanted * gain
+        return round(max(-args.max_turn, min(args.max_turn, t)))
+
     def angles(xc, yb):
         """(mm ahead of the lens, degrees off the lens axis, degrees off seen from the body centre); + = right."""
         dist = ahead_mm(yb)
@@ -325,6 +386,8 @@ def main():
             else:
                 board.send(cmd)
                 board.read(0.3)
+        if args.look_h:
+            board.move(f"h{args.look_h}", 10)                         # the height the camera figures are for (a run with --finish-h leaves it higher)
         ground = args.ground                                          # share of a commanded walk the robot really covers, %
         board.send(f"Y{ground}")
         board.read(0.3)
@@ -349,12 +412,30 @@ def main():
 
         def finish(label, cover, miss):
             say(f"{label}: last seen {steer['seen_d']:.0f} mm ahead of the lens; walking {cover} mm straight to stand over it" + (f" (item {abs(miss):.0f} mm {'right' if miss > 0 else 'left'} of the aim)" if miss is not None else ""))
+            if args.finish_h:
+                # Paul 2026-12-18: walk the last stretch higher, so hips and legs clear the item (a hip nudged the
+                # AirPod in run 5). Only after the last look: the camera figures are for the normal height.
+                board.move(f"h{args.finish_h}", 10)
             board.move(f"W {cover}", 40)
             with lock:
                 shared["target"] = None
             if args.press:
                 say(f"over the {label}: pressing down")
                 board.move(f"B {args.press}", 25)
+            if args.back:
+                # Paul 2026-12-18: not the same steps in reverse ("it may look weird") but one straight line back to
+                # where it started, "it doesn't need to be exact". Backwards, so there is no turning round under
+                # the couch; the small turn first points the tail at the start.
+                turn, far = board.way_back(args.back_extra)
+                if not board.known:
+                    say("walking back: not possible, part of the way here was steered by the camera and was not measured")
+                elif far < 30:
+                    say("walking back: already at the start")
+                else:
+                    say(f"walking back: the start is {far} mm behind" + (f", after a turn of {abs(turn)} deg {'left' if turn > 0 else 'right'}" if abs(turn) >= args.back_tol else ", straight"))
+                    if abs(turn) >= args.back_tol:
+                        board.move(f"y{turn}", 30)
+                    board.move(f"W {-far}", 60 + far / 3.0)
             for cmd in [c.strip() for c in args.then.split(";") if c.strip()]:
                 board.move(cmd, 40)
             say(f"DONE: stood over the {label}" + (" and pressed" if args.press else ""))
@@ -368,7 +449,12 @@ def main():
                 with lock:
                     shared["target"] = None
                 steer["pred"] = steer["turned"] = None
-                say(f"looking for {', '.join(sorted(want)) or 'any item'} ({misses})")
+                with lock:
+                    sc = sorted(s for ts, s in shared["scores"] if ts >= time.time() - args.look)
+                    n_ok = sum(1 for s in sc if s >= args.threshold)
+                why = (f": {len(sc)} answers from the camera in the look, {n_ok} at {args.threshold:.0%} or more (need {args.min_seen}); "
+                       f"scores middle {sc[len(sc) // 2]:.0%}, best {sc[-1]:.0%}") if sc else ": no answers from the camera in the look"
+                say(f"looking for {', '.join(sorted(want)) or 'any item'} ({misses})" + why)
                 if steer["final"] is not None and misses >= 2:
                     # Out of sight after the last small turn (by then the item is low in the picture and off to
                     # one side): finish on the last reading.
@@ -428,14 +514,17 @@ def main():
                 did = centre - c0                                     # a left turn of a degrees moves the item a degrees right
                 if not args.dry and abs(asked) >= 5 and abs(did) < 60:
                     r = did / asked
-                    steer["tgain"] = max(0.4, min(3.0, steer["tgain"] * max(0.6, min(1.7, 1.0 / r if r > 0.25 else 1.7))))
+                    # `asked` is what was sent, gain included, so the gain to use is 1/r itself. Multiplying the old gain
+                    # by 1/r ran away (2026-12-18 17:20, rev E turns 0.7 of what is asked: 1.23, 2.0, 3.0 and the last
+                    # aiming turns overshot three times). Half-way to each new reading, and never far from 1.
+                    steer["tgain"] = max(0.6, min(1.8, 0.5 * steer["tgain"] + 0.5 * (1.0 / r if r > 0.4 else 1.8)))
                     say(f"  the turn: asked {asked:+d} deg, got {did:+.0f}; asking {steer['tgain']:.2f} x from now on")
             if steer["pred"] is not None:
                 side0, hop0 = steer["pred"]
                 steer["pred"] = None
                 went = side0 - side                                   # + = the robot went to the right
-                if not args.dry and abs(went) < 90:
-                    steer["slide"] = max(-0.5, min(0.6, steer["slide"] + args.hop_learn * (went / hop0 - steer["slide"])))
+                if not args.dry and abs(went) < 90 and hop0 >= 40:    # a short walk says little (29 mm moved the figure from -0.24 to -0.08)
+                    steer["slide"] = max(-0.5, min(0.6, steer["slide"] + args.hop_learn * min(1.0, hop0 / 60.0) * (went / hop0 - steer["slide"])))
                     say(f"  the walk: {went:+.0f} mm sideways in {hop0} mm (+ = right); expecting {steer['slide']:+.2f} mm per mm from now on")
             if yb >= args.height - 3:
                 say(f"{label} runs off the bottom of the picture: backing up to see all of it")
@@ -447,7 +536,7 @@ def main():
                 # ---- 2a. step, look, step (Paul 2026-12-14): keep the item in the middle with small turns,
                 # walk a short way straight, stand still, look again.
                 if (abs(centre) > args.centre_tol and steer["row"] < 2) or abs(off) > 18.0:
-                    t = round(max(-args.max_turn, min(args.max_turn, -centre * steer["tgain"])))
+                    t = turn_cmd(-centre, steer["tgain"])
                     if t:
                         say(where + f": turning {abs(t)} deg {'left' if t > 0 else 'right'} to put it in the middle")
                         steer["turned"], steer["row"], steer["patience"] = (centre, t), steer["row"] + 1, 3
@@ -561,11 +650,11 @@ def main():
             # a straight walk that slides will end on it, checking with a look after each small turn.
             side = dist * math.sin(math.radians(off)) + args.cam_side
             ahead = dist * math.cos(math.radians(off)) + args.item_depth / 2 + args.cam_fwd - args.pad_fwd - args.finish_trim
-            want_side = steer["slide"] * ahead                        # + = right
+            want_side = steer["slide"] * ahead + args.side_trim       # + = right
             err = math.degrees(math.atan2(side, ahead) - math.atan2(want_side, ahead))   # + = item too far right: turn right
             steer["final"] = (label, round(ahead))
             if abs(err) > args.final_tol and steer["frow"] < 3:
-                t = round(max(-args.max_turn, min(args.max_turn, -err * steer["tgain"])))
+                t = turn_cmd(-err, steer["tgain"])
                 if t:
                     say(f"{label} {dist:.0f} mm ahead, {side:+.0f} mm sideways; for the last walk it should be at {want_side:+.0f}: turning {abs(t)} deg {'left' if t > 0 else 'right'}")
                     steer["turned"], steer["frow"], steer["patience"] = (centre, t), steer["frow"] + 1, 2

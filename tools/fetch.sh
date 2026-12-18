@@ -37,11 +37,12 @@ case $said in
     echo "item: $item"
     ;;
 esac
-M=/home/pstecklein/models/v2b
+M=${NANOBOT_MODEL:-/home/pstecklein/models/v2b}    # the detector: the general one unless told otherwise (tools/fetche.sh sets the under-couch AirPod model)
+PI=${NANOBOT_PI:-192.168.69.50}      # which robot's Pi: the rev D robot unless told otherwise (tools/fetche.sh sets the rev E one)
 FLIP=""                # "--flip" if the camera is mounted upside down. Upright since the new camera frame (2026-12-16).
 # keep the Pi's copy of the program the same as the repo's (a second: the file is small)
-scp -q -i ~/.ssh/aicamera_ed25519 -o HostKeyAlias=aicamera.local "$here/vision/pi_seek.py" pstecklein@192.168.69.50:seek.py || { echo "cannot reach the Pi: is the robot on?"; exit 1; }
-exec ssh -t -i ~/.ssh/aicamera_ed25519 -o HostKeyAlias=aicamera.local pstecklein@192.168.69.50 "
+scp -q -i ~/.ssh/aicamera_ed25519 -o HostKeyAlias=aicamera.local "$here/vision/pi_seek.py" pstecklein@$PI:seek.py || { echo "cannot reach the Pi: is the robot on?"; exit 1; }
+exec ssh -t -i ~/.ssh/aicamera_ed25519 -o HostKeyAlias=aicamera.local pstecklein@$PI "
 trap : INT
 cd ~ || exit 1
 # stop by process id: only programs named exactly python3 are looked at, so this shell is never matched
@@ -49,7 +50,7 @@ for p in \$(pgrep -x python3); do
   if tr '\\0' ' ' < /proc/\$p/cmdline | grep -q -e 'stream_v1[.]py' -e 'seek[.]py' -e 'board[.]py'; then kill \$p; fi
 done
 sleep 2
-python3 -u seek.py $FLIP --crop --model $M/network.rpk --labels $M/labels.txt --want '$item' --search --press '10 250' --max-moves 40 $go $* 2>&1 | tee seek.log
+python3 -u seek.py $FLIP --crop --model $M/network.rpk --labels $M/labels.txt --want '$item' --search --press '10 250' --max-moves 40 $go $NANOBOT_ARGS $* 2>&1 | tee seek.log
 sleep 1
 setsid nohup python3 stream_v1.py $FLIP --crop --model $M/network.rpk --labels $M/labels.txt --threshold 0.25 > stream.log 2>&1 < /dev/null &
 sleep 1
