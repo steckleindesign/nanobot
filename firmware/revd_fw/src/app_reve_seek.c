@@ -429,6 +429,42 @@ static uint32_t track_tick = 0;              /* when the last T arrived */
  * and Paul's verdict was "it just cannot walk when you control it" (2026-12-14). Whole cycles walk like w7. */
 static uint8_t  track_pend = 0;
 static float    track_pend_sx = 0.0f, track_pend_sth = 0.0f;
+/* Continuous walk (K1; Paul 2026-12-18: "the walking needs to be more smooth and continuous, not just discrete
+ * powerful steps but fast steps"). The body moves at a steady speed the whole time and the legs swing one after
+ * another without the body ever waiting for them: no lean-then-step. Per cycle each foot is on the ground for
+ * (100 - GLIDE_SWING_PCT)% of the time moving steadily backwards under the body, and swings forward in the rest.
+ * Order as in the stepping walk (back leg then front leg of one side, then the other side), the two legs of a side
+ * close together, so that between the sides all four feet are down while the weight crosses over. The balance
+ * shift is the stepping walk's (drive_balance) made continuous: the body is kept glide_margin_mm inside the three
+ * feet that are down, and starts moving there shortly before a leg lifts. Used for walking forward and back,
+ * steered or straight; turning on the spot and sidestepping stay on the stepping walk (their balance needs
+ * shifts too large and too quick; see TEAM.md 2026-12-18). */
+#ifndef GLIDE_SWING_PCT
+#define GLIDE_SWING_PCT      15              /* share of the cycle a foot is in the air */
+#endif
+#ifndef GLIDE_PAIR
+#define GLIDE_PAIR           0.65f           /* the two legs of a side swing this far either side of the pair's middle, in swing times (0.5 = back to back) */
+#endif
+#ifndef GLIDE_LEAD
+#define GLIDE_LEAD           0.06f           /* the balance shift starts this share of a cycle before a leg lifts */
+#endif
+#define GLIDE_UP             0.25f           /* share of the swing in which the foot is asked up to full height */
+#define GLIDE_DOWN           0.30f           /* ... and the share at the end in which it comes down */
+#define GLIDE_RAMP_MS        150.0f          /* a full stride of command change is spread over this long */
+#ifndef GLIDE_SHIFT_MS
+#define GLIDE_SHIFT_MS       40.0f           /* smoothing of the balance shift */
+#endif
+static uint8_t  glide_sel       = 0;         /* K1: forward/back walking uses the continuous walk; K0: the stepping walk */
+static uint32_t glide_cycle_ms  = 1400;      /* one full cycle (all four legs); a swing is 15% of it (210 ms). 1200 was the first try: feet barely left the ground */
+static float    glide_margin_mm = 8.0f;      /* simulated at r60, cycle 1200: 12 = steadiest on its feet but the body speed pulses 19..136 mm/s around 55; 8 = 21..95; 4 = 43..57 (nearly even) with only 3 mm of margin */
+static float    glide_lift_mm   = 24.0f;     /* a swing lasts 15% of the cycle (180 ms at 1200): 15 mm keeps the joints near what an MG90S can follow (about 600 deg/s) */
+static uint8_t  glide_on = 0, glide_rev = 0, glide_ph_ok = 0, glide_air[LEG_COUNT];
+static float    glide_ph = 0.75f;            /* 0..1 through the cycle; kept across a stop so the next walk carries on */
+static float    glide_c[3];                  /* command in effect (smoothed): sx, sy, sth */
+static float    glide_from[LEG_COUNT][2], glide_lift_now = 0.0f;
+static vec3_t   glide_pre_from[LEG_COUNT];   /* feet not at the stance when the walk was asked for: where they were */
+static uint32_t glide_pre_t0 = 0, glide_pre_ms = 0;   /* ... and the eased move to the stance that comes first (0 = none) */
+static uint32_t glide_last = 0;
 static uint8_t drive_mode  = 0;              /* single-key piloting: every received char is a drive key */
 static uint32_t rx_last    = 0, rx_gap = 0;  /* tick of the previous received char, and the gap before the current one */
 #define BT_BAUD 9600                         /* HM-10 factory default; AT+BAUD2 on the module = 38400 */
@@ -488,6 +524,9 @@ static float    drive_max_swing(float sx, float sy, float sth);
 static void     drive_balance(uint8_t sw);
 static int      drive_next(void);
 static void     drive_start(float goal_cycles);
+static int      glide_suits(float sx, float sy, float sth);
+static int      glide_start(float goal_cycles);
+static void     glide_tick(void);
 static void     drive_set(float sx, float sy, float sth, const char *label);
 static void     drive_path(float dist_mm, float turn_deg);
 static void     drive_help(void);
@@ -842,6 +881,8 @@ static void motion_stop(void)
   move_active = 0;
   act_active  = 0;
   act_next    = NULL;
+  glide_on    = 0;
+  glide_ph_ok = 0;
   demo_active = 0;
   track_on    = 0;
   track_pend  = 0;
@@ -1041,6 +1082,7 @@ static void act_start(void)
 
 static void act_tick(void)
 {
+  if (glide_on) { glide_tick(); return; }
   if (!act_active) return;
   uint32_t now = HAL_GetTick();
   if ((now - act_last) < MOVE_TICK_MS) return;
@@ -1321,11 +1363,279 @@ static int drive_parked(void)
   return there && off;
 }
 
+/* ---- Continuous walk -------------------------------------------------------- */
+/* The continuous walk is used when the command is mostly forward or back. */
+static int glide_suits(float sx, float sy, float sth)
+{
+  float m = drive_max_swing(sx, sy, sth);
+  return m > 0.01f && fabsf(sx) >= 0.5f * m && fabsf(sy) <= 0.2f * m;
+}
+
+/* Phase at which leg l lifts. Pairs: left side around phase 0, right side around 0.5. */
+static float glide_lift_at(uint8_t l)
+{
+  float sig = (float)GLIDE_SWING_PCT / 100.0f, c = GLIDE_PAIR * sig;
+  int   left = (l == LEG_FL || l == LEG_BL), front = (l == LEG_FL || l == LEG_FR);
+  int   first = glide_rev ? front : !front;               /* the trailing leg of the side goes first */
+  float a = (left ? 0.0f : 0.5f) + (first ? -c : c) - sig / 2.0f;
+  return a < 0.0f ? a + 1.0f : a;
+}
+
+static void glide_finish(void)
+{
+  glide_on = 0; glide_ph_ok = 1;
+  act_active = 0; act_next = NULL;
+  uart_printf("action '%s' done\r\n", act_name);
+}
+
+/* Start the continuous walk for the command already in drive_cmd_*. Feet that are neither where the last walk
+ * left them nor at the plain stance are first moved to the stance (as the stepping walk does). */
+static int glide_start(float goal_cycles)
+{
+  float sx = drive_shift[0], sy = drive_shift[1];
+  uint8_t rev = (drive_cmd_sx < -0.01f);
+  drive_shift[0] = drive_shift[1] = 0.0f;
+  if (!drive_parked())
+  {
+    float keep[LEG_COUNT][2], far = 0.0f;
+    for (uint8_t l = 0; l < LEG_COUNT; l++)
+    {
+      vec3_t want, p = leg_foot_pos(l);
+      keep[l][0] = drive_off[l][0]; keep[l][1] = drive_off[l][1];
+      drive_off[l][0] = drive_off[l][1] = 0.0f;
+      drive_foot(l, 0.0f, &want);
+      far = fmaxf(far, fmaxf(fabsf(p.x - want.x), fmaxf(fabsf(p.y - want.y), fabsf(p.z - want.z))));
+    }
+    (void)keep; (void)sx; (void)sy;
+    glide_pre_ms = 0;
+    if (far > 2.0f)
+    {
+      for (uint8_t l = 0; l < LEG_COUNT; l++) glide_pre_from[l] = leg_foot_pos(l);
+      glide_pre_t0 = HAL_GetTick(); glide_pre_ms = move_duration ? move_duration : 1;
+    }
+    glide_ph_ok = 0;
+  }
+  else glide_pre_ms = 0;
+  if (!glide_ph_ok || rev != glide_rev) glide_ph = 0.75f;   /* all four feet down, the left side about to step */
+  glide_rev = rev; glide_ph_ok = 0;
+  level_state = 0; move_active = 0;
+  act_name = "drive"; act_count = 0; act_repeat = 1;
+  act_next = drive_next; act_active = 1;                     /* "a walk is running", as every other part of the program asks it */
+  glide_c[0] = glide_c[1] = glide_c[2] = 0.0f;
+  for (uint8_t l = 0; l < LEG_COUNT; l++) glide_air[l] = 0;
+  glide_lift_now = fminf(glide_lift_mm, gait_lift_allowed());
+  drive_goal = goal_cycles; drive_done = 0.0f; drive_homing = 0;
+  glide_last = HAL_GetTick();
+  glide_on = 1;
+  uart_printf("action 'drive': continuous walk, cycle %lu ms, lift %d mm, z stops\r\n", (unsigned long)glide_cycle_ms, round_i(glide_lift_now));
+  return 1;
+}
+
+static void glide_tick(void)
+{
+  uint32_t now = HAL_GetTick();
+  if ((now - glide_last) < MOVE_TICK_MS) return;
+  float dt = (float)(now - glide_last);
+  glide_last = now;
+  if (dt > 100.0f) dt = 100.0f;
+
+  if (glide_pre_ms)
+  {
+    float fr = (float)(now - glide_pre_t0) / (float)glide_pre_ms;
+    if (fr >= 1.0f) { fr = 1.0f; glide_pre_ms = 0; }
+    float e = fr * fr * (3.0f - 2.0f * fr);
+    for (uint8_t l = 0; l < LEG_COUNT; l++)
+    {
+      vec3_t w, p; float deg[JOINT_COUNT];
+      drive_foot(l, 0.0f, &w);
+      p.x = glide_pre_from[l].x + (w.x - glide_pre_from[l].x) * e;
+      p.y = glide_pre_from[l].y + (w.y - glide_pre_from[l].y) * e;
+      p.z = glide_pre_from[l].z + (w.z - glide_pre_from[l].z) * e;
+      leg_ik(l, p, deg);
+      for (uint8_t j = 0; j < JOINT_COUNT; j++) joint_set_deg(l, j, deg[j]);
+    }
+    return;
+  }
+
+  if (track_pend) { drive_cmd_sx = track_pend_sx; drive_cmd_sy = 0.0f; drive_cmd_sth = track_pend_sth; track_pend = 0; }   /* steering is taken at once: the feet are re-aimed in the air */
+  const float sig = (float)GLIDE_SWING_PCT / 100.0f, dph = dt / (float)glide_cycle_ms;
+  int moving = fabsf(drive_cmd_sx) > 0.01f || fabsf(drive_cmd_sy) > 0.01f || fabsf(drive_cmd_sth) > 0.001f;
+  int want   = moving && glide_suits(drive_cmd_sx, drive_cmd_sy, drive_cmd_sth) && ((drive_cmd_sx < -0.01f) == glide_rev);
+  float slow = 1.0f;
+  if (drive_goal > 0.0f)
+  {
+    float left = drive_goal - drive_done;
+    if (left <= 0.0005f) { drive_cmd_sx = drive_cmd_sy = drive_cmd_sth = 0.0f; moving = 0; want = 0; slow = 0.0f; }
+    else { slow = left / 0.10f; if (slow > 1.0f) slow = 1.0f; if (slow < 0.12f) slow = 0.12f; }      /* ease up to the end of a measured walk */
+  }
+
+  /* the command in effect follows the wanted one at a limited rate */
+  {
+    float d[3] = { (want ? drive_cmd_sx : 0.0f) - glide_c[0], (want ? drive_cmd_sy : 0.0f) - glide_c[1], (want ? drive_cmd_sth : 0.0f) - glide_c[2] };
+    float m = drive_max_swing(d[0], d[1], d[2]), step = gait_step_mm * dt / GLIDE_RAMP_MS;
+    float k = (m > step) ? step / m : 1.0f;
+    for (uint8_t i = 0; i < 3; i++) glide_c[i] += d[i] * k;
+  }
+  float cmax = drive_max_swing(glide_c[0], glide_c[1], glide_c[2]);
+  int   any_air = glide_air[0] | glide_air[1] | glide_air[2] | glide_air[3];
+
+  if (!want && !any_air && cmax < 0.3f)
+  {
+    /* standing on four feet with nothing left to do: bring the body back over the stance, then end */
+    glide_c[0] = glide_c[1] = glide_c[2] = 0.0f;
+    float far = sqrtf(drive_shift[0] * drive_shift[0] + drive_shift[1] * drive_shift[1]), step = 0.06f * dt;
+    if (far <= step) drive_shift[0] = drive_shift[1] = 0.0f;
+    else { drive_shift[0] -= drive_shift[0] / far * step; drive_shift[1] -= drive_shift[1] / far * step; }
+    for (uint8_t l = 0; l < LEG_COUNT; l++)
+    {
+      vec3_t p; float deg[JOINT_COUNT];
+      drive_foot(l, 0.0f, &p); leg_ik(l, p, deg);
+      for (uint8_t j = 0; j < JOINT_COUNT; j++) joint_set_deg(l, j, deg[j]);
+    }
+    if (far <= step)
+    {
+      if (moving)       /* a command this walk does not do (turn on the spot, sidestep, the other direction): hand over */
+      {
+        glide_on = 0; glide_ph_ok = 1; act_active = 0; act_next = NULL;
+        drive_start(0.0f);
+      }
+      else glide_finish();
+    }
+    return;
+  }
+
+  float S[LEG_COUNT][2], u[LEG_COUNT];
+  for (uint8_t l = 0; l < LEG_COUNT; l++) drive_swing(l, glide_c[0], glide_c[1], glide_c[2], &S[l][0], &S[l][1]);
+
+  /* the clock: runs while walking, and to bring a foot that is in the air down; never starts a step when stopping */
+  if (want || any_air)
+  {
+    float ph = glide_ph + dph;
+    if (ph >= 1.0f) ph -= 1.0f;
+    int lifting = 0;
+    for (uint8_t l = 0; l < LEG_COUNT; l++)
+    {
+      float x = ph - glide_lift_at(l); if (x < 0.0f) x += 1.0f;
+      if (x < sig && !glide_air[l]) lifting = 1;
+    }
+    if (want || !lifting) glide_ph = ph;
+  }
+  for (uint8_t l = 0; l < LEG_COUNT; l++)
+  {
+    u[l] = glide_ph - glide_lift_at(l); if (u[l] < 0.0f) u[l] += 1.0f;
+    if (u[l] < sig && !glide_air[l])
+    {
+      if (want) { glide_air[l] = 1; glide_from[l][0] = drive_off[l][0]; glide_from[l][1] = drive_off[l][1]; }
+    }
+    else if (u[l] >= sig && glide_air[l])
+    {
+      glide_air[l] = 0;
+      drive_off[l][0] = S[l][0] / 2.0f; drive_off[l][1] = S[l][1] / 2.0f;
+    }
+  }
+
+  /* Body speed as a share of the command: full, unless a planted foot would run out of reach before its turn to
+   * step comes (after a start, or when the command changed). Reach: half a stride either side of the stance. */
+  float f = 1.0f;
+  for (uint8_t l = 0; l < LEG_COUNT; l++)
+  {
+    if (glide_air[l]) continue;
+    float ttl = 1.0f - u[l];                                  /* cycles until this foot lifts */
+    for (uint8_t c = 0; c < 2; c++)
+    {
+      float d = -S[l][c] / (1.0f - sig) * ttl;                /* how far it would drift until then */
+      if (fabsf(d) < 0.01f) continue;
+      float b   = ((c == 1) ? gait_step_mm / 2.0f : fmaxf(fabsf(S[l][c]) / 2.0f, gait_step_mm / 4.0f)) + 0.5f;
+      float lim = (d > 0.0f) ? (b - drive_off[l][c]) / d : (drive_off[l][c] + b) / -d;
+      if (lim < f) f = lim;
+    }
+  }
+  if (f < 0.0f) f = 0.0f;
+  f *= slow;
+  if (moving) drive_done += f * dph * cmax / fmaxf(drive_max_swing(drive_cmd_sx, drive_cmd_sy, drive_cmd_sth), 0.01f);
+
+  float lift[LEG_COUNT];
+  for (uint8_t l = 0; l < LEG_COUNT; l++)
+  {
+    lift[l] = 0.0f;
+    if (!glide_air[l])
+    {
+      drive_off[l][0] -= f * S[l][0] / (1.0f - sig) * dph;
+      drive_off[l][1] -= f * S[l][1] / (1.0f - sig) * dph;
+      continue;
+    }
+    /* swing: from where it lifted to half a stride ahead of the stance, leaving and meeting the ground at the
+     * ground's own speed (no scuffing). Up first, then across, then down: the foot is asked to be at full height
+     * after a quarter of the swing and stays there until the last 30%, and it only travels forward in between.
+     * (First version, a sine-squared arc with the travel spread over the whole swing: on the robot "the feet
+     * barely got off the ground, it seemed more like a shuffle", Paul 2026-12-18. A swing is under 0.25 s and
+     * the servo needs a good part of that just to get going, so the height has to be asked for early.) */
+    float s = u[l] / sig, w = s * (1.0f - s) * (1.0f - 2.0f * s);
+    float q = (s - GLIDE_UP) / (1.0f - GLIDE_UP - GLIDE_DOWN / 2.0f); if (q < 0.0f) q = 0.0f; if (q > 1.0f) q = 1.0f;
+    float h = q * q * (3.0f - 2.0f * q);
+    float z = (s < GLIDE_UP) ? s / GLIDE_UP : (s > 1.0f - GLIDE_DOWN) ? (1.0f - s) / GLIDE_DOWN : 1.0f;
+    z = z * z * (3.0f - 2.0f * z);
+    for (uint8_t c = 0; c < 2; c++)
+      drive_off[l][c] = glide_from[l][c] + (S[l][c] / 2.0f - glide_from[l][c]) * h - f * S[l][c] * sig / (1.0f - sig) * w;
+    lift[l] = glide_lift_now * z;
+  }
+
+  /* Balance: the smallest body shift that keeps the weight glide_margin_mm inside the line joining the two
+   * neighbours of the leg that is up, and that is already on its way there for a leg about to lift. */
+  {
+    float px[LEG_COUNT], py[LEG_COUNT], sx = 0.0f, sy = 0.0f;
+    float cn[LEG_COUNT][2], cp[LEG_COUNT][2], cr[LEG_COUNT]; uint8_t nc = 0;
+    for (uint8_t l = 0; l < LEG_COUNT; l++)
+    {
+      px[l] = ((l == LEG_FL || l == LEG_FR) ? BODY_HALF_LEN_MM : -BODY_HALF_LEN_MM) + stance_fwd[l] + drive_off[l][1];
+      py[l] = ((l == LEG_FL || l == LEG_BL) ? 1.0f : -1.0f) * (BODY_HALF_WID_MM + stance_out_mm + drive_off[l][0]);
+    }
+    for (uint8_t l = 0; l < LEG_COUNT && glide_margin_mm >= 0.5f; l++)
+    {
+      uint8_t na = (uint8_t)(l ^ 1), nb = (uint8_t)(l ^ 2);
+      float r;
+      if (glide_air[l]) r = glide_margin_mm;
+      else
+      {
+        float before = 1.0f - u[l], after = u[l] - sig, near = (before < after) ? before : after;
+        r = glide_margin_mm * (1.0f - near / GLIDE_LEAD);
+      }
+      if (r < -2.0f * glide_margin_mm || glide_air[na] || glide_air[nb]) continue;
+      float ex = px[na] - px[nb], ey = py[na] - py[nb];
+      float nx = -ey, ny = ex, nl = sqrtf(nx * nx + ny * ny);
+      if (nl < 1.0f) continue;
+      if ((px[l] - px[nb]) * nx + (py[l] - py[nb]) * ny > 0.0f) { nx = -nx; ny = -ny; }   /* point away from the leg */
+      cn[nc][0] = nx / nl; cn[nc][1] = ny / nl; cp[nc][0] = px[nb]; cp[nc][1] = py[nb]; cr[nc] = r; nc++;
+    }
+    for (uint8_t it = 0; it < 6; it++)
+      for (uint8_t i = 0; i < nc; i++)
+      {
+        float d = (com_x_mm + sx - cp[i][0]) * cn[i][0] + (com_y_mm + sy - cp[i][1]) * cn[i][1];
+        if (d < cr[i]) { sx += (cr[i] - d) * cn[i][0]; sy += (cr[i] - d) * cn[i][1]; }
+      }
+    float far = sqrtf(sx * sx + sy * sy);
+    if (far > 30.0f) { sx *= 30.0f / far; sy *= 30.0f / far; }
+    float a = dt / GLIDE_SHIFT_MS; if (a > 1.0f) a = 1.0f;
+    drive_shift[0] += (sx - drive_shift[0]) * a;
+    drive_shift[1] += (sy - drive_shift[1]) * a;
+  }
+
+  for (uint8_t l = 0; l < LEG_COUNT; l++)
+  {
+    vec3_t p; float deg[JOINT_COUNT];
+    drive_foot(l, lift[l], &p); leg_ik(l, p, deg);
+    for (uint8_t j = 0; j < JOINT_COUNT; j++) joint_set_deg(l, j, deg[j]);
+  }
+}
+
 /* Start the drive from the nominal stance. goal_cycles 0 = run until the
  * command is set to zero (drive mode); otherwise cover that many cycles of the
  * command, then square up and stop. */
 static void drive_start(float goal_cycles)
 {
+  glide_on = 0;
+  if (glide_sel && !drive_homing && glide_suits(drive_cmd_sx, drive_cmd_sy, drive_cmd_sth) && glide_start(goal_cycles)) return;
+  glide_ph_ok = 0;
   act_begin("drive", 1);
   drive_shift[0] = drive_shift[1] = 0.0f;
   if (drive_parked())
@@ -1371,7 +1681,8 @@ static void drive_set(float sx, float sy, float sth, const char *label)
  * turning turn_deg (positive = left), in as few cycles as the stride allows. */
 static void drive_path(float dist_mm, float turn_deg)
 {
-  float k   = 75.0f / (float)drive_eff_pct;                /* 0.75: the body covers 4/3 of a swing unit; / efficiency */
+  int   gl  = glide_sel && glide_suits(dist_mm, 0.0f, turn_deg);
+  float k   = (gl ? (100.0f - (float)GLIDE_SWING_PCT) : 75.0f) / (float)drive_eff_pct;   /* stepping walk: the body covers 4/3 of a swing unit a cycle; continuous: 1/(1 - swing share); / efficiency */
   float tsx = dist_mm * k, tsth = turn_deg * k;
   float m   = drive_max_swing(tsx, 0.0f, tsth);
   int   n   = (int)ceilf(m / gait_step_mm - 0.001f);
@@ -1381,7 +1692,7 @@ static void drive_path(float dist_mm, float turn_deg)
   drive_cmd_sx = tsx / (float)n; drive_cmd_sy = 0.0f; drive_cmd_sth = tsth / (float)n;
   uart_printf("path: %d mm, %d deg at %u%% gain: %d cycles of %d mm / %d deg (longest step %d mm), about %lu s\r\n",
               round_i(dist_mm), round_i(turn_deg), drive_eff_pct, n, round_i(dist_mm / (float)n), round_i(turn_deg / (float)n),
-              round_i(m / (float)n), (unsigned long)((uint32_t)(n + 1) * 4 * gait_phase_ms / 1000));
+              round_i(m / (float)n), (unsigned long)(gl ? ((uint32_t)(n + 1) * glide_cycle_ms / 1000) : ((uint32_t)(n + 1) * 4 * gait_phase_ms / 1000)));
   drive_start((float)n);
 }
 
@@ -1591,7 +1902,14 @@ static void action_run(action_t a, uint16_t cycles)
  * the tippy taps. Every move finishes by returning to the standing stance. */
 static uint16_t cute_left = 0;
 static const char *const cute_name[] = { "wave", "sit and wave", "bow", "push-ups", "wiggle",
-                                         "sit", "head tilt", "dance", "tippy taps" };
+                                         "sit", "head tilt", "dance", "tippy taps", "sit and stay" };
+/* Sit and stay (q10; Paul 2026-12-18: the walk back from a pickup should "finish with the sit, so you can easily
+ * grab the airpod from underneath the sticky pad"): nose up, tail down, and held until the next command. */
+#ifndef SIT_PITCH_DEG
+#define SIT_PITCH_DEG  -22.0f    /* negative = nose up. Simulated on rev E at h25 55: front hips 52 mm up, body centre 35, back hips 18; every joint inside its range (front foot joint 64 of 80 deg) */
+#define SIT_DZ_MM       10.0f    /* body centre raised by this much */
+#define SIT_DX_MM       -4.0f    /* and moved back */
+#endif
 #define CUTE_COUNT (sizeof cute_name / sizeof cute_name[0])
 
 /* Called when the keyframe list has played: replay it, then stand, then stop. */
@@ -1638,7 +1956,7 @@ static void cute_wave(float dx, float dy, float dz, float pitch)
 
 static void cute_run(uint8_t n, uint16_t cycles)
 {
-  static const uint8_t def_cycles[CUTE_COUNT] = { 1, 1, 1, 4, 6, 1, 1, 4, 6 };
+  static const uint8_t def_cycles[CUTE_COUNT] = { 1, 1, 1, 4, 6, 1, 1, 4, 6, 1 };
   if (cycles == 0) cycles = def_cycles[n];
   act_begin(cute_name[n], 1);
   switch (n)
@@ -1669,6 +1987,24 @@ static void cute_run(uint8_t n, uint16_t cycles)
       cute_pose(0,  10, -8,  8, 0, 0, 220);  cute_pose(0, 0, 4, 0, 0, 0, 220);
       cute_pose(0, -10, -8, -8, 0, 0, 220);  cute_pose(0, 0, 4, 0, 0, 0, 220);
       break;
+    case 9:   /* sit and stay: the feet are left where they stand (staggered after a walk), and the pose is held */
+    {
+      body_pose_t bp = { SIT_DX_MM, 0, SIT_DZ_MM, 0, SIT_PITCH_DEG, 0 };
+      vec3_t feet[LEG_COUNT];
+      body_feet(&bp, act_height_mm, feet);
+      if (drive_parked())
+      {
+        for (uint8_t l = 0; l < LEG_COUNT; l++)
+        {
+          feet[l].x += drive_off[l][0]; feet[l].y += drive_off[l][1];
+          drive_foot(l, 0.0f, &act_pre.feet[l]);
+        }
+        act_pre.ms = MOVE_TICK_MS;
+      }
+      act_add(feet, 900, 1);
+      act_start();                 /* no cute_next: it ends in the pose; n stands up again */
+      return;
+    }
     default:  /* tippy taps: weight back, front feet tap in turn */
     {
       body_pose_t bp = { -12.0f, 0, 0, 0, 0, 0 };
@@ -2019,6 +2355,7 @@ static void cmd_help(void)
             "       D drive mode (keys)   W <mm> [deg] path   y<deg> turn   Y<pct> ground gain (100)\r\n"
             "       v<ms> creep phase (300)   V<ms> trot phase (250)   U<mm> trot lift (18)   P<mm> trot press (5)   i <ext> [crouch] [hold] hop shape\r\n"
             "       r<mm> stride (40)   u<mm> lift (40)   e[mm] X stance (40) / auto   b<mm> lean fwd (0)   o<L> lift test   S<mm> balance margin (18)   C<x> <y> weight offset   G show all walk settings\r\n"
+            "       K1 [cycle ms] [margin mm] [lift mm] continuous walk for forward/back (K0 = stepping walk, K = show)\r\n"
             "       B <height> [hold ms] press: body down with the feet where they stand, hold, back up\r\n"
             "       T <fwd %> <turn %> steer the walk (camera tracking): repeat every second or it stops; T 0 0 stops\r\n"
             "       m<deg> hip swing toward body middle (40): widen to probe the mechanical limit\r\n"
@@ -2356,7 +2693,32 @@ static void cmd_execute(const char *line)
       uart_printf("r%d (stride)   u%d (lift, %d available)   v%lu (step time ms)   S%d (balance margin)   C%d %d (weight offset)   Y%u (ground gain %%)\r\n",
                   round_i(gait_step_mm), round_i(gait_lift_mm), round_i(gait_lift_allowed()), (unsigned long)gait_phase_ms,
                   round_i(body_shift_mm), round_i(com_x_mm), round_i(com_y_mm), drive_eff_pct);
+      uart_printf("K%u %lu %d %d (%s walk; continuous: cycle ms, balance margin, lift)\r\n",
+                  glide_sel, (unsigned long)glide_cycle_ms, round_i(glide_margin_mm), round_i(glide_lift_mm), glide_sel ? "continuous" : "stepping");
       break;
+    case 'K':   /* K<0|1> [cycle ms] [margin mm] [lift mm]: continuous walk on/off and its settings; K alone prints */
+    {
+      const char *s = &line[1];
+      char *end;
+      long v = strtol(s, &end, 10);
+      if (end != s)
+      {
+        if (v != 0 && v != 1) { uart_puts("usage: K0 stepping walk, K1 continuous walk; K1 <cycle ms 300..4000> [margin mm 0..25] [lift mm 5..40]\r\n"); break; }
+        if (act_active && act_next == drive_next && (uint8_t)v != glide_sel) { uart_puts("stop the walk first (z or x), then change the kind of walk\r\n"); break; }
+        glide_sel = (uint8_t)v; s = end;
+        v = strtol(s, &end, 10);
+        if (end != s) { if (v < 300 || v > 4000) { uart_puts("cycle must be 300..4000 ms\r\n"); break; } glide_cycle_ms = (uint32_t)v; s = end; }
+        v = strtol(s, &end, 10);
+        if (end != s) { if (v < 0 || v > 25) { uart_puts("margin must be 0..25 mm\r\n"); break; } glide_margin_mm = (float)v; s = end; }
+        v = strtol(s, &end, 10);
+        if (end != s) { if (v < 5 || v > 40) { uart_puts("lift must be 5..40 mm\r\n"); break; } glide_lift_mm = (float)v; glide_lift_now = fminf(glide_lift_mm, gait_lift_allowed()); }
+      }
+      uart_printf("K%u %lu %d %d: %s walk for forward and back; continuous: cycle %lu ms, balance margin %d mm, lift %d mm (%d available); about %d mm/s commanded at r%d\r\n",
+                  glide_sel, (unsigned long)glide_cycle_ms, round_i(glide_margin_mm), round_i(glide_lift_mm), glide_sel ? "continuous" : "stepping",
+                  (unsigned long)glide_cycle_ms, round_i(glide_margin_mm), round_i(glide_lift_mm), round_i(gait_lift_allowed()),
+                  round_i(gait_step_mm * 100.0f / (100.0f - (float)GLIDE_SWING_PCT) * 1000.0f / (float)glide_cycle_ms), round_i(gait_step_mm));
+      break;
+    }
     case 'S':   /* S<mm>: balance margin kept while a leg is up; S alone prints */
       if (line[1] != '\0' && arg >= 0 && arg <= 40) body_shift_mm = (float)arg;
       uart_printf("balance margin %d mm (S<mm>, 0..40; 0 = off)\r\n", round_i(body_shift_mm));
