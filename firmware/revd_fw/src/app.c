@@ -2344,6 +2344,22 @@ static void cmd_execute(const char *line)
       press_run((float)low, (uint32_t)hold);
       break;
     }
+    case 'Q':   /* Q dx dy dz [roll pitch yaw]: move the body to this pose over the planted feet and hold it (mm, deg); n stands again */
+    {
+      const char *s = &line[1];
+      char *end;
+      long v[6] = { 0, 0, 0, 0, 0, 0 };
+      int got = 0;
+      for (int i = 0; i < 6; i++) { v[i] = strtol(s, &end, 10); if (end == s) { v[i] = 0; break; } s = end; got++; }
+      if (got < 3 || labs(v[0]) > 40 || labs(v[1]) > 40 || labs(v[2]) > 40 || labs(v[3]) > 25 || labs(v[4]) > 25 || labs(v[5]) > 25)
+      { uart_puts("usage: Q dx dy dz [roll pitch yaw]   body forward, left, up in mm (each within 40), then deg (each within 25; pitch + = nose down)\r\n"); break; }
+      body_pose_t bp = { (float)v[0], (float)v[1], (float)v[2], (float)v[3], (float)v[4], (float)v[5] };
+      vec3_t feet[LEG_COUNT];
+      body_feet(&bp, act_height_mm, feet);
+      robot_move_feet(feet);
+      uart_printf("body pose: %ld fwd, %ld left, %ld up mm; roll %ld, pitch %ld, yaw %ld deg; held (n = stand)\r\n", v[0], v[1], v[2], v[3], v[4], v[5]);
+      break;
+    }
     case 'G':   /* G: every walk setting on two lines, changing nothing */
       uart_printf("h%d %d (height, feet out)   e%s%d (spread)   b%d (lean)   m%d (hip swing to middle)\r\n",
                   round_i(act_height_mm), round_i(stance_out_mm), stance_is_auto ? " auto, was " : "", round_i(stance_spread_mm),
