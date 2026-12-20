@@ -464,6 +464,8 @@ static vec3_t   leg_foot_pos(uint8_t leg);
 static void     robot_move_feet(const vec3_t target[LEG_COUNT]);
 static void     feet_print(void);
 static void     motion_stop(void);
+static void     chore_tick(void);
+static char     chore_pend = 0;          /* 'A' or 'K' waiting for the feet to be stepped home after a walk */
 static void     body_feet(const body_pose_t *bp, float height, vec3_t out[LEG_COUNT]);
 static void     stance_auto(void);
 static void     stance_set(float spread_mm);
@@ -637,6 +639,7 @@ static void robot_move_to(const float deg[LEG_COUNT][JOINT_COUNT], uint32_t dura
     }
   }
   act_active     = 0;                       /* a pose move replaces any action */
+  chore_pend     = 0;
   level_state    = 0;
   move_duration  = (duration_ms == 0) ? 1 : duration_ms;
   move_t0        = HAL_GetTick();
@@ -654,6 +657,7 @@ static void robot_move_pose(const pose_t *pose)
 static void robot_motion_tick(void)
 {
   act_tick();
+  chore_tick();
   if (track_on && (HAL_GetTick() - track_tick) > TRACK_TIMEOUT_MS)
   {
     track_on = 0;
@@ -833,6 +837,7 @@ static void feet_print(void)
 /* ---- Action engine ---------------------------------------------------------- */
 static void motion_stop(void)
 {
+  chore_pend  = 0;
   level_state = 0;
   move_active = 0;
   act_active  = 0;
@@ -1000,6 +1005,7 @@ static void lift_test(uint8_t leg)
 
 static void act_begin(const char *name, uint16_t repeat)
 {
+  chore_pend  = 0;
   level_state = 0;
   move_active = 0;
   act_active  = 0;
@@ -1377,6 +1383,24 @@ static void drive_path(float dist_mm, float turn_deg)
   uart_printf("path: %d mm, %d deg at %u%% gain: %d cycles of %d mm / %d deg (longest step %d mm), about %lu s\r\n",
               round_i(dist_mm), round_i(turn_deg), drive_eff_pct, n, round_i(dist_mm / (float)n), round_i(turn_deg / (float)n),
               round_i(m / (float)n), (unsigned long)((uint32_t)(n + 1) * 4 * gait_phase_ms / 1000));
+  drive_start((float)n);
+}
+
+/* X <mm>: sidestep a distance, + left, - right. Same gait as z / c in drive mode (each foot swings at most
+ * DRIVE_SIDESTEP_FRAC of the stride), stopped after the cycles the distance needs. Open loop: the ground gain Y
+ * was measured walking forward, so the distance sideways is approximate. */
+static void drive_side(float dist_mm)
+{
+  float k   = 75.0f / (float)drive_eff_pct;
+  float tsy = dist_mm * k;
+  int   n   = (int)ceilf(fabsf(tsy) / (DRIVE_SIDESTEP_FRAC * gait_step_mm) - 0.001f);
+  if (n < 1) n = 1;
+  if (n > 1000) n = 1000;
+  drive_div = 1;
+  drive_cmd_sx = 0.0f; drive_cmd_sy = tsy / (float)n; drive_cmd_sth = 0.0f;
+  uart_printf("sidestep: %d mm %s at %u%% gain: %d cycles (4 leg steps each) of %d mm, about %lu s\r\n",
+              round_i(fabsf(dist_mm)), dist_mm > 0.0f ? "left" : "right", drive_eff_pct, n, round_i(fabsf(dist_mm) / (float)n),
+              (unsigned long)((uint32_t)(n + 1) * 4 * gait_phase_ms / 1000));
   drive_start((float)n);
 }
 
@@ -2004,6 +2028,327 @@ OPT_SMALL static void imu_cmd(void)
               round_i(roll), round_i(pitch), round_i(level_roll), round_i(level_pitch));
 }
 
+/* ---- Chores: the leg swipe (A) and the scoop pick-up (K), each one command -------------------------
+ * Both are fixed motions played by the action engine (feet move in straight lines, IK every frame).
+ * Nothing here senses the object: it has to lie where the numbers say. Worked out with tools/scoop.py
+ * on the rev D MG92B robot, 2026-12-19 (scoop tray and finger at the front, finger servo on header 13). */
+#define FINGER_OUT     12        /* output index of header 13 */
+#define FINGER_OPEN_US 600       /* finger straight out */
+#define PICK_OUT_MM    75.0f     /* feet this far out for the pick-up: at 55 the front knees pass their limit in the lunge and the tray lifts */
+#define SWIPE_LIFT_MM  36        /* foot height between the moves, at most: lowered to what the knee allows */
+static const char pick_name[]  = "pick-up";
+static int16_t  pick_v[6]  = { 20, 25, 10, 1000, 1750, 700 };   /* lunge mm, body down mm, nose down deg, finger before (us), finger closed (us), closing time ms */
+static int16_t  swipe_v[10] = { 68, 50, 34, 34, 12, 1, 8, 8, 0, 100 };   /* Paul 2026-12-20: "is good" on the robot (was 76 20 35 30 9 1 12 10) */   /* foot down at: mm ahead of the front hip axis, mm out from the hip; drag ends at: ahead, out; foot height above the floor; leg (1 FR, 0 FL);
+                                                                      * then the body shift that puts the weight on the other three legs: mm back, mm away from the swiping leg, mm down
+                                                                      * (down 10 reaches 3 mm further but leaves 10 mm less room under the lifted foot); pace % (200 = half speed) */
+static int8_t   chore_kf   = -1;         /* the pick-up closes the finger when the action reaches this keyframe; -1 = nothing waiting */
+static uint8_t  fing_on    = 0;
+static uint32_t fing_t0    = 0, fing_last = 0;
+static uint8_t  chore_again = 0;         /* 1 while a waiting chore is being started: do not step home a second time */
+static void     swipe_cmd(const char *s);
+static void     pick_cmd(const char *s);
+static void     shuffle_cmd(const char *s);
+
+OPT_SMALL static void chore_tick(void)
+{
+  uint32_t now = HAL_GetTick();
+  if (chore_pend && !act_active && !move_active)                        /* feet are home: now the move itself */
+  {
+    char op = chore_pend;
+    chore_pend = 0; chore_again = 1;
+    if (op == 'A') swipe_cmd(""); else if (op == 'K') pick_cmd(""); else shuffle_cmd("");
+    chore_again = 0;
+  }
+  if (chore_kf >= 0)
+  {
+    if (!act_active || act_name != pick_name) chore_kf = -1;            /* stopped or replaced */
+    else if (act_idx == chore_kf) { chore_kf = -1; fing_on = 1; fing_t0 = now; fing_last = now - MOVE_TICK_MS; }
+  }
+  if (!fing_on || (now - fing_last) < MOVE_TICK_MS) return;
+  fing_last = now;
+  uint32_t e = now - fing_t0, ms = (uint32_t)pick_v[5];
+  if (e >= ms) { e = ms; fing_on = 0; }
+  board_servo_write(FINGER_OUT, (uint32_t)(pick_v[3] + ((int32_t)(pick_v[4] - pick_v[3]) * (int32_t)e) / (int32_t)ms));
+}
+
+/* Check the action that was just built: every keyframe and six points on the way to it must be inside
+ * every leg's reach and joint limits (the servo code would clip them silently). 0 and a message if not. */
+static const char *const swipe_step[10] = { "the body shift", "the pause", "lifting the foot where it stands", "carrying the foot out to the landing point",
+  "setting the foot down", "the drag", "lifting the foot at the end of the drag", "carrying the foot back", "setting the foot down where it stood", "standing up again" };
+static const char *const pick_step[6] = { "the wide stance", "nose down", "the lunge", "the hold", "levelling", "the walking stance" };
+static const char *const *chore_step = swipe_step;
+static int16_t swipe_lift[3];            /* foot height it is carried at: where it stands, over the landing point, at the end of the drag */
+
+/* 1 if leg l can put its foot at p inside its reach and joint limits (1 deg of grace). */
+OPT_SMALL static uint8_t leg_fits(uint8_t l, vec3_t p)
+{
+  float deg[JOINT_COUNT];
+  if (leg_ik(l, p, deg)) return 0;
+  for (uint8_t j = 0; j < JOINT_COUNT; j++)
+  {
+    float mn, mx;
+    joint_limits_deg(l, j, &mn, &mx);
+    if (deg[j] < mn - 1.0f || deg[j] > mx + 1.0f) return 0;
+  }
+  return 1;
+}
+
+OPT_SMALL static uint8_t chore_check(uint8_t loud)
+{
+  for (uint8_t k = 0; k < act_count; k++)
+  {
+    const vec3_t *a = (k == 0) ? act_pre.feet : act_kf[k - 1].feet, *b = act_kf[k].feet;
+    for (uint8_t i = 1; i <= 6; i++)
+      for (uint8_t l = 0; l < LEG_COUNT; l++)
+      {
+        vec3_t p;
+        float  deg[JOINT_COUNT], f = (float)i / 6.0f;
+        p.x = a[l].x + (b[l].x - a[l].x) * f; p.y = a[l].y + (b[l].y - a[l].y) * f; p.z = a[l].z + (b[l].z - a[l].z) * f;
+        int far = leg_ik(l, p, deg);
+        for (uint8_t j = 0; j < JOINT_COUNT; j++)
+        {
+          float mn, mx;
+          joint_limits_deg(l, j, &mn, &mx);
+          if (!far && deg[j] >= mn - 1.0f && deg[j] <= mx + 1.0f) continue;
+          if (loud)
+          {
+            uart_printf("not started. The problem is in step %u, %s: ", (unsigned)k + 1, chore_step ? chore_step[k] : "of the shuffle");
+            if (far) uart_printf("the %s foot would be too far from its hip (the leg is not long enough)\r\n", leg_name[l]);
+            else     uart_printf("the %s %s would need %d deg (range %d..%d): %s\r\n",
+                                 leg_name[l], joint_name[j], round_i(deg[j]), round_i(mn), round_i(mx),
+                                 (j == JOINT_FOOT && deg[j] < mn) ? "the foot is too close to its hip there, move that point further away or lower" :
+                                 (j == JOINT_KNEE && deg[j] > mx) ? "the foot is too high there" :
+                                 (j == JOINT_HIP) ? "the leg would have to swing too far round" : "the leg cannot fold that way");
+          }
+          return 0;
+        }
+      }
+  }
+  return 1;
+}
+
+/* Numbers after the command letter replace the stored ones, in order; 0 if one is outside lo..hi. */
+OPT_SMALL static uint8_t chore_args(const char *s, int16_t *v, const int16_t *lo, const int16_t *hi, uint8_t n)
+{
+  int16_t t[10];
+  char   *end;
+  for (uint8_t i = 0; i < n; i++) t[i] = v[i];
+  for (uint8_t i = 0; i < n; i++)
+  {
+    long x = strtol(s, &end, 10);
+    if (end == s) break;
+    if (x < lo[i] || x > hi[i]) return 0;
+    t[i] = (int16_t)x; s = end;
+  }
+  for (uint8_t i = 0; i < n; i++) v[i] = t[i];
+  return 1;
+}
+
+OPT_SMALL static uint8_t chore_busy(void)
+{
+  if (!act_active && !move_active) return 0;
+  uart_puts("busy: wait for the move to end (z stops it)\r\n");
+  return 1;
+}
+
+/* Start the action that was just built and checked. If a walk left the feet staggered, step them home
+ * first (what n does) and run the chore when that is done. 1 = started now. */
+OPT_SMALL static uint8_t chore_go(char op)
+{
+  if (!drive_parked()) { act_start(); return 1; }
+  act_count = 0;
+  if (chore_again) { uart_puts("the feet are still staggered: n, then this again\r\n"); return 0; }
+  drive_cmd_sx = drive_cmd_sy = drive_cmd_sth = 0.0f;
+  drive_homing = 1;
+  drive_start(0.0f);
+  chore_pend = op;
+  uart_puts("stepping the feet home first, then the move (z cancels)\r\n");
+  return 0;
+}
+
+/* A: stand on three legs, reach one front leg out, set the foot down on the object and drag it in. */
+/* The highest the swiping foot can be carried over a point (given at floor height), up to cap. */
+OPT_SMALL static int16_t swipe_room(uint8_t L, vec3_t p, int cap)
+{
+  for (int u = cap; u > swipe_v[4]; u--) { vec3_t q = p; q.z += (float)u; if (leg_fits(L, q)) return (int16_t)u; }
+  return swipe_v[4];
+}
+
+OPT_SMALL static void swipe_build(int lift)
+{
+  uint8_t L = swipe_v[5] ? LEG_FR : LEG_FL;
+  body_pose_t bp = { -(float)swipe_v[6], (L == LEG_FR) ? (float)swipe_v[7] : -(float)swipe_v[7], -(float)swipe_v[8], 0, 0, 0 };
+  body_pose_t zero = { 0, 0, 0, 0, 0, 0 };
+  vec3_t base[LEG_COUNT], f[LEG_COUNT];
+  /* ahead, out, up of the swiping foot at each step; -1000 = where it stands. Each lifted point is as high as the
+   * leg can hold the foot THERE (at most `lift`): one tight point must not pull the whole carry down (it did, 2026-12-20). */
+  int16_t way[7][3] = { { -1000, 0, 0 }, { swipe_v[0], swipe_v[1], 0 }, { swipe_v[0], swipe_v[1], swipe_v[4] },
+                        { swipe_v[2], swipe_v[3], swipe_v[4] }, { swipe_v[2], swipe_v[3], 0 }, { -1000, 0, 0 }, { -1000, 0, 0 } };
+  const uint16_t ms[7] = { 500, 600, 300, 800, 300, 500, 300 };
+  uint32_t pace = (uint32_t)swipe_v[9];
+  act_begin("swipe", 1);
+  act_pre.ms = 500;
+  body_feet(&bp, act_height_mm, base);
+  act_add(base, (uint16_t)(900U * pace / 100U), 1);        /* step 1: body back, aside and down */
+  act_add(base, (uint16_t)(500U * pace / 100U), 0);        /* step 2: let it settle (2026-12-20: with no pause and a 300 ms lift the foot never left the floor, Paul) */
+  for (uint8_t l = 0; l < LEG_COUNT; l++) f[l] = base[l];
+  for (uint8_t i = 0; i < 3; i++)                          /* room over: where it stands, the landing point, the end of the drag */
+  {
+    static const uint8_t at[3] = { 0, 1, 4 };
+    vec3_t q = base[L];
+    if (way[at[i]][0] != -1000) { q.y += (float)way[at[i]][0] - stance_fwd[L]; q.x += (float)way[at[i]][1] - stance_out_mm; }
+    swipe_lift[i] = swipe_room(L, q, lift);
+    way[at[i]][2] = swipe_lift[i];
+  }
+  way[5][2] = swipe_lift[0];
+  for (uint8_t k = 0; k < 7; k++)                          /* steps 3..9: lift, over the object, down, drag, lift, back, down */
+  {
+    f[L] = base[L];
+    if (way[k][0] != -1000) { f[L].y += (float)way[k][0] - stance_fwd[L]; f[L].x += (float)way[k][1] - stance_out_mm; }
+    f[L].z += (float)way[k][2];
+    act_add(f, (uint16_t)(ms[k] * pace / 100U), 1);
+  }
+  body_feet(&zero, act_height_mm, f);
+  act_add(f, (uint16_t)(900U * pace / 100U), 1);                                      /* step 10: stand again */
+}
+
+OPT_SMALL static void swipe_cmd(const char *s)
+{
+  static const int16_t lo[10] = { -20, 0, -20, 0, 0, 0, 0, 0, 0, 30 }, hi[10] = { 110, 110, 110, 110, 30, 1, 30, 25, 25, 400 };
+  uint8_t show = (*s == '?');
+  int16_t keep[10];
+  memcpy(keep, swipe_v, sizeof keep);
+  if (!show && !chore_args(s, swipe_v, lo, hi, 10))
+  { uart_puts("usage: A [ahead out ahead2 out2 [top [leg [back side low [pace]]]]]   foot down at ahead/out, dragged to ahead2/out2 (mm ahead of the front hip axis -20..110, out from the hip 0..110), top 0..30 mm above the floor, leg 1 FR / 0 FL, body shift back 0..30, away from the leg 0..25, down 0..25 mm, pace 30..400 % (200 = half speed).  A? shows\r\n"); return; }
+  uart_printf("swipe, %s leg: foot down %d ahead / %d out, drag to %d ahead / %d out, %d mm above the floor; body %d back, %d aside, %d down; pace %d%%\r\n",
+              swipe_v[5] ? "front right" : "front left", swipe_v[0], swipe_v[1], swipe_v[2], swipe_v[3], swipe_v[4], swipe_v[6], swipe_v[7], swipe_v[8], swipe_v[9]);
+  if (show || chore_busy()) return;
+  int lift = SWIPE_LIFT_MM;
+  chore_step = swipe_step;
+  for (;;)                                                 /* carry the foot as high as the knee allows on this path */
+  {
+    swipe_build(lift);
+    if (chore_check(0)) break;
+    if (lift - 3 <= swipe_v[4]) { chore_check(1); act_count = 0; memcpy(swipe_v, keep, sizeof keep); uart_puts("numbers left as they were (A? shows)\r\n"); return; }
+    lift -= 3;
+  }
+  uart_printf("foot carried above the floor: %d mm where it stands, %d over the landing point, %d at the end of the drag\r\n", swipe_lift[0], swipe_lift[1], swipe_lift[2]);
+  if (swipe_lift[2] < swipe_v[4] + 8) uart_puts("note: little room to lift at the end of the drag (that point is close to the hip): the foot may pull the object along on its way back\r\n");
+  chore_go('A');
+}
+
+/* K: wide stance, finger ahead of the mouth, nose down until the tray's edge is on the floor, forward
+ * so the edge goes under the object, finger closes, level again, back to the walking stance. */
+OPT_SMALL static void pick_cmd(const char *s)
+{
+  static const int16_t lo[6] = { 0, 0, 0, 500, 500, 100 }, hi[6] = { 40, 40, 25, 2500, 2500, 5000 };
+  uint8_t show = (*s == '?');
+  int16_t keep[6];
+  memcpy(keep, pick_v, sizeof keep);
+  if (!show && !chore_args(s, pick_v, lo, hi, 6))
+  { uart_puts("usage: K [lunge down pitch [gate closed ms]]   lunge 0..40 mm, body down 0..40 mm, nose down 0..25 deg, finger before and closed 500..2500 us, closing time 100..5000 ms.  K? shows\r\n"); return; }
+  uart_printf("pick-up: lunge %d mm, body down %d mm, nose down %d deg, finger %d -> %d us in %d ms\r\n",
+              pick_v[0], pick_v[1], pick_v[2], pick_v[3], pick_v[4], pick_v[5]);
+  if (show || chore_busy()) return;
+  float out0 = stance_out_mm;
+  body_pose_t bp = { 0, 0, 0, 0, 0, 0 };
+  vec3_t f[LEG_COUNT];
+  act_begin(pick_name, 1);
+  act_pre.ms = 500;
+  if (stance_out_mm < PICK_OUT_MM) { stance_out_mm = PICK_OUT_MM; stance_apply(); }
+  body_feet(&bp, act_height_mm, f);  act_add(f, 900, 1);                    /* step 1: wide stance */
+  bp.dz = -(float)pick_v[1]; bp.pitch = (float)pick_v[2];
+  body_feet(&bp, act_height_mm, f);  act_add(f, 1100, 1);                   /* step 2: nose down, edge on the floor */
+  bp.dx = (float)pick_v[0];
+  body_feet(&bp, act_height_mm, f);  act_add(f, 1100, 1);                   /* step 3: forward, edge under the object */
+  act_add(f, (uint16_t)(pick_v[5] + 400), 0);                               /* step 4: hold while the finger closes */
+  bp.dx = bp.dz = bp.pitch = 0.0f;
+  body_feet(&bp, act_height_mm, f);  act_add(f, 1100, 1);                   /* step 5: level again */
+  stance_out_mm = out0; stance_apply();
+  body_feet(&bp, act_height_mm, f);  act_add(f, 900, 1);                    /* step 6: walking stance */
+  chore_step = pick_step;
+  if (!chore_check(1)) { act_count = 0; memcpy(pick_v, keep, sizeof keep); uart_puts("numbers left as they were (K? shows)\r\n"); return; }
+  if (!chore_go('K')) return;
+  fing_on = 0;
+  board_servo_write(FINGER_OUT, (uint32_t)pick_v[3]);
+  chore_kf = 3;
+}
+
+/* X <left mm> [fwd mm [lift mm]]: shuffle. A small shift of the whole robot with small, low steps, for lining up
+ * on an object (Paul 2026-12-20: the walking gait's sidestep, 40 mm lifts and the body swinging 18 mm for balance,
+ * is "way too much" for a centimetre). One cycle: the body leans SHUF_LEAN away from the pair of feet on the side
+ * it is going to, those two feet step one after the other, the body goes over to the far side of where it will end,
+ * the other two feet step, the body centres. Each foot moves the same vector, at most SHUF_MAX per cycle; a longer
+ * shift repeats the cycle. Ends square at the stance, so A and K follow directly. */
+#define SHUF_MAX_MM   10.0f     /* 15 with the lean puts the outer feet out of reach */
+#define SHUF_LEAN_MM  10.0f
+#define SHUF_BACK_MM  5.0f      /* body this far back while the feet step: the scoop and camera make the robot nose-heavy */
+static int16_t shuf_v[3] = { 0, 0, 12 };      /* left mm (- = right), forward mm (- = back), foot lift mm */
+
+OPT_SMALL static void shuf_feet(float bx, float by, const float ex[LEG_COUNT], const float ey[LEG_COUNT], vec3_t f[LEG_COUNT])
+{
+  for (uint8_t l = 0; l < LEG_COUNT; l++)
+  {
+    float side = (l == LEG_FL || l == LEG_BL) ? 1.0f : -1.0f;
+    f[l].x = stance_out_mm + side * (ey[l] - by);
+    f[l].y = stance_fwd[l] + (ex[l] - bx);
+    f[l].z = -act_height_mm;
+  }
+}
+
+OPT_SMALL static void shuffle_cmd(const char *s)
+{
+  static const int16_t lo[3] = { -200, -200, 4 }, hi[3] = { 200, 200, 30 };
+  int16_t keep[3];
+  memcpy(keep, shuf_v, sizeof keep);
+  if (*s != '\0')
+  {
+    shuf_v[1] = 0;                                         /* X <left> alone: no forward part left over from last time */
+    if (!chore_args(s, shuf_v, lo, hi, 3) || (shuf_v[0] == 0 && shuf_v[1] == 0))
+    { memcpy(shuf_v, keep, sizeof keep); uart_puts("usage: X <left mm> [fwd mm [lift mm]]   shuffle: small low steps; - = right / back; up to 200 mm, lift 4..30 (12)\r\n"); return; }
+  }
+  if (shuf_v[0] == 0 && shuf_v[1] == 0) { uart_puts("usage: X <left mm> [fwd mm [lift mm]]\r\n"); return; }
+  if (chore_busy()) return;
+  float big = sqrtf((float)shuf_v[0] * (float)shuf_v[0] + (float)shuf_v[1] * (float)shuf_v[1]);
+  int   n   = (int)ceilf(big / SHUF_MAX_MM - 0.001f);
+  float vx  = (float)shuf_v[1] / (float)n, vy = (float)shuf_v[0] / (float)n, lift = (float)shuf_v[2];
+  float sg  = (vy >= 0.0f) ? 1.0f : -1.0f;                 /* first pair: the feet on the side it is going to (+1 = left) */
+  uint8_t first[2], second[2];
+  if (sg > 0.0f) { first[0] = LEG_BL; first[1] = LEG_FL; second[0] = LEG_BR; second[1] = LEG_FR; }
+  else           { first[0] = LEG_BR; first[1] = LEG_FR; second[0] = LEG_BL; second[1] = LEG_FL; }
+  float ex[LEG_COUNT] = { 0, 0, 0, 0 }, ey[LEG_COUNT] = { 0, 0, 0, 0 };
+  vec3_t f[LEG_COUNT];
+  uart_printf("shuffle: %d mm %s, %d mm %s: %d cycle%s of %d / %d mm, feet lifted %d mm\r\n",
+              abs(shuf_v[0]), shuf_v[0] >= 0 ? "left" : "right", abs(shuf_v[1]), shuf_v[1] >= 0 ? "forward" : "back",
+              n, n == 1 ? "" : "s", round_i(fabsf(vy)), round_i(fabsf(vx)), shuf_v[2]);
+  act_begin("shuffle", (uint16_t)n);
+  act_pre.ms = 300;
+  float bx = -SHUF_BACK_MM, by = -sg * SHUF_LEAN_MM;       /* lean away from the first pair */
+  shuf_feet(bx, by, ex, ey, f);  act_add(f, 250, 1);
+  for (uint8_t half = 0; half < 2; half++)
+  {
+    const uint8_t *pair = half ? second : first;
+    for (uint8_t i = 0; i < 2; i++)
+    {
+      uint8_t l = pair[i];
+      ex[l] = 0.5f * vx; ey[l] = 0.5f * vy;
+      shuf_feet(bx, by, ex, ey, f);  f[l].z += lift;  act_add(f, 130, 0);     /* up and half way */
+      ex[l] = vx; ey[l] = vy;
+      shuf_feet(bx, by, ex, ey, f);  act_add(f, 130, 0);                       /* down at the new place */
+    }
+    if (half == 0)
+    {
+      bx = vx - SHUF_BACK_MM; by = vy + sg * SHUF_LEAN_MM; /* over to the far side: the second pair is now unloaded */
+      shuf_feet(bx, by, ex, ey, f);  act_add(f, 350, 1);
+    }
+  }
+  bx = vx; by = vy;
+  shuf_feet(bx, by, ex, ey, f);  act_add(f, 250, 1);       /* centred over the feet again: the stance, one step over */
+  chore_step = NULL;
+  if (!chore_check(1)) { act_count = 0; memcpy(shuf_v, keep, sizeof keep); return; }
+  chore_go('X');
+}
+
 static void cmd_help(void)
 {
   uart_puts("\r\nServo: s<n> select   + - / > < step 10 / 50 us   p<us> pulse   a<us> all   l list\r\n"
@@ -2011,12 +2356,16 @@ static void cmd_help(void)
             "Pose:  x list   x<n> go   n stand (stance)   c calibration neutral   t<ms> move time\r\n"
             "IK (leg frame mm: x out, y fwd, z up): f<L> x y z   F x y z all   h<mm> [out] height   k print feet\r\n"
             "Walk:  w list   w<n> [cycles]   d demo   z stop   q list cute moves   q<n> [cycles]\r\n"
-            "       D drive mode (keys)   W <mm> [deg] path   y<deg> turn   Y<pct> ground gain (100)\r\n"
+            "       D drive mode (keys)   W <mm> [deg] path   X <left mm> [fwd mm [lift]] shuffle (small low steps, - = right / back)   y<deg> turn   Y<pct> ground gain (100)\r\n"
             "       v<ms> creep phase (300)   V<ms> trot phase (250)   U<mm> trot lift (18)   P<mm> trot press (5)   i <ext> [crouch] [hold] hop shape\r\n"
             "       r<mm> stride (40)   u<mm> lift (40)   e[mm] X stance (40) / auto   b<mm> lean fwd (0)   o<L> lift test   S<mm> balance margin (18)   C<x> <y> weight offset   G show all walk settings\r\n"
             "       B <height> [hold ms] press: body down with the feet where they stand, hold, back up\r\n"
             "       T <fwd %> <turn %> steer the walk (camera tracking): repeat every second or it stops; T 0 0 stops\r\n"
             "       m<deg> hip swing toward body middle (40): widen to probe the mechanical limit\r\n"
+            "Body:  Q dx dy dz [roll pitch yaw] hold the body at this pose over the planted feet (mm, deg; pitch + = nose down)\r\n"
+            "Chores (scripted, the object must lie where the numbers say; A? K? show them):\r\n"
+            "       A [ahead out ahead2 out2 [top [leg [back side low [pace]]]]] leg swipe: a front foot comes down on the object and drags it in\r\n"
+            "       K [lunge down pitch [gate closed ms]] scoop pick-up   O[us] finger (O alone = open)\r\n"
             "Level: L [gain 1..20] hold the body level from the IMU (z or L0 stops)   I print IMU tilt\r\n"
             "Lines end with Enter; + - < > act at once.   ? help\r\n\r\n");
 }
@@ -2200,6 +2549,10 @@ static void cmd_execute(const char *line)
       drive_path((float)dist, (float)deg);
       break;
     }
+    case 'X':   /* X <left mm> [fwd mm [lift mm]]: shuffle, small low steps (- = right / back) */
+      if (line[1] == '\0') { uart_puts("usage: X <left mm> [fwd mm [lift mm]]   shuffle: small low steps; - = right / back\r\n"); break; }
+      shuffle_cmd(&line[1]);
+      break;
     case 'Y':   /* Y<pct>: ground gain for W and y, measured / commanded */
       if (arg == -1 && line[1] == '\0') { uart_printf("gain %u%%   Y<pct> sets it: 100 x measured / commanded, 20..150\r\n", drive_eff_pct); break; }
       if (arg < 20 || arg > 150) { uart_puts("pct must be 20..150\r\n"); break; }
@@ -2360,6 +2713,18 @@ static void cmd_execute(const char *line)
       uart_printf("body pose: %ld fwd, %ld left, %ld up mm; roll %ld, pitch %ld, yaw %ld deg; held (n = stand)\r\n", v[0], v[1], v[2], v[3], v[4], v[5]);
       break;
     }
+    case 'A':   /* A [ahead out ahead2 out2 [top [leg [back side low [pace]]]]]: leg swipe, one front leg drags an object in */
+      swipe_cmd(&line[1]);
+      break;
+    case 'K':   /* K [lunge down pitch [gate closed ms]]: scoop pick-up */
+      pick_cmd(&line[1]);
+      break;
+    case 'O':   /* O[us]: scoop finger, O alone = open (straight out) */
+      if (line[1] != '\0' && (arg < 500 || arg > 2500)) { uart_puts("usage: O[us]   finger pulse 500..2500; O alone opens it\r\n"); break; }
+      fing_on = 0; chore_kf = -1;
+      board_servo_write(FINGER_OUT, (line[1] == '\0') ? FINGER_OPEN_US : (uint32_t)arg);
+      uart_printf("finger %ld us\r\n", (line[1] == '\0') ? (long)FINGER_OPEN_US : (long)arg);
+      break;
     case 'G':   /* G: every walk setting on two lines, changing nothing */
       uart_printf("h%d %d (height, feet out)   e%s%d (spread)   b%d (lean)   m%d (hip swing to middle)\r\n",
                   round_i(act_height_mm), round_i(stance_out_mm), stance_is_auto ? " auto, was " : "", round_i(stance_spread_mm),
