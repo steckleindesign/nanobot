@@ -1,0 +1,58 @@
+{
+ "slug": "sprawl_pushrod_flat",
+ "top_label": "second board (on pillars above the lid and main board)",
+ "top_z": 67.2,
+ "surface_cm2": 60.8,
+ "clear_of_stacks_cm2": 60.8,
+ "clear_of_stacks_pct": 100,
+ "rect_clear_of_stacks_mm": [
+  100.5,
+  60.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -50.44228769375485,
+   50.05771230624515
+  ],
+  "y": [
+   -30.44228769375485,
+   30.05771230624515
+  ]
+ },
+ "never_reached_cm2": 60.8,
+ "never_reached_pct": 100,
+ "rect_never_reached_mm": [
+  100.5,
+  60.5
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -50.44228769375485,
+   50.05771230624515
+  ],
+  "y": [
+   -30.44228769375485,
+   30.05771230624515
+  ]
+ },
+ "height_mm": -22.7,
+ "ref_label": "top of the knee servos (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -70.0,
+   90.0,
+   3.018867924528302
+  ],
+  "knee": [
+   -45.0,
+   75.0,
+   5.0
+  ],
+  "ankle": [
+   -20.0,
+   80.0,
+   5.0
+  ]
+ },
+ "poses": 345820
+}

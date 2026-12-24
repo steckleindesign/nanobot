@@ -1,0 +1,58 @@
+{
+ "slug": "sprawl_swinging_hip",
+ "top_label": "top plate",
+ "top_z": 39.5,
+ "surface_cm2": 120.0,
+ "clear_of_stacks_cm2": 120.0,
+ "clear_of_stacks_pct": 100,
+ "rect_clear_of_stacks_mm": [
+  118.5,
+  74.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -59.09129928622704,
+   59.40870071377296
+  ],
+  "y": [
+   -37.09129928622701,
+   37.40870071377299
+  ]
+ },
+ "never_reached_cm2": 69.8,
+ "never_reached_pct": 58,
+ "rect_never_reached_mm": [
+  71.0,
+  59.0
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -35.59129928622704,
+   35.40870071377296
+  ],
+  "y": [
+   -29.591299286227013,
+   29.408700713772987
+  ]
+ },
+ "height_mm": -3.0,
+ "ref_label": "top of the hip servos' discs (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -101.0,
+   83.0,
+   2.875
+  ],
+  "knee": [
+   -144.0,
+   132.0,
+   6.0
+  ],
+  "ankle": [
+   -13.0,
+   120.0,
+   7.0
+  ]
+ },
+ "poses": 256884
+}

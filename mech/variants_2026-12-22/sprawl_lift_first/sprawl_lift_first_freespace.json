@@ -1,0 +1,58 @@
+{
+ "slug": "sprawl_lift_first",
+ "top_label": "second board (top board)",
+ "top_z": 42.1,
+ "surface_cm2": 60.8,
+ "clear_of_stacks_cm2": 60.8,
+ "clear_of_stacks_pct": 100,
+ "rect_clear_of_stacks_mm": [
+  100.5,
+  60.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -50.14884003131144,
+   50.35115996868856
+  ],
+  "y": [
+   -30.19884003131145,
+   30.30115996868855
+  ]
+ },
+ "never_reached_cm2": 60.8,
+ "never_reached_pct": 100,
+ "rect_never_reached_mm": [
+  100.5,
+  60.5
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -50.14884003131144,
+   50.35115996868856
+  ],
+  "y": [
+   -30.19884003131145,
+   30.30115996868855
+  ]
+ },
+ "height_mm": -12.4,
+ "ref_label": "top of the lift brackets (hip stacks), drawn stance",
+ "ranges": {
+  "lift": [
+   -90.0,
+   44.0,
+   2.9777777748000003
+  ],
+  "swing": [
+   -22.0,
+   111.0,
+   6.999999993
+  ],
+  "shin": [
+   -25.0,
+   120.0,
+   4.9999999950000005
+  ]
+ },
+ "poses": 114268
+}

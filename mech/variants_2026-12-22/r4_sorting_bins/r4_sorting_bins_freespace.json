@@ -1,0 +1,58 @@
+{
+ "slug": "r4_sorting_bins",
+ "top_label": "mouths of the two bins",
+ "top_z": 65.5,
+ "surface_cm2": 155.8,
+ "clear_of_stacks_cm2": 155.8,
+ "clear_of_stacks_pct": 100,
+ "rect_clear_of_stacks_mm": [
+  103.5,
+  61.0
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -51.79728522564878,
+   51.70271477435122
+  ],
+  "y": [
+   -62.29728522564875,
+   -1.29728522564875
+  ]
+ },
+ "never_reached_cm2": 13.2,
+ "never_reached_pct": 8,
+ "rect_never_reached_mm": [
+  14.5,
+  13.0
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -7.797285225648778,
+   6.702714774351222
+  ],
+  "y": [
+   1.20271477435125,
+   14.20271477435125
+  ]
+ },
+ "height_mm": 0.0,
+ "ref_label": "top of the knee servos = bins' rim",
+ "ranges": {
+  "hip": [
+   -6.0,
+   120.0,
+   3.0
+  ],
+  "knee": [
+   -36.0,
+   112.0,
+   4.0
+  ],
+  "ankle": [
+   -119.0,
+   119.0,
+   7.0
+  ]
+ },
+ "poses": 235472
+}

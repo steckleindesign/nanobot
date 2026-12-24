@@ -1,0 +1,58 @@
+{
+ "slug": "r4_boards_on_edge",
+ "top_label": "basket mouth",
+ "top_z": 65.5,
+ "surface_cm2": 119.7,
+ "clear_of_stacks_cm2": 119.7,
+ "clear_of_stacks_pct": 100,
+ "rect_clear_of_stacks_mm": [
+  101.0,
+  99.0
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -50.583753317804025,
+   50.416246682195975
+  ],
+  "y": [
+   -49.58375331780404,
+   49.41624668219596
+  ]
+ },
+ "never_reached_cm2": 2.2,
+ "never_reached_pct": 2,
+ "rect_never_reached_mm": [
+  7.0,
+  16.0
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -4.083753317804025,
+   2.9162466821959754
+  ],
+  "y": [
+   -8.083753317804039,
+   7.916246682195961
+  ]
+ },
+ "height_mm": 0.0,
+ "ref_label": "top of the knee servos = basket rim",
+ "ranges": {
+  "hip": [
+   -6.0,
+   120.0,
+   3.0
+  ],
+  "knee": [
+   -36.0,
+   112.0,
+   4.0
+  ],
+  "ankle": [
+   -119.0,
+   119.0,
+   7.0
+  ]
+ },
+ "poses": 235472
+}

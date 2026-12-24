@@ -1,0 +1,58 @@
+{
+ "slug": "sprawl_double_thigh",
+ "top_label": "second board (top board)",
+ "top_z": 67.2,
+ "surface_cm2": 60.8,
+ "clear_of_stacks_cm2": 60.8,
+ "clear_of_stacks_pct": 100,
+ "rect_clear_of_stacks_mm": [
+  100.5,
+  60.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -50.088161705429684,
+   50.411838294570316
+  ],
+  "y": [
+   -30.088161705429656,
+   30.411838294570344
+  ]
+ },
+ "never_reached_cm2": 58.2,
+ "never_reached_pct": 96,
+ "rect_never_reached_mm": [
+  83.5,
+  60.5
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -41.588161705429684,
+   41.911838294570316
+  ],
+  "y": [
+   -30.088161705429656,
+   30.411838294570344
+  ]
+ },
+ "height_mm": -26.7,
+ "ref_label": "top of the hip brackets (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -94.0,
+   61.0,
+   2.980769227788462
+  ],
+  "knee": [
+   -96.0,
+   88.0,
+   4.5999999954
+  ],
+  "ankle": [
+   -91.0,
+   104.0,
+   6.4999999935
+  ]
+ },
+ "poses": 278360
+}

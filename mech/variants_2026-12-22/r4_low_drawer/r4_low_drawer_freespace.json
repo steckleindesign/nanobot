@@ -1,0 +1,58 @@
+{
+ "slug": "r4_low_drawer",
+ "top_label": "lid, drawer window included",
+ "top_z": 35.0,
+ "surface_cm2": 231.2,
+ "clear_of_stacks_cm2": 220.0,
+ "clear_of_stacks_pct": 95,
+ "rect_clear_of_stacks_mm": [
+  99.5,
+  180.0
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -49.938112566612006,
+   49.561887433387994
+  ],
+  "y": [
+   -89.938112566612,
+   90.061887433388
+  ]
+ },
+ "never_reached_cm2": 187.2,
+ "never_reached_pct": 81,
+ "rect_never_reached_mm": [
+  93.0,
+  181.0
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -48.938112566612006,
+   44.061887433387994
+  ],
+  "y": [
+   -90.438112566612,
+   90.561887433388
+  ]
+ },
+ "height_mm": 4.5,
+ "ref_label": "top of the hip brackets",
+ "ranges": {
+  "hip": [
+   -78.0,
+   99.0,
+   2.95
+  ],
+  "knee": [
+   -93.0,
+   87.0,
+   6.0
+  ],
+  "ankle": [
+   -113.0,
+   115.0,
+   7.0
+  ]
+ },
+ "poses": 257424
+}

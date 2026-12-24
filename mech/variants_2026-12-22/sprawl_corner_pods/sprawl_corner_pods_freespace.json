@@ -1,0 +1,58 @@
+{
+ "slug": "sprawl_corner_pods",
+ "top_label": "box top (rim, with the second board inside)",
+ "top_z": 37.8,
+ "surface_cm2": 84.4,
+ "clear_of_stacks_cm2": 84.4,
+ "clear_of_stacks_pct": 100,
+ "rect_clear_of_stacks_mm": [
+  106.5,
+  66.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -53.496515327985236,
+   53.003484672014764
+  ],
+  "y": [
+   -33.496515327985264,
+   33.003484672014736
+  ]
+ },
+ "never_reached_cm2": 84.4,
+ "never_reached_pct": 100,
+ "rect_never_reached_mm": [
+  106.5,
+  66.5
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -53.496515327985236,
+   53.003484672014764
+  ],
+  "y": [
+   -33.496515327985264,
+   33.003484672014736
+  ]
+ },
+ "height_mm": 2.7,
+ "ref_label": "top of the hip brackets (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -95.0,
+   95.0,
+   3.015873012857143
+  ],
+  "knee": [
+   -98.0,
+   90.0,
+   4.699999995300001
+  ],
+  "ankle": [
+   -101.0,
+   157.0,
+   6.4499999935500005
+  ]
+ },
+ "poses": 441092
+}

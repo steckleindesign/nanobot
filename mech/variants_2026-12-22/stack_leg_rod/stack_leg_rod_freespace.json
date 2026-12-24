@@ -1,0 +1,58 @@
+{
+ "slug": "stack_leg_rod",
+ "top_label": "lid",
+ "top_z": 35.0,
+ "surface_cm2": 107.4,
+ "clear_of_stacks_cm2": 16.6,
+ "clear_of_stacks_pct": 15,
+ "rect_clear_of_stacks_mm": [
+  23.0,
+  19.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -84.18931195443307,
+   -61.189311954433066
+  ],
+  "y": [
+   -9.770742249723781,
+   9.729257750276219
+  ]
+ },
+ "never_reached_cm2": 12.2,
+ "never_reached_pct": 11,
+ "rect_never_reached_mm": [
+  20.0,
+  19.5
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -84.18931195443307,
+   -64.18931195443307
+  ],
+  "y": [
+   -9.770742249723781,
+   9.729257750276219
+  ]
+ },
+ "height_mm": 30.5,
+ "ref_label": "top of the knee and ankle servos (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -6.0,
+   119.0,
+   2.9761904761904763
+  ],
+  "knee": [
+   -62.0,
+   115.0,
+   5.057142857142857
+  ],
+  "ankle": [
+   20.0,
+   127.0,
+   5.095238095238095
+  ]
+ },
+ "poses": 415040
+}

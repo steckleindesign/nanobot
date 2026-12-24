@@ -1,0 +1,58 @@
+{
+ "slug": "chassis_concept",
+ "top_label": "main board on its posts",
+ "top_z": 43.6,
+ "surface_cm2": 60.8,
+ "clear_of_stacks_cm2": 60.8,
+ "clear_of_stacks_pct": 100,
+ "rect_clear_of_stacks_mm": [
+  100.5,
+  60.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -50.41256214563552,
+   50.08743785436448
+  ],
+  "y": [
+   -30.412562145635547,
+   30.087437854364453
+  ]
+ },
+ "never_reached_cm2": 57.0,
+ "never_reached_pct": 94,
+ "rect_never_reached_mm": [
+  87.0,
+  52.0
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -43.41256214563552,
+   43.58743785436448
+  ],
+  "y": [
+   -25.912562145635547,
+   26.087437854364453
+  ]
+ },
+ "height_mm": -2.6,
+ "ref_label": "top of the knee servos (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -60.0,
+   90.0,
+   3.0
+  ],
+  "knee": [
+   -40.0,
+   80.0,
+   5.0
+  ],
+  "ankle": [
+   -25.0,
+   120.0,
+   5.0
+  ]
+ },
+ "poses": 158308
+}

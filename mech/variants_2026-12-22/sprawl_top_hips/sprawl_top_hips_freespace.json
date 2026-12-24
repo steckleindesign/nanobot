@@ -1,0 +1,58 @@
+{
+ "slug": "sprawl_top_hips",
+ "top_label": "second board (top board)",
+ "top_z": 31.2,
+ "surface_cm2": 60.8,
+ "clear_of_stacks_cm2": 59.7,
+ "clear_of_stacks_pct": 98,
+ "rect_clear_of_stacks_mm": [
+  100.5,
+  51.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -50.092985603165005,
+   50.407014396834995
+  ],
+  "y": [
+   -25.74298560316501,
+   25.75701439683499
+  ]
+ },
+ "never_reached_cm2": 59.7,
+ "never_reached_pct": 98,
+ "rect_never_reached_mm": [
+  100.5,
+  51.5
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -50.092985603165005,
+   50.407014396834995
+  ],
+  "y": [
+   -25.74298560316501,
+   25.75701439683499
+  ]
+ },
+ "height_mm": 9.3,
+ "ref_label": "top of the hip brackets (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -19.0,
+   110.0,
+   2.999999997
+  ],
+  "knee": [
+   -110.0,
+   61.0,
+   4.4999999955000005
+  ],
+  "ankle": [
+   -26.0,
+   150.0,
+   5.4999999945
+  ]
+ },
+ "poses": 233556
+}

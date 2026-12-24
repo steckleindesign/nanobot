@@ -1,0 +1,58 @@
+{
+ "slug": "sprawl_spider_long",
+ "top_label": "top frame",
+ "top_z": 34.5,
+ "surface_cm2": 100.8,
+ "clear_of_stacks_cm2": 94.6,
+ "clear_of_stacks_pct": 94,
+ "rect_clear_of_stacks_mm": [
+  105.5,
+  65.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -52.98362617901407,
+   52.51637382098593
+  ],
+  "y": [
+   -32.98362617901404,
+   32.51637382098596
+  ]
+ },
+ "never_reached_cm2": 0.2,
+ "never_reached_pct": 0,
+ "rect_never_reached_mm": [
+  4.0,
+  3.0
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -1.9836261790140668,
+   2.016373820985933
+  ],
+  "y": [
+   -1.4836261790140384,
+   1.5163738209859616
+  ]
+ },
+ "height_mm": 6.0,
+ "ref_label": "top of the hip brackets (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -94.0,
+   94.0,
+   2.9841269811428575
+  ],
+  "knee": [
+   -95.0,
+   95.0,
+   4.9999999950000005
+  ],
+  "ankle": [
+   -158.0,
+   99.0,
+   6.945945939
+  ]
+ },
+ "poses": 389636
+}

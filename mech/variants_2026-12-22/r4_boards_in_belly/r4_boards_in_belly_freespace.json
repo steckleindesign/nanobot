@@ -1,0 +1,58 @@
+{
+ "slug": "r4_boards_in_belly",
+ "top_label": "clamp ring and the basket well inside it",
+ "top_z": 35.0,
+ "surface_cm2": 125.2,
+ "clear_of_stacks_cm2": 96.8,
+ "clear_of_stacks_pct": 77,
+ "rect_clear_of_stacks_mm": [
+  70.0,
+  90.0
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -34.94456676301286,
+   35.05543323698714
+  ],
+  "y": [
+   -44.79744784232251,
+   45.20255215767749
+  ]
+ },
+ "never_reached_cm2": 0.0,
+ "never_reached_pct": 0,
+ "rect_never_reached_mm": [
+  0.0,
+  0.0
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -145.94456676301286,
+   -145.94456676301286
+  ],
+  "y": [
+   -120.79744784232251,
+   -120.79744784232251
+  ]
+ },
+ "height_mm": 30.5,
+ "ref_label": "top of the knee servos (hip stacks) = basket rim",
+ "ranges": {
+  "hip": [
+   -6.0,
+   133.0,
+   2.9574468085106385
+  ],
+  "knee": [
+   -36.0,
+   112.0,
+   4.0
+  ],
+  "ankle": [
+   -119.0,
+   119.0,
+   7.0
+  ]
+ },
+ "poses": 262852
+}

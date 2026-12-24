@@ -1,0 +1,58 @@
+{
+ "slug": "sprawl_board_chassis",
+ "top_label": "second board (on pillars above the main board)",
+ "top_z": 60.5,
+ "surface_cm2": 60.8,
+ "clear_of_stacks_cm2": 60.8,
+ "clear_of_stacks_pct": 100,
+ "rect_clear_of_stacks_mm": [
+  100.5,
+  60.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -50.41256214563555,
+   50.08743785436445
+  ],
+  "y": [
+   -30.412562145635547,
+   30.087437854364453
+  ]
+ },
+ "never_reached_cm2": 60.8,
+ "never_reached_pct": 100,
+ "rect_never_reached_mm": [
+  100.5,
+  60.5
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -50.41256214563555,
+   50.08743785436445
+  ],
+  "y": [
+   -30.412562145635547,
+   30.087437854364453
+  ]
+ },
+ "height_mm": -19.5,
+ "ref_label": "top of the knee servos (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -61.0,
+   96.0,
+   3.019230769230769
+  ],
+  "knee": [
+   -59.0,
+   59.0,
+   4.916666666666667
+  ],
+  "ankle": [
+   -29.0,
+   150.0,
+   6.884615384615385
+  ]
+ },
+ "poses": 148616
+}

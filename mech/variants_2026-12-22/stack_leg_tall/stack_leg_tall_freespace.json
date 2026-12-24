@@ -1,0 +1,58 @@
+{
+ "slug": "stack_leg_tall",
+ "top_label": "lid",
+ "top_z": 35.0,
+ "surface_cm2": 107.6,
+ "clear_of_stacks_cm2": 77.2,
+ "clear_of_stacks_pct": 72,
+ "rect_clear_of_stacks_mm": [
+  72.5,
+  66.5
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -36.2790675395795,
+   36.2209324604205
+  ],
+  "y": [
+   -33.12906753957951,
+   33.37093246042049
+  ]
+ },
+ "never_reached_cm2": 0.0,
+ "never_reached_pct": 0,
+ "rect_never_reached_mm": [
+  0.0,
+  0.0
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -142.2790675395795,
+   -142.2790675395795
+  ],
+  "y": [
+   -117.12906753957951,
+   -117.12906753957951
+  ]
+ },
+ "height_mm": 30.5,
+ "ref_label": "top of the knee servos (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -6.0,
+   158.0,
+   2.981818181818182
+  ],
+  "knee": [
+   -66.0,
+   117.0,
+   4.945945945945946
+  ],
+  "ankle": [
+   -118.0,
+   119.0,
+   6.970588235294118
+  ]
+ },
+ "poses": 306660
+}

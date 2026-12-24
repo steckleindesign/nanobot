@@ -1,0 +1,58 @@
+{
+ "slug": "sprawl_flat_leg",
+ "top_label": "frame with the second board in its window",
+ "top_z": 35.2,
+ "surface_cm2": 106.0,
+ "clear_of_stacks_cm2": 102.6,
+ "clear_of_stacks_pct": 97,
+ "rect_clear_of_stacks_mm": [
+  106.5,
+  58.0
+ ],
+ "rect_clear_of_stacks_at": {
+  "x": [
+   -53.438112566612006,
+   53.061887433387994
+  ],
+  "y": [
+   -29.088112566611983,
+   28.911887433388017
+  ]
+ },
+ "never_reached_cm2": 102.5,
+ "never_reached_pct": 97,
+ "rect_never_reached_mm": [
+  105.0,
+  58.0
+ ],
+ "rect_never_reached_at": {
+  "x": [
+   -52.438112566612006,
+   52.561887433387994
+  ],
+  "y": [
+   -29.088112566611983,
+   28.911887433388017
+  ]
+ },
+ "height_mm": 4.3,
+ "ref_label": "top of the hip brackets (hip stacks), drawn stance",
+ "ranges": {
+  "hip": [
+   -15.0,
+   100.0,
+   2.875
+  ],
+  "knee": [
+   -95.0,
+   88.0,
+   6.1
+  ],
+  "ankle": [
+   -115.0,
+   116.0,
+   7.0
+  ]
+ },
+ "poses": 178108
+}
