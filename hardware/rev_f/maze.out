@@ -1,0 +1,15 @@
+connections 454 in 298 trees; empty terminals []
+clash MODE_P layer 0 23.5 24.6
+clash PD_DP layer B 28.0 48.2
+clash PD_DM layer B 27.1 47.9
+clash EN_P layer 0 23.6 24.4
+clash PD_VDD layer B 25.0 47.3
+iter 0 conflicting nets 45 (no path 0) 20.3s
+iter 1 conflicting nets 29 (no path 0) 30.7s
+iter 2 conflicting nets 29 (no path 0) 46.4s
+...
+iter 76 conflicting nets 4 (no path 0) 665.2s
+iter 77 conflicting nets 4 (no path 0) 671.5s
+iter 78 conflicting nets 4 (no path 0) 678.0s
+iter 79 conflicting nets 5 (no path 0) 683.0s
+no path: []

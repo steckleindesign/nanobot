@@ -1,0 +1,274 @@
+Ref,Value,Footprint,LCSC candidate (unverified),Sheet,Area estimate mm2
+BZ401,MLT-8530,revf:Buzzer_MLT-8530_8.5x8.5mm,,io,72
+C101,100n 50V,Capacitor_SMD:C_0603_1608Metric,,power_in,4.4
+C102,100n,Capacitor_SMD:C_0402_1005Metric,,power_in,1.9
+C103,100u 35V,Capacitor_SMD:CP_Elec_6.3x7.7,,power_in,53
+C104,100u 35V,Capacitor_SMD:CP_Elec_6.3x7.7,,power_in,53
+C105,1u 50V,Capacitor_SMD:C_0603_1608Metric,,power_in,4.4
+C106,1u 50V,Capacitor_SMD:C_0603_1608Metric,,power_in,4.4
+C107,3.3n 50V,Capacitor_SMD:C_0402_1005Metric,,power_in,1.9
+C108,2.2n,Capacitor_SMD:C_0402_1005Metric,,power_in,1.9
+C109,10n,Capacitor_SMD:C_0402_1005Metric,,power_in,1.9
+C110,1u 50V,Capacitor_SMD:C_0603_1608Metric,,power_in,4.4
+C201,22u 35V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C202,22u 35V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C203,100n 50V,Capacitor_SMD:C_0603_1608Metric,,bucks,4.4
+C204,47n,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C205,100n 50V,Capacitor_SMD:C_0603_1608Metric,,bucks,4.4
+C206,150p,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C207,22u 25V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C208,22u 25V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C209,22u 25V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C210,330u 10V,Capacitor_SMD:CP_Elec_6.3x7.7,,bucks,53
+C211,100n,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C212,22u 35V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C213,22u 35V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C214,100n 50V,Capacitor_SMD:C_0603_1608Metric,,bucks,4.4
+C215,47n,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C216,100n 50V,Capacitor_SMD:C_0603_1608Metric,,bucks,4.4
+C217,150p,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C218,22u 25V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C219,22u 25V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C220,22u 25V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C221,330u 10V,Capacitor_SMD:CP_Elec_6.3x7.7,,bucks,53
+C222,100n,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C223,22u 35V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C224,22u 35V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C225,100n 50V,Capacitor_SMD:C_0603_1608Metric,,bucks,4.4
+C226,47n,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C227,100n 50V,Capacitor_SMD:C_0603_1608Metric,,bucks,4.4
+C228,150p,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C229,22u 25V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C230,22u 25V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C231,22u 25V,Capacitor_SMD:C_1210_3225Metric,,bucks,14
+C232,100n,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C233,10u 16V,Capacitor_SMD:C_0805_2012Metric,,bucks,6.5
+C234,6.8p,Capacitor_SMD:C_0402_1005Metric,,bucks,1.9
+C235,10u 16V,Capacitor_SMD:C_0805_2012Metric,,bucks,6.5
+C236,10u 16V,Capacitor_SMD:C_0805_2012Metric,,bucks,6.5
+C301,3.3n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C302,22n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C303,10n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C304,1u 16V,Capacitor_SMD:C_0603_1608Metric,,legs,4.4
+C305,22u 10V,Capacitor_SMD:C_0805_2012Metric,,legs,6.5
+C306,3.3n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C307,22n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C308,10n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C309,1u 16V,Capacitor_SMD:C_0603_1608Metric,,legs,4.4
+C310,22u 10V,Capacitor_SMD:C_0805_2012Metric,,legs,6.5
+C311,3.3n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C312,22n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C313,10n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C314,1u 16V,Capacitor_SMD:C_0603_1608Metric,,legs,4.4
+C315,22u 10V,Capacitor_SMD:C_0805_2012Metric,,legs,6.5
+C316,3.3n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C317,22n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C318,10n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C319,1u 16V,Capacitor_SMD:C_0603_1608Metric,,legs,4.4
+C320,22u 10V,Capacitor_SMD:C_0805_2012Metric,,legs,6.5
+C321,3.3n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C322,22n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C323,10n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C324,1u 16V,Capacitor_SMD:C_0603_1608Metric,,legs,4.4
+C325,22u 10V,Capacitor_SMD:C_0805_2012Metric,,legs,6.5
+C326,3.3n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C327,22n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C328,1u 16V,Capacitor_SMD:C_0603_1608Metric,,legs,4.4
+C329,22u 10V,Capacitor_SMD:C_0805_2012Metric,,legs,6.5
+C330,100n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C331,100n,Capacitor_SMD:C_0402_1005Metric,,legs,1.9
+C401,10n,Capacitor_SMD:C_0402_1005Metric,,io,1.9
+C402,100n,Capacitor_SMD:C_0402_1005Metric,,io,1.9
+C403,22u 10V,Capacitor_SMD:C_0805_2012Metric,,io,6.5
+C404,10n,Capacitor_SMD:C_0402_1005Metric,,io,1.9
+C405,100n,Capacitor_SMD:C_0402_1005Metric,,io,1.9
+C406,22u 10V,Capacitor_SMD:C_0805_2012Metric,,io,6.5
+C407,10n,Capacitor_SMD:C_0402_1005Metric,,io,1.9
+C408,100n,Capacitor_SMD:C_0402_1005Metric,,io,1.9
+C409,22u 10V,Capacitor_SMD:C_0805_2012Metric,,io,6.5
+C410,100n,Capacitor_SMD:C_0402_1005Metric,,io,1.9
+C411,100n,Capacitor_SMD:C_0402_1005Metric,,io,1.9
+C412,22u 10V,Capacitor_SMD:C_0805_2012Metric,,io,6.5
+C413,22u 10V,Capacitor_SMD:C_0805_2012Metric,,io,6.5
+C501,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C502,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C503,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C504,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C505,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C506,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C507,4.7u,Capacitor_SMD:C_0603_1608Metric,,mcu,4.4
+C508,1u,Capacitor_SMD:C_0603_1608Metric,,mcu,4.4
+C509,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C510,10p,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C511,10p,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C512,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C513,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+C514,2.2u,Capacitor_SMD:C_0603_1608Metric,,mcu,4.4
+C515,1u 16V,Capacitor_SMD:C_0603_1608Metric,,mcu,4.4
+C516,100n,Capacitor_SMD:C_0402_1005Metric,,mcu,1.9
+D101,SMBJ24CA,Diode_SMD:D_SMB,,power_in,27.5
+D102,SMBJ20A,Diode_SMD:D_SMB,,power_in,27.5
+D103,SMBJ20A,Diode_SMD:D_SMB,,power_in,27.5
+D201,B5819W,Diode_SMD:D_SOD-123,,bucks,10
+D202,B5819W,Diode_SMD:D_SOD-123,,bucks,10
+D301,PESD5V0S1BA,Diode_SMD:D_SOD-323,,legs,5.8
+D302,PESD5V0S1BA,Diode_SMD:D_SOD-323,,legs,5.8
+D401,1N4148W,Diode_SMD:D_SOD-123,,io,10
+D501,green,LED_SMD:LED_0603_1608Metric,,mcu,4.4
+D502,red,LED_SMD:LED_0603_1608Metric,,mcu,4.4
+D503,blue,LED_SMD:LED_0603_1608Metric,,mcu,4.4
+F101,15A,Fuse:Fuse_Littelfuse-NANO2-451_453,,power_in,26
+F401,PTC 0.75A,Fuse:Fuse_1206_3216Metric,,io,10.5
+F402,PTC 0.75A,Fuse:Fuse_1206_3216Metric,,io,10.5
+FB501,600R@100M,Inductor_SMD:L_0603_1608Metric,,mcu,4.4
+J1,XT30PW-M,Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,,power_in,135
+J2,USB-C PD IN,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,,power_in,71
+J3,USB-C MCU,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,,mcu,71
+J4,SPARE,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,,mcu,39.5
+J5,SWD,Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD,,mcu,38
+J11,LEG 1 BUS A,Connector_JST:JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,,legs,101
+J12,LEG 2 BUS A,Connector_JST:JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,,legs,101
+J13,LEG 3 BUS B,Connector_JST:JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,,legs,101
+J14,LEG 4 BUS B,Connector_JST:JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,,legs,101
+J15,PORT 5 BUS B,Connector_JST:JST_EH_S3B-EH_1x03_P2.50mm_Horizontal,,legs,101
+J21,CLAW 1,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal,,io,106
+J22,CLAW 2,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Horizontal,,io,106
+J23,NOSE TOOL,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Horizontal,,io,137
+J24,LIGHT 1,Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,,io,59
+J25,LIGHT 2,Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,,io,59
+J31,PI 1,Connector_JST:JST_GH_SM07B-GHS-TB_1x07-1MP_P1.25mm_Horizontal,,io,72
+J32,PI 2,Connector_JST:JST_GH_SM07B-GHS-TB_1x07-1MP_P1.25mm_Horizontal,,io,72
+J41,TOF 1,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,,io,27
+J42,TOF 2,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,,io,27
+J43,TOF 3,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,,io,27
+L201,3.3uH 12A,revf:L_7x7mm_H5,,bucks,64
+L202,3.3uH 12A,revf:L_7x7mm_H5,,bucks,64
+L203,3.3uH 12A,revf:L_7x7mm_H5,,bucks,64
+L204,2.2uH 2A,Inductor_SMD:L_Coilcraft_XAL4020-XXX,,bucks,20
+Q101,40V <4mR,Package_TO_SOT_SMD:TDSON-8-1,,power_in,39
+Q201,2N7002,Package_TO_SOT_SMD:SOT-23,C8545,bucks,10
+Q401,AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,io,10
+Q402,AO3400A,Package_TO_SOT_SMD:SOT-23,C20917,io,10
+Q403,2N7002,Package_TO_SOT_SMD:SOT-23,C8545,io,10
+R101,3m 2W,Resistor_SMD:R_2512_6332Metric,,power_in,28
+R102,2.2k,Resistor_SMD:R_0402_1005Metric,,power_in,1.9
+R103,2.2k,Resistor_SMD:R_0402_1005Metric,,power_in,1.9
+R104,10R,Resistor_SMD:R_0402_1005Metric,,power_in,1.9
+R105,22.6k,Resistor_SMD:R_0402_1005Metric,,power_in,1.9
+R106,470k,Resistor_SMD:R_0402_1005Metric,,power_in,1.9
+R107,53.6k,Resistor_SMD:R_0402_1005Metric,,power_in,1.9
+R108,30k,Resistor_SMD:R_0402_1005Metric,,power_in,1.9
+R109,953R,Resistor_SMD:R_0402_1005Metric,,power_in,1.9
+R110,10k,Resistor_SMD:R_0402_1005Metric,,power_in,1.9
+R201,52.3k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R202,75k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R203,10k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R204,10k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R205,10k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R206,52.3k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R207,75k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R208,10k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R209,10k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R210,10k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R211,52.3k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R212,75k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R213,10k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R214,10k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R215,10k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R216,68k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R217,12k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R218,33k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R219,5.9k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R220,100k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R221,100k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R222,453k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R223,100k,Resistor_SMD:R_0402_1005Metric,,bucks,1.9
+R301,100k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R302,665R,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R303,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R304,100k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R305,665R,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R306,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R307,100k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R308,665R,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R309,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R310,100k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R311,665R,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R312,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R313,100k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R314,665R,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R315,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R316,100k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R317,1.1k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R318,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R319,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R320,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R321,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R322,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R323,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R324,10k,Resistor_SMD:R_0402_1005Metric,,legs,1.9
+R401,50m 1%,Resistor_SMD:R_1206_3216Metric,,io,10.5
+R402,1k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R403,220R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R404,50m 1%,Resistor_SMD:R_1206_3216Metric,,io,10.5
+R405,1k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R406,220R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R407,50m 1%,Resistor_SMD:R_1206_3216Metric,,io,10.5
+R408,1k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R409,220R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R410,10k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R411,1k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R412,100R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R413,4.7k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R414,100R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R415,4.7k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R416,100R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R417,100k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R418,100k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R419,100k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R420,100k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R421,330R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R422,330R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R423,330R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R424,330R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R425,330R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R426,330R,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R427,4.7k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R428,4.7k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R429,4.7k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R430,4.7k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R431,4.7k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R432,4.7k,Resistor_SMD:R_0402_1005Metric,,io,1.9
+R501,4.7k,Resistor_SMD:R_0402_1005Metric,,mcu,1.9
+R502,4.7k,Resistor_SMD:R_0402_1005Metric,,mcu,1.9
+R503,4.7k,Resistor_SMD:R_0402_1005Metric,,mcu,1.9
+R504,5.1k,Resistor_SMD:R_0402_1005Metric,,mcu,1.9
+R505,5.1k,Resistor_SMD:R_0402_1005Metric,,mcu,1.9
+R506,10k,Resistor_SMD:R_0402_1005Metric,,mcu,1.9
+SW201,LEGS OFF-ON,Button_Switch_SMD:SW_SPDT_Shouhan_MSK12C02,,bucks,40
+SW501,RESET,Button_Switch_SMD:SW_SPST_B3U-1000P,,mcu,14
+SW502,BOOT,Button_Switch_SMD:SW_SPST_B3U-1000P,,mcu,14
+U101,LM74700QDBVRQ1,Package_TO_SOT_SMD:SOT-23-6,?,power_in,12
+U102,HUSB238_002DD,Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm,C7471904,power_in,12.3
+U103,TPS259470ARPWR,revf:TI_RPW_QFN-10_2x2mm,?,power_in,6.3
+U104,INA226,Package_SO:VSSOP-10_3x3mm_P0.5mm,C49851,power_in,19
+U201,TPS56A37RPAR,revf:TI_RPA_VQFN-HR-10_3x3mm,?,bucks,12.3
+U202,TPS56A37RPAR,revf:TI_RPA_VQFN-HR-10_3x3mm,?,bucks,12.3
+U203,TPS56A37RPAR,revf:TI_RPA_VQFN-HR-10_3x3mm,?,bucks,12.3
+U204,TLV62569DBVR,Package_TO_SOT_SMD:SOT-23-5,C141836,bucks,12
+U301,TPS259470ARPWR,revf:TI_RPW_QFN-10_2x2mm,?,legs,6.3
+U302,TPS259470ARPWR,revf:TI_RPW_QFN-10_2x2mm,?,legs,6.3
+U303,TPS259470ARPWR,revf:TI_RPW_QFN-10_2x2mm,?,legs,6.3
+U304,TPS259470ARPWR,revf:TI_RPW_QFN-10_2x2mm,?,legs,6.3
+U305,TPS259470ARPWR,revf:TI_RPW_QFN-10_2x2mm,?,legs,6.3
+U306,TPS259470ARPWR,revf:TI_RPW_QFN-10_2x2mm,?,legs,6.3
+U307,SN74LVC2G241DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,?,legs,12
+U308,SN74LVC2G241DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,?,legs,12
+U401,INA180A2IDBVR,Package_TO_SOT_SMD:SOT-23-5,?,io,12
+U402,INA180A2IDBVR,Package_TO_SOT_SMD:SOT-23-5,?,io,12
+U403,INA180A2IDBVR,Package_TO_SOT_SMD:SOT-23-5,?,io,12
+U404,SN74AHCT125PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,io,42
+U501,STM32G474MBT6,Package_QFP:LQFP-80_12x12mm_P0.5mm,?,mcu,210
+U502,ICM-42686-P,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,?,mcu,10.5
+U503,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,C7519,mcu,12
+Y501,16MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,,mcu,11.4

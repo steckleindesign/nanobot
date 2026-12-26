@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "revf")(type "KiCad")(uri "${KIPRJMOD}/revf.pretty")(options "")(descr "rev F footprints"))
+)
