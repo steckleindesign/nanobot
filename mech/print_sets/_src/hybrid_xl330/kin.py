@@ -6,7 +6,7 @@ Body frame = world frame of pose 0 minus its belly height: +x front, +y left, z 
 Angles: hip 0 = straight ahead, + = outward; thigh 0 = level, + = up; shin = thigh + ankle fold, both "in plane".
 """
 import json, base64, pathlib, numpy as np
-SRC = pathlib.Path.home() / "repos/phasealignrobotics-site/img/revf/poses/geometry.js"
+SRC = pathlib.Path(__file__).resolve().parent / "website_model/geometry.js"        # copy taken 2026-12-24 (website commit 8418c4f); the site now shows the new design
 _s = SRC.read_text(); DATA = json.loads(_s[_s.index("{"):_s.rindex("}") + 1])
 NAMES = [m[0] for m in DATA["meshes"]]
 V = [np.frombuffer(base64.b64decode(m[3]), "<i2").reshape(-1, 3) * .01 for m in DATA["meshes"]]

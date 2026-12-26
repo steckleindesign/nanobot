@@ -37,7 +37,7 @@ def box(x0, x1, y0, y1, z0, z1):
     return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
 
 x0, x1 = -c - FRONT_T, BACK_X
-fork = box(x0, x1, -W / 2, W / 2, FORK_Z, -0.2).edges("|Z").fillet(2.0)
+fork = box(x0, x1, -W / 2, W / 2, FORK_Z, -0.2).edges("|Z and <X").fillet(2.0)     # rev C: back corners square (1.9 mm beside the nut slots)
 fork = fork.cut(box(-c, EAR_T + c + SLOT_EXTRA, -W / 2 - 1, W / 2 + 1, -EAR_OUT - 0.4, 1))            # slot for the ear, open at both sides
 zs = -HOLE_BELOW
 fork = fork.cut(box(x0 - 1, 0, -RIB_W / 2, RIB_W / 2, -EAR_OUT - 0.4, 1))                # rib slot in the front cheek
@@ -45,8 +45,9 @@ for hy in (-HOLE_AX / 2, HOLE_AX / 2):
     fork = fork.cut(cq.Workplane("YZ").circle(M2_CLEAR / 2).extrude(x1 - x0 + 2).translate((x0 - 1, hy, zs)))
 import math
 for hy in (-HOLE_AX / 2, HOLE_AX / 2):
-    fork = fork.cut(cq.Workplane("YZ").polygon(6, (NUT_AF + 0.2) / math.cos(math.pi / 6)).extrude(NUT_T + 0.2)
-                    .translate((x1 - NUT_T - 0.2, hy, zs)))
+    fork = fork.cut(cq.Workplane("YZ").polygon(6, (NUT_AF + 0.2) / math.cos(math.pi / 6)).extrude(NUT_T + 0.2).rotate((0, 0, 0), (1, 0, 0), 30)
+                    .translate((x1 - NUT_T - 0.2, hy, zs)))                              # rev C: flats at the sides, and open to the top:
+    fork = fork.cut(box(x1 - NUT_T - 0.2, x1 + 1, hy - (NUT_AF + 0.2) / 2, hy + (NUT_AF + 0.2) / 2, zs, 1))   # the 1.2 mm web over each nut (under the 1.6 mm nylon rule) is gone; the nut drops in from above and the servo case covers it
 z_tip = zs - TIP_DROP
 z_round = FORK_Z - 18.0                                                                  # where the leg has become round
 cx = (x0 + x1) / 2
@@ -63,8 +64,8 @@ for hy in (-HOLE_AX / 2, HOLE_AX / 2):
     servo = servo.cut(cq.Workplane("YZ").circle(2.2).extrude(EAR_T + 2).translate((-1, hy, zs)))
 assert foot.intersect(servo).val().Volume() < 1e-3, "foot overlaps the servo"
 
-cq.exporters.export(foot, "microbot_foot_revB.step")
-cq.exporters.export(foot, "microbot_foot_revB.stl", tolerance=0.01, angularTolerance=0.1)
+cq.exporters.export(foot, "microbot_foot_revC.step")
+cq.exporters.export(foot, "microbot_foot_revC.stl", tolerance=0.01, angularTolerance=0.1)
 bb = foot.val().BoundingBox()
 print("foot %.1f x %.1f x %.1f mm, volume %.0f mm3 = about %.1f g in PLA" % (bb.xlen, bb.ylen, bb.zlen, foot.val().Volume(), foot.val().Volume() * 1.24e-3))
 print("ear slot %.2f mm wide for a %.1f mm ear" % (EAR_T + 2 * c + SLOT_EXTRA, EAR_T))
@@ -93,6 +94,6 @@ views = (("on the servo, from the side (ear edge-on)", 8, -90, True), ("on the s
 for k, (title, elev, azim, s) in enumerate(views):
     ax = fig.add_subplot(2, 3, k + 1, projection="3d")
     draw(ax, tris(foot, ORANGE) + (tris(servo, BLUE) if s else []), elev, azim, title)
-fig.suptitle("Microbot foot rev B (MG958), from Paul's measurements of 2026-12-06. Orange = printed foot, blue = lower end of the foot servo with its lower ear.\n"
+fig.suptitle("Microbot foot rev C (MG958), from Paul's measurements of 2026-12-06. Orange = printed foot, blue = lower end of the foot servo with its lower ear.\n"
              "The fork swallows the ear and butts against the case, two M3 screws + nuts hold it. Tip %.0f mm below the screw." % TIP_DROP, fontsize=12)
-fig.tight_layout(); fig.savefig("microbot_foot_revB.png", dpi=80)
+fig.tight_layout(); fig.savefig("microbot_foot_revC.png", dpi=80)

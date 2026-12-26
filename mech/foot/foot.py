@@ -45,8 +45,9 @@ fork = fork.cut(box(-c, EAR_T + c, -W / 2 - 1, W / 2 + 1, -EAR_OUT - 0.4, 1))   
 zs = -HOLE_BELOW
 fork = fork.cut(cq.Workplane("YZ").circle(M2_CLEAR / 2).extrude(x1 - x0 + 2).translate((x0 - 1, 0, zs)))
 import math
-fork = fork.cut(cq.Workplane("YZ").polygon(6, (NUT_AF + 0.2) / math.cos(math.pi / 6)).extrude(NUT_T + 0.2)
-                .translate((x1 - NUT_T - 0.2, 0, zs)))
+fork = fork.cut(cq.Workplane("YZ").polygon(6, (NUT_AF + 0.2) / math.cos(math.pi / 6)).extrude(NUT_T + 0.2).rotate((0, 0, 0), (1, 0, 0), 30)
+                .translate((x1 - NUT_T - 0.2, 0, zs)))                                   # rev B (2026-12-25, for nylon): flats at the sides, and open to the top:
+fork = fork.cut(box(x1 - NUT_T - 0.2, x1 + 1, -(NUT_AF + 0.2) / 2, (NUT_AF + 0.2) / 2, zs, 1))   # rev A left 0.45 mm of plastic over the nut; the servo case covers the slot
 z_tip = zs - TIP_DROP
 z_round = FORK_Z - 12.0                                                                  # where the leg has become round
 cx = (x0 + x1) / 2
@@ -62,8 +63,8 @@ servo = box(-CASE_FRONT, CASE_BACK, -W / 2, W / 2, 0, 24).union(box(0, EAR_T, -W
 servo = servo.cut(cq.Workplane("YZ").circle(1.0).extrude(EAR_T + 2).translate((-1, 0, zs)))
 assert foot.intersect(servo).val().Volume() < 1e-3, "foot overlaps the servo"
 
-cq.exporters.export(foot, "foot_revA.step")
-cq.exporters.export(foot, "foot_revA.stl", tolerance=0.01, angularTolerance=0.1)
+cq.exporters.export(foot, "foot_revB.step")
+cq.exporters.export(foot, "foot_revB.stl", tolerance=0.01, angularTolerance=0.1)
 bb = foot.val().BoundingBox()
 print("foot %.1f x %.1f x %.1f mm, volume %.0f mm3 = about %.1f g in PETG" % (bb.xlen, bb.ylen, bb.zlen, foot.val().Volume(), foot.val().Volume() * 1.27e-3))
 print("tip %.1f mm below the screw, %.2f mm below the end of the servo case; leg %.0f mm round; screw M2 x 12 + nut" % (zs - bb.zmin, -bb.zmin, LEG_D))
@@ -91,6 +92,6 @@ views = (("on the servo, from the side (ear edge-on)", 8, -90, True), ("on the s
 for k, (title, elev, azim, s) in enumerate(views):
     ax = fig.add_subplot(2, 3, k + 1, projection="3d")
     draw(ax, tris(foot, ORANGE) + (tris(servo, BLUE) if s else []), elev, azim, title)
-fig.suptitle("Printed foot rev A, first draft. Orange = printed foot, blue = lower end of the foot servo with its lower ear.\n"
+fig.suptitle("Printed foot rev B. Orange = printed foot, blue = lower end of the foot servo with its lower ear.\n"
              "The fork swallows the ear and butts against the case, so one M2 screw + nut holds it and it cannot turn. Tip %.0f mm below the screw." % TIP_DROP, fontsize=12)
-fig.tight_layout(); fig.savefig("foot_revA.png", dpi=80)
+fig.tight_layout(); fig.savefig("foot_revB.png", dpi=80)
