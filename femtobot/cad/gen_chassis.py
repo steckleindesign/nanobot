@@ -12,6 +12,10 @@ Measured by Paul 2026-12-04: wheel 32 dia x 7 wide, hub flush with the tyre, sha
 3 mm between the gearbox face and the tyre, firm push fit; driver = Adafruit DRV8833 (25 x 17 x 3). All as modelled.
 From memory / catalogue: Camera Module 3 (25 x 24, holes 21 x 12.5), TF-Luna depth 12.5 (datasheet),
 Pi Zero holes 58 x 23.
+Rev C (2026-12-25), for nylon: nothing thinner than 1.6 mm. Side walls 1.5 -> 1.7 (tray and clamp bar 0.4 mm wider, 1.3 mm
+left to each tyre), bulkhead 1.5 -> 1.7 (towards the motors), camera standoffs 4 -> 5 mm, camera plate 1 mm deeper, LED tab
+0.2 mm wider; the camera sits 0.5 mm higher and 0.5 mm towards +y. Motor, Pi, lidar, driver and clamp-screw positions unchanged.
+Rev B files: mech/revB_2026-12-11_fitcheck_fixes/.
 Rev B, from Paul's fit check of the PLA print (2026-12-11):
 - Clamp bar ("cover"): the camera-end bar ran 1.65 mm into the camera plate and LED tab (the old check only tested
   the tray against bought parts), so its screw holes could not line up. The bar is 2 mm shorter at that end; holes
@@ -33,13 +37,14 @@ MOT_LEN, MOT_X, MOT_Z, ENC_LEN, ENC_OVER, GEAR_LEN = 30.5, 10.0, 12.0, 5.0, 9.0,
 FACE_Y = W / 2 - WHEEL_W - 3.0            # gearbox face, 18
 MOTORS = [(18.0, 1, -1), (30.0, -1, 1), (52.0, 1, -1), (64.0, -1, 1)]   # axle x, wheel side, encoder overhang direction
 FIT = 0.15
-HW = 19.5                                  # half width of the tray
+HW = 19.7                                  # half width of the tray (rev C: was 19.5; side walls 1.7 mm)
 DECK_Z0, DECK_Z1 = 22.0, 24.0              # deck sits on top of the motors
 RIB_Z0 = 10.0
 PI_X0, PI_Z0 = 13.5, 25.0
 PI_HOLES = [(PI_X0 + 3.5, 11.5), (PI_X0 + 3.5, -11.5), (PI_X0 + 61.5, 11.5), (PI_X0 + 61.5, -11.5)]
-CAM_Y0, CAM_Y1, CAM_Z0 = -7.0, 18.0, 5.0   # camera board 25 x 24, mounted upside down so all four holes land on the plate
-NOSE_X0, NOSE_X1 = 79.0, 100.0
+PLATE_Y0 = -7.0                            # camera plate starts here (the first motor's encoder board passes beside it)
+CAM_Y0, CAM_Y1, CAM_Z0 = -6.5, 18.5, 5.5   # rev C: camera 0.5 mm up and 0.5 mm towards +y, for 1.65 mm of plastic round its screw holes; camera board 25 x 24, mounted upside down so all four holes land on the plate
+NOSE_X0, NOSE_X1 = 78.8, 100.0             # rev C: bulkhead 1.7 mm thick (was 1.5)
 # TF-Luna, from Paul's photos and caliper 2026-11-19: 35 wide over the two side ears, about 21 tall including
 # the connector step, ear holes 2 mm at 30.5 mm centres. Measured by Paul: body 26 wide, 13 deep, hole centres 9 above
 # the underside. Body height 18.6 and the step size are scaled from the photos (+-1 mm). Connector on the top face, wires leave upward.
@@ -73,15 +78,15 @@ def tray():
     t = box(11, 80.5, -HW, HW, DECK_Z0, DECK_Z1)                              # deck
     for s in (1, -1):                                                         # side walls with shaft slots
         t = t.union(box(11, 71, s * (FACE_Y), s * HW, RIB_Z0, DECK_Z0))
-    ribs = [(11.0, 12.85, -7.0, HW), (23.15, 24.85, -HW, HW), (35.15, 37.0, -HW, 7.0),
+    ribs = [(11.0, 12.85, PLATE_Y0, HW), (23.15, 24.85, -HW, HW), (35.15, 37.0, -HW, 7.0),
             (45.0, 46.85, -7.0, HW), (57.15, 58.85, -HW, HW), (69.15, 71.0, -HW, 7.0)]
     for x0, x1, y0, y1 in ribs:
         t = t.union(box(x0, x1, y0, y1, RIB_Z0 + 1, DECK_Z0))
-    t = t.union(box(11.0, 12.85, CAM_Y0, HW, CAM_Z0 + 1, DECK_Z0))            # camera plate (rib 1, deeper)
+    t = t.union(box(11.0, 12.85, PLATE_Y0, HW, CAM_Z0 - 0.5, DECK_Z0))        # camera plate (rib 1, deeper); rev C: its lower edge is 5.0 (was 6.0)
     for y in (CAM_Y0 + 2 + 21, CAM_Y0 + 2):                                    # camera standoffs, 3 mm long
         for z in (CAM_Z0 + 2, CAM_Z0 + 2 + 12.5):
-            t = t.union(cyl_x(y, z, 4.0, 8.0, 11.0))
-    t = t.union(box(11.0, 12.85, -HW, -13.5, 6.0, DECK_Z0))                   # LED tab
+            t = t.union(cyl_x(y, z, 5.0, 8.0, 11.0))                       # rev C: 5 mm (was 4)
+    t = t.union(box(11.0, 12.85, -HW, -13.3, 6.0, DECK_Z0))                   # LED tab (rev C: 0.2 wider each side)
     for bx, by in BOSSES:                                                     # clamp screw bosses
         y0, y1 = (by - 3.8, HW) if by > 0 else (-HW, by + 3.8)   # inner face is the motor's end stop, 0.2 mm play
         t = t.union(box(bx - 3, bx + 4, y0, y1, RIB_Z0, DECK_Z0))
