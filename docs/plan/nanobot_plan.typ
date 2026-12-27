@@ -4,7 +4,7 @@
 #set page(paper: "a4", margin: (x: 18mm, y: 18mm), numbering: "1 / 1",
   header: context { if counter(page).get().first() > 1 [
     #set text(8pt, fill: luma(110))
-    Nanobot - plan #h(1fr) updated 2026-12-11
+    Nanobot - plan #h(1fr) updated 2026-12-26
     #v(-6pt) #line(length: 100%, stroke: 0.4pt + luma(180))
   ] })
 #set text(font: ("Libertinus Serif", "New Computer Modern"), size: 10pt)
@@ -148,6 +148,14 @@
   [Me], [Serial link from the Pi to the rev D board; then firmware for the finger, the tail-down pitch and the backward lunge.], [Needed for any run without a laptop],
   [Me], [Re-check the market list in section 3 each week.], [You asked on 11 December to stay current on competitors],
 )
+
+#note[
+  *Update, 26 December: rev F is ordered.* Sections written before 21 December describe the rev D and rev E robots and are kept as they were; section "Rev F: ordered 26 December" has the present state.
+  - *Ordered from JLCPCB (\$882 with duties):* the rev F main board (5 boards, 2 assembled) and the printed parts for two robots that use it, plus spare MG92B leg parts for the rev E robot, the Microbot brackets and feet, and Femtobot's rev C tray.
+  - *Two rev F robots:* the claw robot (drawer, tray, claws on the front feet) and a plain walker built on the ROBOTIS brackets you own. Both use XL330 bus servos, three per leg, chained from one plug per leg.
+  - *Firmware:* started on 26 December in `firmware/revf_fw`, one build per robot. Nothing can be tested on hardware until the boards arrive.
+  - *To buy before the parts arrive:* a 12 V supply of 5 A or more with a female XT30 lead, servo leads, screws and nuts, 12 more servos and a Pi Zero 2 W for the walker, and LED strip for the claw robot's front lights.
+]
 
 = The product: what it is and where it stands
 
@@ -583,9 +591,29 @@ Fit-check prints come from *Makelab in Brooklyn*: filament prints have a \$15 mi
 - *Femtobot* (the under-fridge wheeled robot): the tray and covers were printed in PLA and picked up 10 December. Two faults found: the camera-end cover ran into the camera plate, and the lidar end stuck out too far. Both are corrected in rev B, not ordered. Its plug-in board is approved and not designed.
 - *Detector and battery:* see section 2.
 
+= Rev F: ordered 26 December
+
+#table(columns: (auto, 1fr, 1fr), align: (left, left, left),
+  table.header([], [*Claw robot*], [*Simple walker*]),
+  [Purpose], [The next product robot: picks things up with its front feet and carries them in a tray or drawer], [A plain walking robot, to get the new servos and board walking with the fewest parts],
+  [Servos], [12 XL330 bus servos and 2 small hobby servos for the claws], [12 XL330 bus servos],
+  [Leg parts], [All printed], [ROBOTIS brackets (FPX330-S101, H101, S102) at hip and knee; printed thigh, shin and foot tip shared with the claw robot],
+  [Body], [Pan, lid, open tray, slide-out drawer; 167 x 152 x 59 mm], [Pan and lid; 75 x 119 x 34 mm, hip servos across the front and rear walls],
+  [Standing size], [273 x 250 x 106 mm, underside 41 mm above the floor], [259 x 265 x 83 mm, underside 37 mm above the floor],
+  [Camera], [AI camera, with two pads for front lights beside it], [Camera Module 3],
+  [Print files], [`mech/print_sets/hybrid_xl330`], [`mech/print_sets/simple_x330`],
+  [Firmware build], [`make ROBOT=claw`], [`make ROBOT=walker`],
+)
+
+- *The board:* one six-layer board with the power stages, two servo buses, the processor and the sockets for sensors and lights; the Pi Zero 2 W plugs straight onto it. Power comes in on an XT30 socket (9 to 20 V) or on USB-C. Files are in `hardware/rev_f`.
+- *Left off the two assembled boards:* the input power monitor (INA226) was out of stock. The boards cannot read input voltage or total input current; each leg's current and each claw's current are still measured.
+- *Never printed or powered:* both print sets, the Microbot rev B bracket and rev C foot, Femtobot's rev C tray and the board itself. Sizes of plugs and cables came from standard dimensions.
+- *Open on the board:* whether the USB-C controller holds the sensor bus down on XT30 power (two links, R111 and R112, can be removed if it does), and the 220 uF capacitors on the servo supplies, which are outside the converter maker's table.
+- *Firmware plan:* board bring-up first (power switching, servo buses, currents), then standing and walking on the simple walker, then the claw robot with its claws. The joint directions and centre positions have to be set on the real robots.
+
 = Looking ahead: rev F and what comes after
 
-Written 5 December from a planning conversation. Nothing here is ordered or designed. Rev F should not be drawn until rev E has been in use for a week or two; the list of things that annoy you on rev E is the real input.
+Written 5 December from a planning conversation, before rev F was designed; the section above has what was built from it. Rev F should not be drawn until rev E has been in use for a week or two; the list of things that annoy you on rev E is the real input.
 
 == The one decision that changes the board: servos
 

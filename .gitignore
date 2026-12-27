@@ -27,3 +27,10 @@ fp-info-cache
 *.kicad_prl
 _autosave-*
 nanobot-backups/
+firmware/revf_fw/build/
+firmware/revf_fw/sim/sim_walker
+firmware/revf_fw/sim/sim_claw
+
+# private
+notes
+docs/applications/
