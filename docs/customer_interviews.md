@@ -149,6 +149,134 @@ are for the earlier inspection ideas.
 
 **Log** (date, who, exact words): none yet.
 
+## Current direction (since 2026-12-27): small helper robot, favours at home
+
+Written 2026-12-27. Paul chose the home-favours direction ("i think this is the direction"). The catalogue is `home_favours.md`. The 2026-12-09 section above still applies to the care buyer, and `ot_contacts.csv` is still the therapist list.
+
+**Goal for the next two weeks (before rev F arrives):** 15 conversations, five per buyer, to learn (a) which small moments really bother people, (b) which buyer feels it most, (c) what they already spend on it.
+
+**The three buyers**
+| Buyer | Favours to listen for | Where |
+|---|---|---|
+| Adult child of a parent living alone | the watch, the rounds, bring-it, the fall, pills | people Paul knows; r/AgingParents, r/CaregiverSupport, r/eldercare; Facebook caregiver groups; therapists (`ot_contacts.csv`) |
+| Parent of a baby under one | pinned under the baby, changing table, high-chair floor, things thrown | people Paul knows; r/NewParents, r/beyondthebump, r/daddit, r/Mommit; local parent groups |
+| Person living alone | bring-it, the back, "where's my...?", the spider, the wake-up | people Paul knows; r/LivingAlone; Instagram followers |
+
+Early adopters (r/robotics, r/homeautomation, r/smarthome, Hack Manhattan) are for showing the robot and getting reactions, not for these interviews. Community names are from memory: read each one's rules first.
+
+### Messages
+
+**To someone you know**
+> I'm working on a small home robot and I'm trying to learn what small things at home actually annoy people before I build more. You [have a new baby / look after your mum / live on your own], so you're exactly who I need. Could I ask you a few questions for 15 minutes this week? I'm not selling anything.
+
+**To a stranger who posted about the problem (one question only)**
+> I saw your post about [being stuck under the baby with your phone out of reach]. I'm an engineer researching small problems like that at home, not selling anything. What do you do now when it happens?
+
+If they answer, then: "Thank you. Would you be up for a 10-minute call? I have about five questions like that."
+
+**To moderators, before posting anything**
+> Hi, I'm a solo engineer researching everyday problems for [new parents / people caring for a parent / people who live alone]. I'd like to post one question asking members what small tasks they wish someone could do for them. No product, no link, no survey. Is that allowed here, and is there a thread you'd prefer I use?
+
+**The post itself, if allowed**
+> What is one small thing you wish someone would just do for you [while you're pinned under a sleeping baby / for your parent when you can't be there / when you live alone]? I mean small: fetching something, checking something, holding something. I'm an engineer trying to understand these moments. Not selling anything.
+
+**To an occupational therapist:** use the message in the 2026-12-09 section, with "small tasks at home that need a second person" in place of "things dropped on the floor".
+
+### Questions (first ten minutes: their life only, no robot)
+
+**Everyone**
+1. Walk me through yesterday at home, from waking up. Where did you get stuck, annoyed, or have to ask someone for something?
+2. When did you last need something that was in another room and couldn't get it? What did you do?
+3. What small job at home do you put off or dread most?
+4. Have you bought anything to make a small job like that easier? What, how much, and do you still use it?
+
+**Adult child of a parent living alone**
+1. What did you last worry about when you couldn't reach them?
+2. What do you check on, and how? (calls, cameras, neighbours, a pendant)
+3. What do you pay for now: a carer, an alert service, a camera, a pill dispenser?
+4. What would your parent refuse to have in the house, and why?
+
+**New parent**
+1. Tell me about the last time you were stuck under the baby. What did you need? How long did you go without it?
+2. What do you set up beforehand so you won't be stuck?
+3. What happens on the floor at mealtimes, and who deals with it?
+4. What baby gadget was worth the money, and which wasn't?
+
+**Living alone**
+1. What do you miss having another person around for, in the practical sense?
+2. What do you do when you can't reach your own back, or there's a bug, or you've lost your phone?
+3. What do you already own that does things for you (vacuum, smart plugs, speaker)? What made it worth buying?
+
+**Therapist, added to the 2026-12-09 list**
+1. Which small tasks do your clients most often need a second person for?
+2. What do you tell someone who lives alone to do when they drop the phone or fall?
+
+### The last five minutes (only now mention the robot)
+
+- One sentence: "I'm building a small helper robot, about the size of a hand, that does small favours like those."
+- Show the favour cards (below) and ask: **"Pick the three you'd use most. Which one first?"** Then ask why, and stay quiet.
+- If asked what it does today: it walks, finds small things on the floor and brings them back, on a cable. A new version arrives in about two weeks.
+- Do not ask "would you buy it?" or "what would you pay?". Ask what they spend now (questions above), then ask for something that costs them a little:
+  - "Can I show it to you in person when the new one works?"
+  - "Would you join the waiting list?" (email)
+  - "Who else should I talk to?" (two names)
+
+**Favour cards** (print or show on the phone; shuffle each time)
+1. You press a button and it brings what you need: toilet paper, your phone, wipes.
+2. It scratches or kneads your back where you tell it.
+3. It wakes you by walking off with your ringing phone.
+4. It finds the small thing you dropped and brings it back.
+5. It tells you where your keys, glasses or remote are.
+6. At night and when you're out, it checks the stove, the door and for leaks.
+7. It holds your phone or a light where you need it while your hands are busy.
+8. It deals with the spider, and checks the mousetraps for you.
+9. It picks up socks and toys from the floor each evening.
+10. Someone far away can use it to leave you a note or check you're all right.
+
+### Instagram story poll (a poll takes four options, so two polls and a box)
+
+**Story 1.** "I'm building a small helper robot. Which favour would you actually use?"
+- Brings you toilet paper when you're stranded
+- Scratches your back
+- Walks off with your phone to wake you up
+- Finds what you dropped
+
+**Story 2.** "And out of these?"
+- Tells you where your keys are
+- Checks the stove and door at night
+- Holds your phone while you eat
+- Deals with the spider
+
+**Story 3, question box.** "What small thing do you wish something would just do for you at home?"
+
+Message everyone who answers the question box: "Thanks, that's a good one. When did that last happen?"
+
+### What counts as a signal
+
+- Strong: they already pay for or built something for the problem; they describe a specific recent time without being led; they ask when they can try it; they offer an introduction; they give an email.
+- Weak or nothing: "that's cool", "I'd buy that", picking favours without a story behind them.
+
+### Log for this round
+
+| Date | Buyer type | The moment they described (their words) | What they do or pay for now | Top three cards, first choice first | Asked to see it / gave email / gave names? |
+|---|---|---|---|---|---|
+| | | | | | |
+
+**Tally of first choices** (update after each conversation)
+
+| Card | Care | Parent | Alone | Total |
+|---|---|---|---|---|
+| 1 Bring it | | | | |
+| 2 The back | | | | |
+| 3 Wake-up | | | | |
+| 4 Finds it | | | | |
+| 5 Where's my | | | | |
+| 6 The watch | | | | |
+| 7 Holds it | | | | |
+| 8 Spider | | | | |
+| 9 Floor reset | | | | |
+| 10 Far away | | | | |
+
 ## Opening line
 
 "I'm an engineer building a small camera crawler, a tool for technicians to see into spaces that are hard
