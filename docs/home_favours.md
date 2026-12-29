@@ -241,6 +241,7 @@ One favour sells the robot; the rest keep it used.
 - Fair-share judge: deals sweets into equal piles.
 
 ### L. Scenes and art while you sleep or are out
+- **A new piece of art every morning, and another when you get back from work (Paul, 2026-12-28: "i love the idea").** It has hours to play with little pieces. Kinds: mosaic from small tiles, collage from paper scraps, finger painting with a foot or a soft tip. Mosaic first: loose pieces in a tray, nothing glued, so it can be swept back and started again. Mosaic simulated 2026-12-28 (mosaic.html).
 - Rakes a sand tray into a new pattern each night.
 - Arranges tiles, beads, coins or magnets into a picture.
 - Leaves a drawing for you.
