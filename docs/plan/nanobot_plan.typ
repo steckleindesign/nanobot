@@ -4,7 +4,7 @@
 #set page(paper: "a4", margin: (x: 18mm, y: 18mm), numbering: "1 / 1",
   header: context { if counter(page).get().first() > 1 [
     #set text(8pt, fill: luma(110))
-    Nanobot - plan #h(1fr) updated 2026-12-26
+    Nanobot - plan #h(1fr) updated 2026-12-31
     #v(-6pt) #line(length: 100%, stroke: 0.4pt + luma(180))
   ] })
 #set text(font: ("Libertinus Serif", "New Computer Modern"), size: 10pt)
@@ -72,14 +72,14 @@
 #v(4pt)
 
 #key[
-  *The short version (updated 11 December)*
-  - *Direction, chosen 9 December:* a small walking robot that finds small things on the floor at home and picks them up. For funders it is pitched as fetching dropped items for older adults. No customer has confirmed it yet; interviews come next (section 2).
-  - *The robot can now see the items.* A detector trained only on generated pictures runs on the camera's own chip. The second version (11 December) finds 33 of 42 real items in test frames against 27 for the first, and now starts by itself when the robot powers on. A third version, trained with cut-outs from two clips filmed by the robot's own camera and adding the key bunch and phone, is training.
-  - *The pick-up tool is being printed.* A scoop with a one-servo finger for the back of the rev D robot: pickup 15 December. No firmware for it yet.
-  - *Battery:* the 230 g power bank runs the robot (11 December): walking peaks stayed under 1 A on the MG92B robot. The limit is weight, not power. With the bank on board the robot weighs 600 g, stands only partly up, and needed a new stance to balance. Scoop tests will run on the wall adapter.
-  - *Rev E and the sensor deck* arrive 20 December.
-  - *Printed parts, fit check done:* the hip brackets fit and are on the MG92B robot; the feet and the sticky pad are good. The camera bracket is in use, taped on until rev E. The knee links, the Microbot bracket and foot and the Femtobot tray needed small corrections, which are drawn and not ordered.
-  - *Next dates:* Founders, Inc. application 20 December; AARP Open Mic 31 December.
+  *The short version (updated 31 December)*
+  - *Direction, chosen 27 December:* Nanobot is a helper robot that does small favours at home. This replaces the floor-tidying pitch of 9 December. The list of favours is in `docs/home_favours.md`. Which favour to build and show first is not chosen yet, and no customer has confirmed any of them.
+  - *The robot that works today* is the 5th generation (rev E board, hobby servos, on a power cable). The demo video on the website shows it finding an AirPod under a couch and bringing it back from one start command.
+  - *The next robot (rev F, 6th generation) was ordered on 26 December* and is expected about 10 January: the main board and the printed parts for two robots. Nothing of it has been printed or powered yet.
+  - *Servos:* 4 XC330 and 8 XL330-M077 arrived on 30 December. With the 3 XL330-M288 from November that is enough for one rev F robot. Ten more XL330-M288-T are ordered and waiting to be shipped; they fill the second robot. The U2D2 adapter for setting the servos up is here.
+  - *Rev F firmware* builds for both robots and passes its tests on the desk. It has never run on a board or a servo.
+  - *Website:* phasealignrobotics.com is live with the new direction: 38 favours as simulations (each one says it is a simulation), the three robot generations, and the 6th generation coming apart into its parts.
+  - *Applications:* Founders, Inc. was sent on 20 December. The January dates below were chosen for the earlier pitch (fetching dropped items for older adults); which of them still fit is to be decided.
   - *Market:* KingKong's Jumper, a \$999 six-limbed "crab" with two claws, is on pre-order for 27 March 2027, and you have ordered one (section 3).
 ]
 
@@ -88,21 +88,20 @@
 #let wk = 15      // mm per week
 #let lab = 54     // label column
 #let rh = 6.4     // row height
-#let weeks = ("7 Dec", "14 Dec", "21 Dec", "28 Dec", "4 Jan", "11 Jan", "18 Jan", "25 Jan")
+#let weeks = ("28 Dec", "4 Jan", "11 Jan", "18 Jan", "25 Jan", "1 Feb", "8 Feb", "15 Feb")
 #let rows = (
   // (label, start week, length in weeks, colour, dashed?)
-  ([Detector v1: train and score], 0.43, 0.25, c-pi, false),
-  ([Detector on the camera's own chip], 0.6, 0.6, c-pi, false),
-  ([Second data round, retrain], 1.0, 1.2, c-pi, true),
-  ([Battery: cut-off firmware, walk test], 0.6, 0.5, c-mcu, false),
-  ([Scoop and camera bracket prints], 0.3, 0.85, luma(200), true),
-  ([Scoop firmware: finger, pitch, lunge], 1.15, 1, c-mcu, false),
-  ([Pi-to-board serial link], 0.7, 1, c-mcu, false),
-  ([Person detection, hold-still rule], 1.6, 1.4, c-pi, false),
-  ([Find-walk-pick run, unattended], 2.0, 3, white, true),
-  ([Customer interviews (3 to 5)], 0.6, 2, c-new, false),
-  ([Applications and pitches], 0.3, 7.4, c-sens, false),
-  ([Rev E, deck, nylon prints (JLCPCB)], 0, 1.86, luma(200), true),
+  ([Rev F boards and prints (JLCPCB)], 0, 1.86, luma(200), true),
+  ([Servos: test, set IDs, test leg], 0.43, 1.0, c-mcu, false),
+  ([Parts still to buy], 0.43, 0.9, luma(200), false),
+  ([Rev F firmware, without the board], 0.43, 1.43, c-mcu, false),
+  ([Social media: filming and editing], 0.43, 7.57, c-new, false),
+  ([Which favour first: talks and a poll], 0.43, 3, c-new, false),
+  ([Rev F board: first power-up], 1.86, 1, c-mcu, true),
+  ([Simple walker: build, stand, walk], 2.3, 2, white, true),
+  ([Claw robot: build, claws, first pick-up], 4.3, 3, white, true),
+  ([First favour filmed on the new robot], 6, 2, c-pi, true),
+  ([Applications and pitches], 0, 8, c-sens, false),
 )
 #figure(
   canvas(lab + wk * 8, 9 + rh * rows.len() + 2, {
@@ -122,31 +121,30 @@
     // milestones
     let ms(wkpos, row, col) = place(dx: (lab + wkpos * wk - 1.6) * 1mm, dy: (7 + row * rh + 0.7) * 1mm,
       rotate(45deg, rect(width: 3.2mm, height: 3.2mm, fill: col, stroke: none)))
-    ms(1.14, 4, warn)
-    ms(1.86, 11, warn)
-    for d in (1.86, 3.43, 5.57, 5.86, 7.57) { ms(d, 10, accent) }
+    ms(1.86, 0, warn)
+    for d in (2.57, 2.86, 4.57) { ms(d, 10, accent) }
   }),
-  caption: [Week-by-week plan from 7 December. Dashed bars are estimates or are waiting on someone else. Orange diamonds: scoop prints ready (15 December) and boards arriving (20 December). Blue diamonds: application dates on 20 and 31 December and on 15, 17 and 29 January.],
+  caption: [Week-by-week plan from 28 December. Dashed bars are estimates or are waiting on someone else. Orange diamond: rev F boards and printed parts expected (about 10 January). Blue diamonds: application dates on 15, 17 and 29 January.],
 )
 
 #note[
-  *Dates that are estimates:* everything after 15 December except the board arrival and the application dates. The unattended run depends on three things that are not proven yet: the scoop fitting the robot, the serial link from the Pi to the board, and the detector working on the camera.
+  *Dates that are estimates:* everything after 10 January, and 10 January itself, which is the expected delivery and not a promise from JLCPCB. The walker dates assume the board powers up without a fault and the printed parts fit; neither has been tried. The claw robot waits for the ten servos that are ordered and not yet shipped, or takes over the walker's.
 ]
 
 == Now
 
-#table(columns: (auto, 1fr, auto), align: (left, left, left),
+Until the rev F parts arrive (about 10 January):
+
+#table(columns: (auto, 1.7fr, 1fr), align: (left, left, left),
   table.header([*Who*], [*What*], [*Why now*]),
-  [You], [Film a four-minute test clip on the real floor (no mat): key bunch, phone, socks, AirPod, case, tissue, bill and pen at 0.5 to 2.5 m, on wood, on the rug and under the couch, rearranged three or four times. `./record_walk.sh test4 240` on the Pi.], [The current test frames hold one phone, no key bunch and one sock, so they cannot judge the third model],
-  [You], [15 December: pick up the scoop prints. Check the servo horn in the finger pocket, the feet on rev D's corner holes, and the MG92B in the shelf slot. Buy eight M2 x 8 screws and eight M2 nuts.], [Scoop firmware waits for the part],
-  [You], [With the bank on board and the new stance: `w7`, then `~v`, and send me the line. Tell me your `S` and `C` values if you changed them.], [First walk measured in the stance that balances; the values become firmware defaults],
-  [You], [Camera: find the lens focus tool, and tie down the ribbon and bracket.], [Items closer than about 30 cm are out of focus; the ribbon came loose again on 11 December while the bank was being mounted],
-  [You], [Founders, Inc. application by 20 December (fill the gaps in the draft). Three interview requests to occupational therapists and home-care agencies.], [The only evidence funders ask for that we do not have],
-  [You], [Check the power bank's label for watt-hours and cell type. Revoke the GitHub token saved in the team notes.], [Small, and easy to forget],
-  [You], [Decide whether to order the corrected fit-check prints: knee link covers, Microbot bracket and foot, Femtobot tray and cover. Files are in `mech/revB_2026-12-11_fitcheck_fixes/`.], [None of these blocks the pick-up demo, so this can wait],
-  [Me], [Third training round (v3): score it on the real frames and on your new test clip, and load it on the camera only if it beats the second model (33 of 42).], [The second model still misses most tissues and has never seen a key bunch or phone],
-  [Me], [Serial link from the Pi to the rev D board; then firmware for the finger, the tail-down pitch and the backward lunge.], [Needed for any run without a laptop],
-  [Me], [Re-check the market list in section 3 each week.], [You asked on 11 December to stay current on competitors],
+  [You], [Servos: connect them one at a time to the U2D2 and give each its own number (leg x 10 + joint: 11, 12, 13 for the first leg, up to 43). Read the label of the XC330s. Build a hip-and-knee test leg from the ROBOTIS brackets.], [Every servo ships with the same number; this is much harder once they are chained in a leg],
+  [You], [Buy what is still missing: a 12 V supply of 5 A or more with a female XT30 lead, servo leads, screws and nuts, and LED strip for the front lights. The Pi Zero 2 W and its camera cable are here.], [Without these the board stays in its box],
+  [You], [Social media: better filming and editing of the robot. Details to be agreed.], [You named it as the most important thing next to the servos],
+  [You], [Which favour first: ten to fifteen conversations with likely buyers, and a poll to your Instagram followers with eight favours to rank.], [Still the one thing no part delivery can answer; it decides what rev F is taught first],
+  [You], [Decide which January applications still fit the new direction (15, 17 and 29 January).], [The first date is two weeks away],
+  [Me], [Rev F firmware that needs no board: the motion sensor driver, reactions to a stalled or faulty servo, and a mode that takes joint targets from the Pi. With you at the desk: run the firmware's servo messages against the real servos through the U2D2.], [Shortens the first days with the board; the servo messages have never met a real servo],
+  [Me], [Done 31 December: a first-day list for rev F, `firmware/revf_fw/FIRST_DAY.md`: the order to power things up and what to measure at each step.], [The board has open points that are only safe to check in the right order],
+  [Me], [Keep the website current, and re-check the market list in section 3 each week.], [You asked on 11 December to stay current on competitors],
 )
 
 #note[
@@ -154,13 +152,17 @@
   - *Ordered from JLCPCB (\$882 with duties):* the rev F main board (5 boards, 2 assembled) and the printed parts for two robots that use it, plus spare MG92B leg parts for the rev E robot, the Microbot brackets and feet, and Femtobot's rev C tray.
   - *Two rev F robots:* the claw robot (drawer, tray, claws on the front feet) and a plain walker built on the ROBOTIS brackets you own. Both use XL330 bus servos, three per leg, chained from one plug per leg.
   - *Firmware:* started on 26 December in `firmware/revf_fw`, one build per robot. Nothing can be tested on hardware until the boards arrive.
-  - *To buy before the parts arrive:* a 12 V supply of 5 A or more with a female XT30 lead, servo leads, screws and nuts, 12 more servos and a Pi Zero 2 W for the walker, and LED strip for the claw robot's front lights.
+  - *To buy before the parts arrive:* a 12 V supply of 5 A or more with a female XT30 lead, servo leads, screws and nuts, 12 more servos and a Pi Zero 2 W for the walker, and LED strip for the claw robot's front lights. (31 December: 12 servos arrived on 30 December, and the Pi Zero 2 W and camera cable are here.)
 ]
 
 = The product: what it is and where it stands
 
 #key[
   *Chosen 9 December.* A small walking robot that finds small things on the floor of a home, picks them up and keeps them in a tray. Your words: it "tidies the floor so your vacuum can do its job". For funders the same robot is pitched as fetching dropped items for older adults and people who cannot bend down, with tidying second; the research of 9 December recommends that order. No customer has confirmed either pitch.
+]
+
+#note[
+  *Changed on 27 December:* the direction is now a helper robot that does small favours at home (`docs/home_favours.md`). Picking things up off the floor stays as one favour among many and as the proof that the robot is useful. The text below, written from 9 to 11 December, describes the earlier pitch and the rev D robot and is kept as it was.
 ]
 
 *Which robot:* the first demo is being built on the MG92B Nanobot with the rev D board, because it walks today. On 9 December the larger Microbot was named as the product platform; its bracket and foot were printed and fit-checked (section 14); the body is not drawn. Budget target: under \$1000 per robot.
@@ -225,8 +227,8 @@ A small scripted stack, not one large learned model: reliability is what is bein
 
 #table(columns: (auto, 1fr, 1fr), align: (left, left, left),
   table.header([*Date*], [*What*], [*Note*]),
-  [20 Dec], [Founders, Inc. application closes], [Draft in `docs/applications/`; gaps for you to fill],
-  [31 Dec], [AARP Open Mic application], [],
+  [20 Dec], [Founders, Inc. application], [Sent on 20 December. Answers in `docs/applications/`],
+  [31 Dec], [AARP Open Mic application], [Written for the earlier pitch. Not recorded here as sent],
   [15 Jan], [NIA Start-Up Challenge], [Date from a search result; the official page did not load],
   [17 Jan], [AARP pitch at ViVE], [],
   [29 Jan], [MassRobotics Physical AI Fellowship], [],
@@ -234,6 +236,7 @@ A small scripted stack, not one large learned model: reliability is what is bein
   [5 Apr], [NIH small-business deadline], [An earlier note says 5 January; check which cycle is meant],
 )
 
+- *31 December:* the dates from 15 January on were picked for the pitch about older adults. With the direction changed on 27 December, each needs a yes or no before work goes into it.
 - *Research verdict (9 December):* fundable through grants and accelerators, not venture capital. Nobody has tested whether anyone will pay; the lack of a payer is what stopped Labrador Systems. Many figures in that report came from search summaries and need checking before they are quoted.
 - *Before anything federal:* a company entity and SAM.gov registration. You planned to ask the New Jersey unemployment office before incorporating, aiming for early January.
 
@@ -609,6 +612,8 @@ Fit-check prints come from *Makelab in Brooklyn*: filament prints have a \$15 mi
 - *Left off the two assembled boards:* the input power monitor (INA226) was out of stock. The boards cannot read input voltage or total input current; each leg's current and each claw's current are still measured.
 - *Never printed or powered:* both print sets, the Microbot rev B bracket and rev C foot, Femtobot's rev C tray and the board itself. Sizes of plugs and cables came from standard dimensions.
 - *Open on the board:* whether the USB-C controller holds the sensor bus down on XT30 power (two links, R111 and R112, can be removed if it does), and the 220 uF capacitors on the servo supplies, which are outside the converter maker's table.
+- *Delivery:* expected about 10 January (your estimate on 31 December).
+- *Servos here (30 December):* 4 XC330 and 8 XL330-M077, and the 3 XL330-M288 from November. The plan puts the strong ones at the knees. The exact XC330 model on the label is to be confirmed. This fills one robot. Ten more XL330-M288-T are ordered and not yet shipped (31 December); with the three spare ones they fill the second.
 - *Firmware plan:* board bring-up first (power switching, servo buses, currents), then standing and walking on the simple walker, then the claw robot with its claws. The joint directions and centre positions have to be set on the real robots.
 
 = Looking ahead: rev F and what comes after
@@ -721,7 +726,8 @@ Open: how the Pi connects without making the robot too tall (spring pins, a low-
 
 #table(columns: (auto, 1fr), align: (left, left),
   table.header([*Topic*], [*Decision*]),
-  [Direction], [A walking robot that picks small things off the floor at home (9 December). Pitched to funders as fetching dropped items for older adults.],
+  [Direction], [A helper robot that does small favours at home (27 December). It is called a helper robot, never a pet or a companion, and what it does are favours. This replaces: a walking robot that picks small things off the floor at home (9 December), pitched to funders as fetching dropped items for older adults.],
+  [Next robot], [Rev F: XL330 and XC330 bus servos, three per leg, one main board with the Pi plugged onto it. Two builds: the claw robot and a simple walker on the ROBOTIS brackets (ordered 26 December).],
   [Safety], [The robot holds still whenever a person nearby is moving (9 December).],
   [What it does with items], [It never throws anything away; everything goes to a tray (10 December).],
   [Pick-up tool], [Scoop with a one-servo finger, on the back of rev D (9 December). Sticky pad and magnet as second tools. No roller, no arm.],
@@ -754,6 +760,7 @@ Open: how the Pi connects without making the robot too tall (spring pins, a low-
 
 #table(columns: (auto, 1fr, 1fr), align: (left, left, left),
   table.header([*\#*], [*Question*], [*What it affects*]),
+  [0], [Which favour does Nanobot do first, and who wants it enough to pay? (direction of 27 December)], [What rev F is taught first, what gets filmed, and which applications still fit],
   [1], [Who pays: the user, a family member, an agency or a state programme?], [The price model, and which applications to push],
   [2], [Does the scoop lift flat items from wood and from a rug? (prints 15 December)], [The whole pick-up plan; whether the sticky pad or magnet is needed],
   [3], [Does the third training round (v3), built from the robot's own clips, beat the second model's 33 of 42 and find the key bunch and phone? The second round did beat the first (33 against 27).], [Whether filming items with the robot's camera is worth repeating for every new item],
