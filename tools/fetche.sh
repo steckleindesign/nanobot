@@ -33,5 +33,6 @@
 # Runs 12 and 13 (19:20, 19:30): retrieved the AirPod both times with these settings. Run 14: chased boxes at and above
 # the horizon (1.2 m to "5000 mm") across the room; Paul stopped it (loose hip screws, so the body was not level and the AirPod read as far) -> --max-range 1600: only boxes at the horizon are ignored (1000 rejected a real 88% sighting in a look-only check).
 # --fps 10: after sunset the exposure was stuck at 33 ms and the AirPod scored 0 in almost every picture; 100 ms fixed it.
-NANOBOT_PI=192.168.69.47 NANOBOT_MODEL=${NANOBOT_MODEL:-/home/pstecklein/models/couch_a} NANOBOT_ARGS="--fps 10 --stride 60 --step-ms 600 --ground 108 --cam-height 105 --cam-tilt 0 --ruler-offset 0 --cam-fwd 70 --pad-fwd 0 --cam-side 15 --side-trim 0 --slide -0.15 --hop-learn 0 --finish-trim 25 --look-h 25 --finish-h 35 --turn-lost-right 5.5 --max-range 1600 --hop-to 250 --stop-line 0.90 --back --then 'n;q10'" \
+PI=$(getent ahostsv4 aicamera.local | awk 'NR==1{print $1}')   # the router moved this Pi from .47 to .49 on 2026-12-31: look it up by name
+NANOBOT_PI=${PI:-192.168.69.49} NANOBOT_MODEL=${NANOBOT_MODEL:-/home/pstecklein/models/couch_a} NANOBOT_ARGS="--fps 10 --stride 60 --step-ms 600 --ground 108 --cam-height 105 --cam-tilt 0 --ruler-offset 0 --cam-fwd 70 --pad-fwd 0 --cam-side 15 --side-trim 0 --slide -0.15 --hop-learn 0 --finish-trim 25 --look-h 25 --finish-h 35 --turn-lost-right 5.5 --max-range 1600 --hop-to 250 --stop-line 0.90 --back --then 'n;q10'" \
   exec "$(dirname "$(readlink -f "$0")")/fetch.sh" "$@"

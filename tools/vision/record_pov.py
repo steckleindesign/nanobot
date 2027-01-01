@@ -12,7 +12,7 @@ import cv2, numpy as np
 
 out = sys.argv[1]
 seconds = float(sys.argv[2]) if len(sys.argv) > 2 else 120.0
-host = sys.argv[3] if len(sys.argv) > 3 else "192.168.69.47"
+host = sys.argv[3] if len(sys.argv) > 3 else "192.168.69.49"
 frames, t0 = [], time.time()
 try:
     while time.time() - t0 < seconds:
